@@ -69,8 +69,10 @@ The result also shows how the percentage was measured: points for skills (of 65)
 
 ### 4. Output & Results Layout (3 Structured Visual Blocks)
 
+The result, where to apply, the skills and the salary are shown first. Similar jobs, the learning plan, the checklist and the calculation details open with one press, so the page stays short.
+
 1. **Top Dashboard (Visual Overview):**
-   - Animated **Match Score Gauge** (/100) drawn as a woven ring that fills with the score.
+   - Animated **Match Score Gauge** (a percentage) drawn as a woven ring that fills with the score.
    - **Growth Potential Meter** showing time-to-readiness estimate and progress bar.
    - Quick KPI indicators (Skill Fit %, Experience Delta, Education verification).
 
@@ -91,7 +93,13 @@ The result also shows how the percentage was measured: points for skills (of 65)
 - Side-by-side comparison of any two jobs, including the applicant's score for each.
 - The same data as a table.
 
-### 6. Helpful Tools
+### 6. Where to Apply (أين تقدّم؟)
+- **LinkedIn:** searches for the chosen job in Saudi Arabia, or in the region the applicant prefers, limited to ads from the last 30 days.
+- **Bayt.com:** opens its page for that job in Saudi Arabia.
+- **Jadarat:** opens the national platform's list of private-sector jobs and shows the job name to search for, because the platform has no direct search link.
+- The links open live results on those sites. The app does not check whether a single ad is still open, so the applicant should check the closing date in the ad.
+
+### 7. Helpful Tools
 - The one skill that would raise the score most.
 - Print or save the result as PDF, and copy a short summary.
 - Answers are saved on the applicant's device only, and can be cleared with one button.
@@ -152,7 +160,7 @@ Very few ads use the title "Prompt Engineer", so that role is based on AI job ad
 
 ## ✅ Testing
 
-- **App:** 228 tests check the score formula on 3,000 random applicants, every status message, all 96 jobs, resume reading in Arabic and English, the cleaning rules for jobs and Saudi salaries, the extra questions, and both languages.
+- **App:** 230 tests check the score formula on 3,000 random applicants, every status message, all 96 jobs, resume reading in Arabic and English, the cleaning rules for jobs and Saudi salaries, the extra questions, the links to job sites, and both languages.
 - **Model:** `train_model.py` learns to recognise a job role from the skills in a posting. Across 92 roles it picks the right one for **48%** of postings, and the right one is in its top three for **74%**. Always choosing the most common role is right for 8%. No company appears in both training and testing. Details are in `model_evaluation.json`.
 - The readiness score itself uses the formula above, not the model.
 

@@ -67,4 +67,35 @@ function applicationChecks(job, applicant) {
   return checks;
 }
 
-if (typeof module !== "undefined") module.exports = { EDUCATION_LEVELS, evaluateMatch, similarJobs, biggestBoost, paceWeeks, payPosition, applicationChecks };
+// Titles that job sites would misread, such as "Server" (a computer) for a waiter.
+const SEARCH_TITLES = {
+  "ux-designer": "UX Designer",
+  "industrial-engineer": "Industrial Engineer",
+  "mental-health": "Psychologist",
+  "bookkeeper": "Accounts Payable",
+  "content-writer": "Content Writer",
+  "chef": "Chef",
+  "machinist": "Welder",
+  "nurse-practitioner": "Nurse Practitioner",
+  "dental-assistant": "Dental Assistant",
+  "occupational-therapist": "Occupational Therapist",
+  "accounting-manager": "Accounting Manager",
+  "server": "Waiter",
+  "housekeeper": "Housekeeper",
+  "architect": "Architectural Engineer",
+  "security-guard": "Security Guard",
+  "cloud-architect": "Cloud Architect",
+};
+
+// Job sites that list open jobs in Saudi Arabia, with a search for this job where the site allows it.
+function applyLinks(job, region) {
+  const words = SEARCH_TITLES[job.id] || job.title.replace(/\s*\(.*?\)/g, "");
+  const place = region ? `${region}, Saudi Arabia` : "Saudi Arabia";
+  return [
+    { id: "linkedin", url: `https://www.linkedin.com/jobs/search/?keywords=${encodeURIComponent(words)}&location=${encodeURIComponent(place)}&f_TPR=r2592000` },
+    { id: "bayt", url: `https://www.bayt.com/en/saudi-arabia/jobs/${words.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-jobs/` },
+    { id: "jadarat", url: "https://jadarat.sa/Jadarat/ExploreJobs?JobTab=1" },
+  ];
+}
+
+if (typeof module !== "undefined") module.exports = { EDUCATION_LEVELS, evaluateMatch, similarJobs, biggestBoost, paceWeeks, payPosition, applicationChecks, applyLinks };

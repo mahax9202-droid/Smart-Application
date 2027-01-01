@@ -1,6 +1,6 @@
 // Job market dashboard. Every chart and the table follow the one field filter.
 const market = { field: "all", a: "ai-engineer", b: "forward-deployed-engineer" };
-const TOP = 12;
+const TOP = 8;
 const jobsInField = () => JOB_MARKET_DATABASE.filter((j) => market.field === "all" || j.category === market.field);
 
 function showTip(event, lines) {
@@ -57,7 +57,7 @@ function renderDashboard() {
 
   // The 2026 AI ads were collected separately, so their counts cannot be compared with the 2024 ones.
   const counted = jobs.filter((j) => market.field === "Artificial Intelligence" || !j.year).sort((a, b) => b.postings - a.postings);
-  $("demandNote").textContent = (market.field === "Artificial Intelligence" ? t.demandAi : t.chartDemandHint) + "." + (counted.length > TOP ? t.topOnly(TOP) : "");
+  $("demandNote").textContent = counted.length > TOP ? t.topOnly(TOP) : "";
   $("demandChart").replaceChildren(...counted.slice(0, TOP).map((j) => chartRow(name(j, "title"), 0, (j.postings / counted[0].postings) * 100, plain(j.postings), [name(j, "title"), t.tipPostings(plain(j.postings)), t.tipExperience(j.requiredExperience), t.tipPick], pick(j), t.pickJob(name(j, "title"), j.postings))));
   $("skillChart").replaceChildren(...skills.map((s) => chartRow(name(s), 0, s.pct, s.pct + "%", [name(s), t.tipSkill(s.pct)])));
 

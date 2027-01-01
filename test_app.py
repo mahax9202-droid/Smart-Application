@@ -14,6 +14,7 @@ import subprocess
 import sys
 import zipfile
 from pathlib import Path
+from urllib.parse import parse_qs, urlsplit
 
 import pytest
 
@@ -136,8 +137,9 @@ def test_exact_messages():
 
 def test_low_results_give_the_percentage_and_never_reject():
     app = read("app.js")
-    for text in ["جاهزيتك الآن ${n}%", "You are ${n}% ready"]:
-        assert app.count(text) == 2  # a good base, and a starting point
+    for text in ["لديك أساس جيد لهذه الوظيفة", "هذه نقطة بدايتك لهذه الوظيفة", "You have a good base for this job", "This is your starting point for this job"]:
+        assert app.count(text) == 1
+    assert '$("score").textContent' in app and "من 100" not in app and "out of 100" not in app  # the ring shows the percentage alone
     for rejection in ["Unfortunately", "not currently qualified", "not qualified", "للأسف", "لست مؤهل"]:
         assert rejection not in app
 
@@ -329,3 +331,22 @@ def test_checklist_uses_only_answered_questions():
     answers = {"english": "basic", "licence": "yes", "projects": "some", "cv": "no"}
     assert checks({"licensed": True}, answers) == [["english", False], ["licence", True], ["projects", True], ["cv", False]]
     assert "licence" not in dict(checks({"licensed": False}, answers))
+
+
+def test_every_job_has_links_to_open_jobs():
+    for region in [None, "Riyadh"]:
+        links = node(f"jobs.map(j=>e.applyLinks(j,{json.dumps(region)}))")
+        assert len(links) == len(JOBS)
+        for job in links:
+            urls = {link["id"]: link["url"] for link in job}
+            assert list(urls) == ["linkedin", "bayt", "jadarat"]
+            query = parse_qs(urlsplit(urls["linkedin"]).query)
+            assert query["location"] == ["Riyadh, Saudi Arabia" if region else "Saudi Arabia"]
+            assert re.fullmatch(r"[A-Za-z ]+", query["keywords"][0])  # no slashes or brackets
+            assert re.fullmatch(r"https://www\.bayt\.com/en/saudi-arabia/jobs/[a-z]+(-[a-z]+)*-jobs/", urls["bayt"])
+
+
+def test_search_titles_belong_to_real_jobs():
+    block = read("engine.js").split("SEARCH_TITLES = {")[1].split("};")[0]
+    ids = re.findall(r'^  "([\w-]+)":', block, re.M)
+    assert ids and set(ids) <= {job["id"] for job in JOBS}
