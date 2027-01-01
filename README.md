@@ -160,7 +160,7 @@ Very few ads use the title "Prompt Engineer", so that role is based on AI job ad
 
 ## ✅ Testing
 
-- **App:** 230 tests check the score formula on 3,000 random applicants, every status message, all 96 jobs, resume reading in Arabic and English, the cleaning rules for jobs and Saudi salaries, the extra questions, the links to job sites, and both languages.
+- **App:** 232 tests check the score formula on 3,000 random applicants, every status message, all 96 jobs, resume reading in Arabic and English, the cleaning rules for jobs and Saudi salaries, the extra questions, the links to job sites, and both languages.
 - **Model:** `train_model.py` learns to recognise a job role from the skills in a posting. Across 92 roles it picks the right one for **48%** of postings, and the right one is in its top three for **74%**. Always choosing the most common role is right for 8%. No company appears in both training and testing. Details are in `model_evaluation.json`.
 - The readiness score itself uses the formula above, not the model.
 

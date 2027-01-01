@@ -29,9 +29,9 @@ const TEXT = {
     payRange: (a, b) => a === b ? `نحو ${a} ريال شهرياً` : `من ${a} إلى ${b} ريال شهرياً`, payMiddle: (v) => `الوسيط ${v}`, payExpected: "توقعك", payBand: "نصف الإعلانات",
     payFrom: (n) => `${n} ${n >= 3 && n <= 10 ? "إعلانات" : "إعلاناً"} من جدارات، 2022–2023`,
     payPosition: { below: "توقعك أقل من معظم الإعلانات. يمكنك طلب راتب أعلى.", inside: "توقعك ضمن النطاق المعتاد في الإعلانات.", above: "توقعك أعلى من معظم الإعلانات. جهّز ما يبرره من خبرة وأعمال." },
-    payGroup: (g, w, m) => `${g}، السعوديون في القطاع الخاص 2022: ${w} للنساء، ${m} للرجال`, payFew: "متوسط الفئة، لقلة الإعلانات",
+    payGroup: "إعلانات هذه الوظيفة قليلة، فهذا متوسط السعوديين في الفئة كلها (القطاع الخاص، 2022).", payFew: "متوسط الفئة، لقلة الإعلانات",
     
-    payShort: (v) => `نحو ${v} ريال شهرياً`, payShortGroup: (w, m) => `متوسط الفئة: ${w} ريال للنساء، ${m} للرجال`, usualSalary: "الراتب المعتاد", englishShare: (n) => `تطلبها ${n}% من الإعلانات السعودية`, 
+    payShort: (v) => `نحو ${v} ريال شهرياً`, payGroupName: (g) => `متوسط فئة «${g}»`, payGroupValue: (w, m) => `${w} ريال للنساء، ${m} للرجال`, usualSalary: "الراتب المعتاد", englishShare: (n) => `تطلبها ${n}% من الإعلانات السعودية`, 
     apply: "أين تقدّم؟", applyHint: "تفتح الإعلانات المنشورة حالياً في السعودية. تأكد من موعد الإغلاق في الإعلان.", applySites: { linkedin: ["لينكدإن", "آخر 30 يوماً"], bayt: ["بيت.كوم", "وظائف في السعودية"], jadarat: ["جدارات", (j) => `ابحث فيها عن «${j}»`] }, newTab: "يفتح في صفحة جديدة", aboutData: "عن البيانات",
     checks: "قبل أن تقدّم",
     check: {
@@ -104,9 +104,9 @@ const TEXT = {
     payRange: (a, b) => a === b ? `About SAR ${a} a month` : `SAR ${a} to ${b} a month`, payMiddle: (v) => `Median ${v}`, payExpected: "You expect", payBand: "Half of the ads",
     payFrom: (n) => `${n} Jadarat ads, 2022–2023`,
     payPosition: { below: "You expect less than most ads offer. You can ask for more.", inside: "What you expect is within the usual range.", above: "You expect more than most ads offer. Prepare the experience and work that support it." },
-    payGroup: (g, w, m) => `${g}, Saudis in the private sector, 2022: ${w} for women, ${m} for men`, payFew: "Group average, because there are few ads",
+    payGroup: "This job has too few ads, so this is the average for Saudis in the whole group (private sector, 2022).", payFew: "Group average, because there are few ads",
     
-    payShort: (v) => `About SAR ${v} a month`, payShortGroup: (w, m) => `Group average: SAR ${w} for women, ${m} for men`, usualSalary: "Usual salary", englishShare: (n) => `Asked for in ${n}% of Saudi ads`, 
+    payShort: (v) => `About SAR ${v} a month`, payGroupName: (g) => `Average for “${g}”`, payGroupValue: (w, m) => `SAR ${w} for women, ${m} for men`, usualSalary: "Usual salary", englishShare: (n) => `Asked for in ${n}% of Saudi ads`, 
     apply: "Where to apply", applyHint: "Opens the ads posted now in Saudi Arabia. Check the closing date in the ad.", applySites: { linkedin: ["LinkedIn", "Last 30 days"], bayt: ["Bayt.com", "Jobs in Saudi Arabia"], jadarat: ["Jadarat", (j) => `Search there for “${j}”`] }, newTab: "opens in a new page", aboutData: "About the data",
     checks: "Before you apply",
     check: {
@@ -222,7 +222,7 @@ function renderJobs() {
 // Usual salary in a few words: the middle of the ads, or the average of the job group when there are too few ads.
 function shortPay(job) {
   const t = TEXT[state.lang], pay = payFor(job), group = SAUDI_PAY.groups[pay.group];
-  return pay.mid ? t.payShort(plain(pay.mid)) : t.payShortGroup(plain(group.women), plain(group.men));
+  return pay.mid ? t.payShort(plain(pay.mid)) : `${t.payGroupName(name(group))}: ${t.payGroupValue(plain(group.women), plain(group.men))}`;
 }
 const degreeName = (job) => { const e = EDUCATION_LEVELS.find((x) => x.id === job.minDegree); return e ? name(e) : TEXT[state.lang].anyDegree; };
 
@@ -244,7 +244,11 @@ function choiceBox(choice) {
 function renderForm() {
   const t = TEXT[state.lang], job = currentJob();
   renderJobs();
-  $("jobCard").replaceChildren(fact(t.usualSalary, shortPay(job)), fact(t.experienceNeeded, years(job.requiredExperience)));
+  const pay = payFor(job), group = SAUDI_PAY.groups[pay.group];
+  $("jobCard").replaceChildren(
+    pay.mid ? fact(t.usualSalary, shortPay(job)) : fact(t.payGroupName(name(group)), t.payGroupValue(plain(group.women), plain(group.men))),
+    fact(t.experienceNeeded, years(job.requiredExperience)),
+    fact(t.tableSkills, job.coreSkills.slice(0, 3).map((s) => name(s)).join(state.lang === "ar" ? "، " : ", ")));
   $("degree").replaceChildren(...EDUCATION_LEVELS.map((e) => new Option(name(e), e.id, false, e.id === state.degree)));
   $("exp").value = state.experience; $("exp").style.setProperty("--p", (state.experience / 12) * 100 + "%");
   $("expValue").textContent = years(state.experience);
@@ -332,7 +336,7 @@ function renderPay(job) {
     const position = payPosition(pay, state.expected);
     if (position !== "unknown") out.push(el("p", t.payPosition[position]));
     out.push(el("p", t.payFrom(pay.ads), "hint"));
-  } else out.push(el("p", shortPay(job), "pay-main"), el("p", t.payGroup(name(group), plain(group.women), plain(group.men)), "hint"));
+  } else out.push(el("p", shortPay(job), "pay-main"), el("p", t.payGroup, "hint"));
   $("pay").replaceChildren(...out);
 }
 // Each link opens a live search on the site itself, so the ads shown there are the ones open now.
@@ -460,7 +464,8 @@ $("readText").onclick = () => useResumeText($("resumeText").value);
 $("drop").ondragover = (e) => { e.preventDefault(); $("drop").classList.add("over"); };
 $("drop").ondragleave = () => $("drop").classList.remove("over");
 $("drop").ondrop = (e) => { e.preventDefault(); $("drop").classList.remove("over"); useResumeFile(e.dataTransfer.files[0]); };
-$("jobSearch").oninput = renderJobs;
+// Typing a title also selects the closest job, so the details below always belong to it.
+$("jobSearch").oninput = (e) => { state.job = findJob(JOB_MARKET_DATABASE, plainText(e.target.value.trim()), state.job, plainText); renderForm(); refresh(); };
 $("jobSearch").onkeydown = (e) => { if (e.key === "Enter") e.preventDefault(); };
 $("moreJobs").onclick = () => { state.moreJobs = !state.moreJobs; renderReport(); };
 $("edit").onclick = () => edit(1);

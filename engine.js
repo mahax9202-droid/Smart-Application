@@ -67,6 +67,22 @@ function applicationChecks(job, applicant) {
   return checks;
 }
 
+// The job whose title is closest to the typed words. The current job stays when nothing is a better match.
+function findJob(jobs, word, current, plain) {
+  if (!word) return current;
+  const rank = (job) => {
+    const titles = [plain(job.title), plain(job.titleAr)];
+    if (titles.includes(word)) return 0;
+    if (titles.some((x) => x.startsWith(word))) return 1;
+    if (titles.some((x) => x.includes(word))) return 2;
+    return plain(`${job.category} ${job.categoryAr}`).includes(word) ? 3 : 4;
+  };
+  const best = Math.min(...jobs.map(rank));
+  if (best === 4) return current;
+  const hits = jobs.filter((job) => rank(job) === best);
+  return (hits.find((job) => job.id === current) || hits[0]).id;
+}
+
 // Titles that job sites would misread, such as "Server" (a computer) for a waiter.
 const SEARCH_TITLES = {
   "ux-designer": "UX Designer",
@@ -98,4 +114,4 @@ function applyLinks(job, region) {
   ];
 }
 
-if (typeof module !== "undefined") module.exports = { EDUCATION_LEVELS, evaluateMatch, similarJobs, biggestBoost, paceWeeks, payPosition, applicationChecks, applyLinks };
+if (typeof module !== "undefined") module.exports = { EDUCATION_LEVELS, evaluateMatch, similarJobs, biggestBoost, paceWeeks, payPosition, applicationChecks, applyLinks, findJob };

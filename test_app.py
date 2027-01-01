@@ -350,3 +350,14 @@ def test_search_titles_belong_to_real_jobs():
     block = read("engine.js").split("SEARCH_TITLES = {")[1].split("};")[0]
     ids = re.findall(r'^  "([\w-]+)":', block, re.M)
     assert ids and set(ids) <= {job["id"] for job in JOBS}
+
+
+def test_typing_a_title_selects_that_job():
+    found = node("jobs.flatMap(j=>[j.title,j.titleAr].map(t=>[j.id,e.findJob(jobs,t.toLowerCase(),'teacher',x=>x.toLowerCase())]))")
+    assert len(found) == 2 * len(JOBS) and all(job == got for job, got in found)
+    assert node("[e.findJob(jobs,'','chef',x=>x),e.findJob(jobs,'zzzz','chef',x=>x)]") == ["chef", "chef"]
+
+
+def test_group_salary_is_labelled_as_a_group_average():
+    app = read("app.js")
+    assert "متوسط فئة «${g}»" in app and "Average for “${g}”" in app
