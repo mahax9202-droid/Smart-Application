@@ -54,7 +54,8 @@ function paceWeeks(weeks, hours) { return weeks ? Math.max(1, Math.round((weeks 
 // Where the expected monthly salary stands against the middle half of Saudi ads.
 function payPosition(pay, expected) {
   if (!expected || !pay.mid) return "unknown";
-  return expected < pay.low ? "below" : expected > pay.high ? "above" : "inside";
+  const least = Math.max(pay.low, pay.start && pay.start.from === "rule" ? pay.start.pay : 0);
+  return expected < least ? "below" : expected > pay.high ? "above" : "inside";
 }
 
 // Things employers ask for that are not part of the score. Unanswered questions are left out.
@@ -104,11 +105,13 @@ const SEARCH_TITLES = {
 };
 
 // Job sites that list open jobs in Saudi Arabia, with a search for this job where the site allows it.
-function applyLinks(job, region) {
+function applyLinks(job, region, towns = []) {
   const words = SEARCH_TITLES[job.id] || job.title.replace(/\s*\(.*?\)/g, "");
-  const place = region ? `${region}, Saudi Arabia` : "Saudi Arabia";
+  const town = towns.find((t) => t.name === region);
+  const place = [region, town && town.region, "Saudi Arabia"].filter(Boolean).join(", ");
+  const near = town ? "&distance=100" : ""; // a small town has few ads of its own, so nearby ones are included (miles)
   return [
-    { id: "linkedin", url: `https://www.linkedin.com/jobs/search/?keywords=${encodeURIComponent(words)}&location=${encodeURIComponent(place)}&f_TPR=r2592000` },
+    { id: "linkedin", url: `https://www.linkedin.com/jobs/search/?keywords=${encodeURIComponent(words)}&location=${encodeURIComponent(place)}&f_TPR=r2592000${near}` },
     { id: "bayt", url: `https://www.bayt.com/en/saudi-arabia/jobs/${words.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-jobs/` },
     { id: "jadarat", url: "https://jadarat.sa/Jadarat/ExploreJobs?JobTab=1" },
   ];

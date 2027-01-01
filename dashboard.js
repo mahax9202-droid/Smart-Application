@@ -39,7 +39,7 @@ function renderDashboard() {
   const t = TEXT[state.lang], jobs = jobsInField();
   hideTip();
   $("fields").replaceChildren(...fieldOptions(market.field));
-  const pick = (job) => () => { state.job = job.id; hideTip(); location.hash = "assess"; edit(1); renderForm(); save(); };
+  const pick = (job) => () => { state.job = job.id; state.chosen = true; hideTip(); location.hash = "assess"; edit(1); renderForm(); save(); };
   const paid = jobs.filter((j) => payFor(j).mid).sort((a, b) => payFor(b).mid - payFor(a).mid || payFor(b).high - payFor(a).high);
   const skills = SKILL_DEMAND[market.field], saudi = jobs.reduce((n, j) => n + payFor(j).ads, 0);
   const ads = market.field === "all" ? DATA_SUMMARY.postings_used + DATA_SUMMARY.ai_postings_2026 : market.field === "Artificial Intelligence" ? DATA_SUMMARY.ai_postings_2026 : jobs.reduce((n, j) => n + j.postings, 0);
@@ -53,7 +53,10 @@ function renderDashboard() {
   $("groupNote").textContent = market.field === "all" ? "" : t.groupsNote + groups.map((g) => t.groupItem(name(g), plain(g.women), plain(g.men))).join(state.lang === "ar" ? "، " : "; ") + ".";
   const wide = (list) => Math.max(...list.map((p) => p.high));
   $("yearsChart").replaceChildren(...payRows(SAUDI_PAY.byYears.map((p) => ({ label: t.yearsLabel[p.years], pay: p })), wide(SAUDI_PAY.byYears)));
-  $("regionChart").replaceChildren(...payRows(SAUDI_PAY.byRegion.map((p) => ({ label: name(p), pay: p })), wide(SAUDI_PAY.byRegion)));
+  const regions = SAUDI_PAY.byRegion.filter((p) => p.mid);
+  $("regionChart").replaceChildren(...payRows(regions.map((p) => ({ label: name(p), pay: p })), wide(regions)));
+  const wages = (list) => list.map((p) => chartRow(name(p), 0, (p.all / Math.max(...list.map((x) => x.all))) * 100, plain(p.all), [name(p), t.tipWomen(plain(p.women)), t.tipMen(plain(p.men))]));
+  $("ageChart").replaceChildren(...wages(SAUDI_PAY.official.byAge)); $("degreeChart").replaceChildren(...wages(SAUDI_PAY.official.byDegree));
 
   // The 2026 AI ads were collected separately, so their counts cannot be compared with the 2024 ones.
   const counted = jobs.filter((j) => market.field === "Artificial Intelligence" || !j.year).sort((a, b) => b.postings - a.postings);
@@ -61,10 +64,10 @@ function renderDashboard() {
   $("demandChart").replaceChildren(...counted.slice(0, TOP).map((j) => chartRow(name(j, "title"), 0, (j.postings / counted[0].postings) * 100, plain(j.postings), [name(j, "title"), t.tipPostings(plain(j.postings)), t.tipExperience(j.requiredExperience), t.tipPick], pick(j), t.pickJob(name(j, "title"), j.postings))));
   $("skillChart").replaceChildren(...skills.map((s) => chartRow(name(s), 0, s.pct, s.pct + "%", [name(s), t.tipSkill(s.pct)])));
 
-  const head = el("tr"); [t.jobColumn, t.usualSalary, t.saudiAds, t.experienceNeeded, t.tableSkills].forEach((h) => { const th = el("th", h); th.scope = "col"; head.append(th); });
+  const head = el("tr"); [t.jobColumn, t.startPay, t.usualSalary, t.saudiAds, t.experienceNeeded, t.tableSkills].forEach((h) => { const th = el("th", h); th.scope = "col"; head.append(th); });
   $("marketTable").replaceChildren(head, ...[...jobs].sort((a, b) => name(a, "title").localeCompare(name(b, "title"), state.lang)).map((j) => {
     const tr = el("tr"), th = el("th", name(j, "title")); th.scope = "row";
-    tr.append(th, el("td", shortPay(j)), el("td", plain(payFor(j).ads)), el("td", years(j.requiredExperience)), el("td", j.coreSkills.slice(0, 3).map((s) => name(s)).join(state.lang === "ar" ? "، " : ", ")));
+    tr.append(th, el("td", plain(payFor(j).start.pay)), el("td", shortPay(j)), el("td", plain(payFor(j).ads)), el("td", years(j.requiredExperience)), el("td", j.coreSkills.slice(0, 3).map((s) => name(s)).join(state.lang === "ar" ? "، " : ", ")));
     return tr;
   }));
   renderCompare();
@@ -75,7 +78,7 @@ function renderCompare() {
   $("compareA").replaceChildren(...jobGroups(JOB_MARKET_DATABASE, market.a)); $("compareB").replaceChildren(...jobGroups(JOB_MARKET_DATABASE, market.b));
   const pair = [market.a, market.b].map((id) => JOB_MARKET_DATABASE.find((j) => j.id === id));
   const rows = [
-    [t.yourScore, (j) => Object.keys(state.skills).length ? evaluateMatch(j, state).score + "%" : t.notYet], [t.usualSalary, shortPay],
+    [t.yourScore, (j) => Object.keys(state.skills).length ? evaluateMatch(j, state).score + "%" : t.notYet], [t.startPay, (j) => startPay(j).text], [t.usualSalary, shortPay],
     [t.experienceNeeded, (j) => years(j.requiredExperience)], [t.minDegree, degreeName], [t.saudiAds, (j) => plain(payFor(j).ads)],
     [t.tableSkills, (j) => j.coreSkills.map((s) => name(s)).join(state.lang === "ar" ? "، " : ", ")],
   ];

@@ -361,3 +361,65 @@ def test_typing_a_title_selects_that_job():
 def test_group_salary_is_labelled_as_a_group_average():
     app = read("app.js")
     assert "متوسط فئة «${g}»" in app and "Average for “${g}”" in app
+
+
+@pytest.mark.parametrize("job", JOBS, ids=lambda j: j["id"])
+def test_every_job_has_a_starting_salary(job):
+    pay = PAY["jobs"][job["id"]]
+    start = pay["start"]
+    assert 3_000 <= start["pay"] <= 10_000
+    if start["from"] == "rule":
+        assert start["pay"] == PAY["rules"][start["rule"]]["pay"]
+    elif start["from"] == "low":
+        assert start["pay"] == pay["low"]
+    elif start["from"] == "ads":
+        assert 5 <= start["ads"] <= pay["ads"] and start["pay"] <= pay["high"]
+    else:
+        assert start["from"] == "group" and start["ads"] >= 20 and "mid" not in pay
+
+
+def test_rules_name_real_jobs_once():
+    from saudi_salaries import RULES
+    named = [job for *_, jobs in RULES.values() for job in jobs.split()]
+    assert len(named) == len(set(named)) and set(named) <= {j["id"] for j in JOBS}
+    assert {k: r["pay"] for k, r in PAY["rules"].items()} == {k: r[0] for k, r in RULES.items()}
+
+
+def test_all_regions_are_listed_with_harmah_first():
+    assert [(t["name"], t["nameAr"], t["region"]) for t in PAY["towns"]] == [("Harmah", "حرمة", "Riyadh")]
+    regions = {r["name"]: r for r in PAY["byRegion"]}
+    assert len(regions) == len(PAY["byRegion"]) == 13 and "Riyadh" in regions
+    assert all(("mid" in r) == (r["ads"] >= 20) for r in regions.values())
+    page, app = read("index.html"), read("app.js")
+    step = page[page.index('data-step="1"'):page.index('data-step="2"')]
+    assert step.index('id="region"') < step.index('id="job"') < step.index('id="jobCard"') < step.index('id="modeResume"')
+    assert app.index("...towns.map") < app.index("...regions.map")
+
+
+def test_harmah_search_includes_nearby_ads():
+    for region, place, near in [("Harmah", "Harmah, Riyadh, Saudi Arabia", ["100"]), ("Al Jawf", "Al Jawf, Saudi Arabia", None)]:
+        query = parse_qs(urlsplit(node(f"e.applyLinks(jobs[0],{json.dumps(region)},pay.towns)[0].url")).query)
+        assert query["location"] == [place] and query.get("distance") == near
+
+
+def test_expected_salary_respects_the_official_minimum():
+    pay = {"low": 4000, "mid": 5000, "high": 5500, "start": {"from": "rule", "pay": 6000}}
+    assert node("[5000,6000].map(x=>e.payPosition(input,x))", pay) == ["below", "above"]
+
+
+def test_official_wages_are_checked():
+    pytest.importorskip("pandas")
+    from saudi_salaries import WAGES, AGES, official_wages, sheet_rows
+    good = [{"A": "Youth", "B": "15-24", "C": "6009.6", "D": "4723.5", "E": "5729.6"}]
+    assert official_wages(good, {"15-24": ""}, "B") == {"15-24": {"women": 4720, "men": 6010, "all": 5730}}
+    for bad in [{"E": "9000"}, {"C": "0"}, {"B": "25-34"}]:
+        with pytest.raises(ValueError):
+            official_wages([good[0] | bad], {"15-24": ""}, "B")
+    if WAGES.exists():
+        found = official_wages(sheet_rows(WAGES, "Table 6-1-1"), AGES, "B")
+        assert [{k: a[k] for k in ("women", "men", "all")} for a in PAY["official"]["byAge"]] == list(found.values())
+
+
+def test_a_resume_keeps_the_job_the_applicant_chose():
+    app = read("app.js")
+    assert "r.picked = !state.chosen" in app and app.count("resumeDone: (n, picked)") == 2 and "chosen: false" in app

@@ -1,7 +1,7 @@
 # 🚀 Smart-Application: Job Match & Readiness Predictor
 
 > **Smart Application** is a Machine Learning Fundamentals program project that predicts job readiness based on skills and experience and explains its predictions.  
-> Benchmarked against real job ads: **LinkedIn (2023–2024)**, **AI job ads (October 2026)** and **Saudi salaries from Jadarat**.  
+> Benchmarked against real job ads: **LinkedIn (2023–2024)**, **AI job ads (October 2026)** and **Saudi salaries from Jadarat, GASTAT (Q3 2026) and the Ministry of Human Resources**.  
 > Built with the **Antigravity IDE**, Arabic first with English support, for phones and computers.
 
 **Live app:** https://nouraalmedlej.github.io/Smart-Application/
@@ -36,7 +36,7 @@ Applicants can **answer the questions** or **upload a resume** (PDF, DOCX, TXT o
    - `4`: Advanced
    - `5`: Expert
 
-**Extra questions (optional):** current situation, English level, professional licence (only for jobs that need one), expected salary, preferred region, weekly study hours, work to show an employer, and whether the CV is up to date. They add a "Before you apply" checklist, compare the expected salary with Saudi ads and adjust the learning time. **They never change the match score.**
+**Extra questions (optional):** current situation, English level, professional licence (only for jobs that need one), expected salary, weekly study hours, work to show an employer, and whether the CV is up to date. They add a "Before you apply" checklist, compare the expected salary with Saudi ads and adjust the learning time. **They never change the match score.**
 
 ---
 
@@ -89,12 +89,12 @@ The result, where to apply, the skills and the salary are shown first. Similar j
 ---
 
 ### 5. Job Market Dashboard (لوحة سوق العمل)
-- Monthly Saudi salaries by job, experience and region, postings per job and most requested skills, filtered by field.
+- Monthly Saudi salaries by job, experience and region, official wages by age and degree, postings per job and most requested skills, filtered by field.
 - Side-by-side comparison of any two jobs, including the applicant's score for each.
 - The same data as a table.
 
 ### 6. Where to Apply (أين تقدّم؟)
-- **LinkedIn:** searches for the chosen job in Saudi Arabia, or in the region the applicant prefers, limited to ads from the last 30 days.
+- **LinkedIn:** searches for the chosen job in Saudi Arabia, or in the region the applicant chose, limited to ads from the last 30 days.
 - **Bayt.com:** opens its page for that job in Saudi Arabia.
 - **Jadarat:** opens the national platform's list of private-sector jobs and shows the job name to search for, because the platform has no direct search link.
 - The links open live results on those sites. The app does not check whether a single ad is still open, so the applicant should check the closing date in the ad.
@@ -138,10 +138,12 @@ Very few ads use the title "Prompt Engineer", so that role is based on AI job ad
 
 ### Saudi salaries
 
-`scripts/saudi_salaries.py` builds `data/saudi.js` from two sources:
+`scripts/saudi_salaries.py` builds `data/saudi.js` from four sources:
 
 - [Job Postings in Saudi Arabia](https://www.kaggle.com/datasets/moayadalkhozayem/job-postings-in-saudi-arabia): ads from the Jadarat platform (CC0).
 - [Average private-sector salaries by profession](https://datasource.kapsarc.org/explore/dataset/average-salaries-in-the-private-sector-by-main-profession-nationality-and-gende0/): KAPSARC data portal, 2022.
+- [Labor Market Statistics, third quarter of 2026](https://www.stats.gov.sa/): average wages of Saudis by age and degree (GASTAT). It has no wages by job or by region.
+- Saudization decisions of the Ministry of Human Resources: the lowest salary that counts a Saudi employee, for [engineering (8,000)](https://www.spa.gov.sa/N2481123), [marketing (5,500)](https://www.okaz.com.sa/local/na/2231843), [accounting (6,000, or 4,500 with a diploma)](https://www.spa.gov.sa/ar/w2429184), [health (7,000 specialists, 5,000 technicians)](https://www.spa.gov.sa/N2422824), [pharmacists (7,000)](https://www.hrsd.gov.sa/media-center/news/1081541), [IT (7,000 specialists, 5,000 technicians)](https://www.hrsd.gov.sa/media-center/news/841823) and [legal jobs (5,500)](https://www.hrsd.gov.sa/media-center/news/972498).
 
 | Step | Ads |
 |---|---|
@@ -154,13 +156,25 @@ Very few ads use the title "Prompt Engineer", so that role is based on AI job ad
 
 - A job shows a salary range only when it has at least 5 ads from 4 employers. That is 44 of the 96 jobs. The others show the official average for their profession group, for Saudi women and men.
 - The range is the middle half of the ads, and the marked value is the median.
-- **Limits:** the ads are from late 2022 and early 2023, and more than half ask for no experience, so experienced people can expect more. The new AI jobs have no Saudi ads with salaries, so they show the group average.
+- **Starting salary:** every job shows one as soon as it is selected. It uses the first of these that exists:
+
+| Source | Jobs |
+|---|---|
+| The ministry's minimum for that profession (2021–2026) | 42 |
+| Median of ads for that job that ask for one year or less | 18 |
+| Lower end of the usual range for that job | 8 |
+| Median of beginner ads in the whole job group | 28 |
+
+- The ministry's minimum is a condition for counting the employee in the Saudization rate. It is not a promise of pay, and small companies may be exempt. The announcements name only some professions, so we matched the jobs in the app to them, including the AI and data jobs under IT specialists.
+- **Regions:** all 13 regions are listed, after Harmah (in the Riyadh region). Regions with fewer than 20 ads show no salary: Hail, Tabuk, Jazan, Najran, Northern Borders and Al Jawf.
+- **Checks on the official table:** the average for everyone must lie between men and women, every wanted row must be present, and wages are rounded to 10 riyals.
+- **Limits:** the ads are from late 2022 and early 2023, and more than half ask for no experience, so experienced people can expect more. The new AI jobs have no Saudi ads with salaries, so their usual salary is the group average.
 
 ---
 
 ## ✅ Testing
 
-- **App:** 232 tests check the score formula on 3,000 random applicants, every status message, all 96 jobs, resume reading in Arabic and English, the cleaning rules for jobs and Saudi salaries, the extra questions, the links to job sites, and both languages.
+- **App:** 334 tests check the score formula on 3,000 random applicants, every status message, all 96 jobs, resume reading in Arabic and English, the cleaning rules for jobs and Saudi salaries, the extra questions, the starting salaries, the regions, the links to job sites, and both languages.
 - **Model:** `train_model.py` learns to recognise a job role from the skills in a posting. Across 92 roles it picks the right one for **48%** of postings, and the right one is in its top three for **74%**. Always choosing the most common role is right for 8%. No company appears in both training and testing. Details are in `model_evaluation.json`.
 - The readiness score itself uses the formula above, not the model.
 

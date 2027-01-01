@@ -26,6 +26,10 @@
     <ol id="steps"></ol>
     <section data-step="1">
       <h2 tabindex="-1" data-t="step1"></h2><p class="lead" data-t="tagline"></p>
+      <div class="field"><label for="region"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span data-t="region"></span></label><select id="region"></select><p class="hint" id="regionNote" role="status"></p></div>
+      <div class="field"><label for="jobSearch"><span data-t="jobSearch"></span></label><input type="search" id="jobSearch" autocomplete="off"></div>
+      <div class="field"><label for="job"><svg class="icon" aria-hidden="true"><use href="#i-briefcase"/></svg><span data-t="job"></span></label><select id="job"></select><p class="hint" id="jobCount" role="status"></p></div>
+      <dl id="jobCard"></dl>
       <div class="mode" role="group" data-label="modeLabel">
         <button type="button" id="modeQuestions"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg><span data-t="modeQuestions"></span></button>
         <button type="button" id="modeResume"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg><span data-t="modeResume"></span></button>
@@ -38,9 +42,6 @@
         <p id="resumeNote" role="status"></p>
       </div>
       <div id="questions">
-        <div class="field"><label for="jobSearch"><span data-t="jobSearch"></span></label><input type="search" id="jobSearch" autocomplete="off"></div>
-        <div class="field"><label for="job"><svg class="icon" aria-hidden="true"><use href="#i-briefcase"/></svg><span data-t="job"></span></label><select id="job"></select><p class="hint" id="jobCount" role="status"></p></div>
-        <dl id="jobCard"></dl>
         <div class="presets"><span data-t="examples"></span><div id="presets"></div></div>
       </div>
     </section>
@@ -59,10 +60,7 @@
     </section>
     <section data-step="4" hidden>
       <h2 tabindex="-1" data-t="step4"></h2><p class="lead" data-t="step4Lead"></p>
-      <div class="pick">
-        <div class="field"><label for="expected"><svg class="icon" aria-hidden="true"><use href="#i-money"/></svg><span data-t="expected"></span></label><input type="text" id="expected" inputmode="numeric" autocomplete="off" maxlength="9" aria-describedby="expectedHint"><p class="hint" id="expectedHint" data-t="expectedHint"></p></div>
-        <div class="field"><label for="region"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span data-t="region"></span></label><select id="region"></select></div>
-      </div>
+      <div class="field"><label for="expected"><svg class="icon" aria-hidden="true"><use href="#i-money"/></svg><span data-t="expected"></span></label><input type="text" id="expected" inputmode="numeric" autocomplete="off" maxlength="9" aria-describedby="expectedHint"><p class="hint" id="expectedHint" data-t="expectedHint"></p></div>
       <div id="choices4"></div>
     </section>
     <div class="go"><button type="button" class="quiet" id="back"><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg><span data-t="back"></span></button><button type="submit" class="main" id="next"><span id="nextText"></span><svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></button></div>
@@ -107,6 +105,8 @@
   <div class="columns">
     <section><h3 data-t="chartYears"></h3><p class="hint" data-t="chartAllJobs"></p><ul id="yearsChart" class="pay-rows"></ul></section>
     <section><h3 data-t="chartRegions"></h3><p class="hint" data-t="chartAllJobs"></p><ul id="regionChart" class="pay-rows"></ul></section>
+    <section><h3 data-t="chartAge"></h3><p class="hint" data-t="officialHint"></p><ul id="ageChart" class="pay-rows"></ul></section>
+    <section><h3 data-t="chartDegree"></h3><p class="hint" data-t="officialHint"></p><ul id="degreeChart" class="pay-rows"></ul></section>
     <section><h3 data-t="chartDemand"></h3><p class="hint" id="demandNote"></p><ul id="demandChart"></ul></section>
     <section><h3 data-t="chartSkills"></h3><p class="hint" data-t="chartSkillsHint"></p><ul id="skillChart"></ul></section>
   </div>
