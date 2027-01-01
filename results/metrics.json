@@ -1,0 +1,65 @@
+{
+  "task": "Fit (Potential or Good) vs No Fit",
+  "pairs": 7987,
+  "resumes": 643,
+  "jobs": 351,
+  "test": "5x5 cross-validation: every test resume and every test job is unseen",
+  "baseline_accuracy": 0.5000626017278077,
+  "logistic": {
+    "accuracy": 0.6573181419807187,
+    "macro_f1": 0.6572871113749919,
+    "roc_auc": 0.7068195581626886,
+    "brier": 0.21988948603983832
+  },
+  "random_forest": {
+    "accuracy": 0.6799799674471015,
+    "macro_f1": 0.6793607209088107,
+    "roc_auc": 0.740986699182257,
+    "brier": 0.20521954405944107
+  },
+  "logistic_95_interval": {
+    "accuracy": [
+      0.6374565340930513,
+      0.675524689959743
+    ],
+    "roc_auc": [
+      0.6809448240865943,
+      0.7285537018701148
+    ]
+  },
+  "error_analysis": {
+    "correct_by_original_label": {
+      "No Fit": 0.6478837966441272,
+      "Potential Fit": 0.6536536536536537,
+      "Good Fit": 0.6798597194388778
+    },
+    "clear_results": {
+      "share_of_pairs": 0.593965193439339,
+      "accuracy": 0.721964586846543
+    },
+    "too_close_to_call": {
+      "share_of_pairs": 0.40603480656066104,
+      "accuracy": 0.5627505396238052
+    }
+  },
+  "confusion_matrix": [
+    [
+      2587,
+      1406
+    ],
+    [
+      1331,
+      2663
+    ]
+  ],
+  "weights": {
+    "text_similarity": 0.3753,
+    "keyword_coverage": 0.0406,
+    "title_coverage": -0.1004,
+    "skill_coverage": 0.2693,
+    "missing_skills": -0.0808,
+    "years_required": 0.307,
+    "years_gap": -0.6947,
+    "education_gap": -0.0299
+  }
+}
