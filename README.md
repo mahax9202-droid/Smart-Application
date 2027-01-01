@@ -1,101 +1,63 @@
-# 🚀 Smart-Application: Job Match & Readiness Predictor
+# Smart Application
 
-> **Smart Application** is a Machine Learning Fundamentals program project that predicts job readiness based on skills and experience and explains its predictions.  
-> Benchmarked against real-world data from **LinkedIn Job Postings (2023–2024)**.  
-> Designed with modern glassmorphism, responsive micro-animations, bilingual support (English & العربية), and strict adherence to the **Anti-Gravity Design Prompt**.
+Estimates how well a resume fits a job description and explains what moved the result, in English and Arabic.
 
----
+Team project for **Applied Machine Learning Fundamentals**, [SDAIA Academy](https://github.com/SDAIAAcademy).
 
-## 🌟 Key Capabilities & Architecture
+## Results
 
-### 1. User Interface & Core Experience (UI/UX)
-- **Simplicity & Minimalism:** A clean, uncluttered layout with zero redundant inputs.
-- **Supportive & Positive Framing:** Evaluations never display a cold "rejection". Results guide candidates toward clear, actionable milestones.
-- **High Visual Impact:** Animated radial SVG gauge with smooth score transitions, progress meters, and dynamic status badges.
-- **Bilingual (English / العربية):** Seamless 1-click toggle with full RTL/LTR typography adjustment (using Google Fonts `Outfit` & `Cairo`).
-- **Dark & Light Modes:** Executive dark theme by default with smooth light mode toggle.
+The task is to separate pairs labelled *No Fit* from pairs labelled *Potential Fit* or *Good Fit*. Every resume and every job in each test was unseen during training.
 
----
+| Model | Accuracy | Macro F1 | ROC AUC |
+|---|---|---|---|
+| Always guess one class | 50.0% | 0.33 | 0.50 |
+| **Logistic regression (used in the app)** | **65.7%** | **0.66** | **0.71** |
+| Random forest | 68.0% | 0.68 | 0.74 |
 
-### 2. Core Inputs Section (بيانات المتقدم)
-1. **Degree / Education Level:** High School / Diploma, Bachelor's Degree, Master's Degree, Ph.D. / Doctorate.
-2. **Target Job:** 12+ real-world tech & data roles derived from LinkedIn 2023–2024 hiring patterns (e.g., Machine Learning Engineer, Data Scientist, Frontend Developer, DevOps Engineer, Full Stack Engineer, Cloud Solutions Architect).
-3. **Years of Experience:** Dual input control (Range Slider + dynamic value indicator).
-4. **Technical Skills & Proficiency:** Interactive **0 to 5 Proficiency Scale**:
-   - `0`: None
-   - `1`: Novice
-   - `2`: Familiar
-   - `3`: Intermediate
-   - `4`: Advanced
-   - `5`: Expert
+The 95% interval for the app's accuracy is 63.7% to 67.6%. The random forest scores slightly higher, but logistic regression lets the page show exactly what raised or lowered each result.
 
----
+![Confusion matrix and calibration chart](results/evaluation.png)
 
-### 3. Matching & Readiness Logic (منطق التقييم والقياس)
+**Where it is wrong:** the app calls a score between 40% and 60% "too close to call". That covers 41% of pairs, where it is right only 56% of the time. On the rest it is right 72% of the time.
 
-The system computes a balanced **Overall Match Score (0–100%)** combining:
-- **Skill Alignment (65% Weight):** Evaluates candidate's level on each core competency against target role requirements.
-- **Experience Alignment (25% Weight):** Uses a non-punitive progression curve ensuring early-career candidates receive supportive scoring.
-- **Education Level (10% Weight):** Factoring degree qualifications.
+## How it works
 
-#### Exact Status Messages:
-- **80% – 100%:** *"Excellent Match — You are highly qualified for this job."*  
-  *(تطابق ممتاز — أنت مؤهل تماماً لهذه الوظيفة)*
-- **70% – 79%:** *"You are close to being qualified for this job."*  
-  *(أنت قريب جداً من التأهل لهذه الوظيفة)*
-- **Below 70%:** *"Unfortunately, you are not currently qualified for this job. Explore similar jobs that match your skills."*  
-  *(للأسف، أنت لست مؤهلاً حالياً لهذه الوظيفة. استكشف وظائف مشابهة تتناسب مع مهاراتك)*
+1. Both texts become eight numbers: text similarity, keyword and title coverage, skills found and missing, years required, experience gap and education gap.
+2. Logistic regression turns them into a chance of fit.
+3. The same model runs in the browser, so the text never leaves the device.
 
-#### Growth Potential Meter:
-- Translates missing competencies into an attainable development duration:  
-  `"You need about X weeks of development to become ready"`  
-  *(تحتاج إلى حوالي X أسابيع من التطوير لتصبح جاهزاً)*
+## How it was tested
 
----
+- **No overlap.** In the dataset's own split, 99.9% of test rows use a resume that is also in the training file. This project uses 5×5 cross-validation that holds out both the resumes and the jobs.
+- **Nothing learned from test text.** Word weights are fitted on the training part of each fold only.
+- **Honest interval.** Uncertainty is measured by resampling whole jobs, because rows from one job are related.
+- **Same answer in both languages of code.** A test compares the Python and browser models on more than 300 pairs.
 
-### 4. Output & Results Layout (3 Structured Visual Blocks)
+## Run it
 
-1. **Top Dashboard (Visual Overview):**
-   - Animated **Match Score Gauge** (/100) with glowing gradient arc.
-   - **Growth Potential Meter** showing time-to-readiness estimate and progress bar.
-   - Quick KPI indicators (Skill Fit %, Experience Delta, Education verification).
+Open `index.html` in a browser. Nothing needs installing.
 
-2. **Job Alignment Breakdown:**
-   - Target Job Title, category, salary benchmarks ($/yr), and market demand.
-   - **Required Experience vs. Applicant Experience:** Visual comparative dual-bar meter.
-   - **Required Skills vs. Missing Skills:** Clearly separates *Matched & Acquired Skills* from *Identified Skill Gaps*.
+To retrain and test:
 
-3. **Actionable Recommendations:**
-   - **Similar Job Recommendations:** Evaluates all dataset roles against current candidate skills and presents top alternatives with match percentages (*Shown to ALL applicants*).
-   - **Skill Development Recommendations:** Highlights key skills needing improvement with prioritized guidance (*Shown ONLY when Match < 70%*).
-   - **Readiness Improvement Plan:** Structured milestone roadmap (Weeks 1–2, 3–4, 5+) tailored to the target job.
-
----
-
-## 🏃 Quick Start & How to Run
-
-### Method 1: Local Server (Recommended)
-Run the Python launcher in your terminal:
 ```bash
-py server.py
+pip install -r requirements.txt
+python src/train.py
+python -m pytest
 ```
-Or with standard Python:
-```bash
-python -m http.server 8080
-```
-Then open your browser at:  
-👉 **`http://localhost:8080/index.html`**
 
-### Method 2: Direct Browser Launch
-Simply double-click `index.html` in Windows File Explorer or open it in Google Chrome / Edge.
+The first run downloads the dataset, about 69 MB. The browser comparison test also needs Node.js.
 
----
----
+## Limits
 
-## 🎓 Program
+- It reads English text only. Arabic is for the interface.
+- Skills are matched from a fixed list, so unlisted skills are missed.
+- The dataset does not explain how its labels were decided, and it has only 351 different jobs.
+- It has not been tested for fairness between groups of people. Use it to find gaps in a resume, not to accept or reject anyone.
 
-**Applied Machine Learning Fundamentals**  
-**SDAIA Academy**
+## Data
 
-[GitHub](https://github.com/SDAIAAcademy)
-```
+[resume-job-description-fit](https://huggingface.co/datasets/cnamuangtoun/resume-job-description-fit) on Hugging Face: 7,987 usable pairs, 643 resumes and 351 jobs. The dataset page states no license, so the data is not copied into this repository.
+
+## Team
+
+[mahax9202-droid](https://github.com/mahax9202-droid) · [nouraalmedlej](https://github.com/nouraalmedlej) · [JanaAlharbiii](https://github.com/JanaAlharbiii)

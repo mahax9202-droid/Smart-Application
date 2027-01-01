@@ -84,3 +84,6 @@ Thumbs.db
 *.log
 tempCodeRunnerFile.py
 .ruff_cache/
+
+# Downloaded dataset
+data/
