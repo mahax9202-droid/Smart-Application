@@ -138,10 +138,10 @@ Very few ads use the title "Prompt Engineer", so that role is based on AI job ad
 
 ### Saudi salaries
 
-`scripts/saudi_salaries.py` builds `data/saudi.js` from four sources:
+`scripts/saudi_salaries.py` builds `data/saudi.js` from these sources:
 
 - [Job Postings in Saudi Arabia](https://www.kaggle.com/datasets/moayadalkhozayem/job-postings-in-saudi-arabia): ads from the Jadarat platform (CC0).
-- [Average private-sector salaries by profession](https://datasource.kapsarc.org/explore/dataset/average-salaries-in-the-private-sector-by-main-profession-nationality-and-gende0/): KAPSARC data portal, 2022.
+- [Labor Market Snapshot, third quarter of 2026](https://nlo.gov.sa/ar/products/reports/labor-force-snapshpt-report-q3-2026/), page 24: average wage of Saudis in the private sector by occupation group (National Labor Observatory, Ministry of Human Resources data). Basic salary and housing only, for all experience levels.
 - [Labor Market Statistics, third quarter of 2026](https://www.stats.gov.sa/): average wages of Saudis by age and degree (GASTAT). It has no wages by job or by region.
 - Saudization decisions of the Ministry of Human Resources: the lowest salary that counts a Saudi employee, for [engineering (8,000)](https://www.spa.gov.sa/N2481123), [marketing (5,500)](https://www.okaz.com.sa/local/na/2231843), [accounting (6,000, or 4,500 with a diploma)](https://www.spa.gov.sa/ar/w2429184), [health (7,000 specialists, 5,000 technicians)](https://www.spa.gov.sa/N2422824), [pharmacists (7,000)](https://www.hrsd.gov.sa/media-center/news/1081541), [IT (7,000 specialists, 5,000 technicians)](https://www.hrsd.gov.sa/media-center/news/841823) and [legal jobs (5,500)](https://www.hrsd.gov.sa/media-center/news/972498).
 
@@ -154,7 +154,8 @@ Very few ads use the title "Prompt Engineer", so that role is based on AI job ad
 | **Clean ads** | **1,342** |
 | Matching a job in the app | 1,081 |
 
-- A job shows a salary range only when it has at least 5 ads from 4 employers. That is 44 of the 96 jobs. The others show the official average for their profession group, for Saudi women and men.
+- A job shows a salary range only when it has at least 5 ads from 4 employers. That is 44 of the 96 jobs. Every job also shows the 2026 average of its occupation group. We placed the jobs in groups by the international classification (ISCO-08).
+- **Check on the group averages:** weighted by the number of Saudis in each group, they give SAR 9,575, within 1% of the published average of SAR 9,653.
 - The range is the middle half of the ads, and the marked value is the median.
 - **Starting salary:** every job shows one as soon as it is selected. It uses the first of these that exists:
 
@@ -168,7 +169,7 @@ Very few ads use the title "Prompt Engineer", so that role is based on AI job ad
 - The ministry's minimum is a condition for counting the employee in the Saudization rate. It is not a promise of pay, and small companies may be exempt. The announcements name only some professions, so we matched the jobs in the app to them, including the AI and data jobs under IT specialists.
 - **Regions:** all 13 regions are listed, after Harmah (in the Riyadh region). Regions with fewer than 20 ads show no salary: Hail, Tabuk, Jazan, Najran, Northern Borders and Al Jawf.
 - **Checks on the official table:** the average for everyone must lie between men and women, every wanted row must be present, and wages are rounded to 10 riyals.
-- **Limits:** the ads are from late 2022 and early 2023, and more than half ask for no experience, so experienced people can expect more. The new AI jobs have no Saudi ads with salaries, so their usual salary is the group average.
+- **Limits:** the ads are from late 2022 and early 2023, and more than half ask for no experience, so experienced people can expect more. The new AI jobs have no Saudi ads with salaries, so only the starting salary and the group average are shown.
 
 ---
 

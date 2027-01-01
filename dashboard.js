@@ -50,7 +50,7 @@ function renderDashboard() {
   $("salaryChart").replaceChildren(...payRows(shown.map((j) => ({ label: name(j, "title"), pay: payFor(j), pick: pick(j), pickLabel: `${name(j, "title")}: ${payText(payFor(j))}. ${t.tipPick}` })), step * parts));
   $("salaryAxis").replaceChildren(...(paid.length ? Array.from({ length: parts + 1 }, (_, i) => { const s = el("span"), b = el("bdi", plain(i * step)); b.dir = "ltr"; s.append(b); return s; }) : []));
   const groups = [...new Set(jobs.map((j) => payFor(j).group))].map((g) => SAUDI_PAY.groups[g]);
-  $("groupNote").textContent = market.field === "all" ? "" : t.groupsNote + groups.map((g) => t.groupItem(name(g), plain(g.women), plain(g.men))).join(state.lang === "ar" ? "، " : "; ") + ".";
+  $("groupNote").textContent = market.field === "all" ? t.allNote(plain(SAUDI_PAY.private.all), plain(SAUDI_PAY.private.median)) : t.groupsNote + groups.map((g) => t.groupItem(name(g), plain(g.pay))).join(state.lang === "ar" ? "، " : "; ") + ".";
   const wide = (list) => Math.max(...list.map((p) => p.high));
   $("yearsChart").replaceChildren(...payRows(SAUDI_PAY.byYears.map((p) => ({ label: t.yearsLabel[p.years], pay: p })), wide(SAUDI_PAY.byYears)));
   const regions = SAUDI_PAY.byRegion.filter((p) => p.mid);
@@ -64,10 +64,10 @@ function renderDashboard() {
   $("demandChart").replaceChildren(...counted.slice(0, TOP).map((j) => chartRow(name(j, "title"), 0, (j.postings / counted[0].postings) * 100, plain(j.postings), [name(j, "title"), t.tipPostings(plain(j.postings)), t.tipExperience(j.requiredExperience), t.tipPick], pick(j), t.pickJob(name(j, "title"), j.postings))));
   $("skillChart").replaceChildren(...skills.map((s) => chartRow(name(s), 0, s.pct, s.pct + "%", [name(s), t.tipSkill(s.pct)])));
 
-  const head = el("tr"); [t.jobColumn, t.startPay, t.usualSalary, t.saudiAds, t.experienceNeeded, t.tableSkills].forEach((h) => { const th = el("th", h); th.scope = "col"; head.append(th); });
+  const head = el("tr"); [t.jobColumn, t.startPay, t.groupPay, t.adsPay, t.saudiAds, t.experienceNeeded, t.tableSkills].forEach((h) => { const th = el("th", h); th.scope = "col"; head.append(th); });
   $("marketTable").replaceChildren(head, ...[...jobs].sort((a, b) => name(a, "title").localeCompare(name(b, "title"), state.lang)).map((j) => {
     const tr = el("tr"), th = el("th", name(j, "title")); th.scope = "row";
-    tr.append(th, el("td", plain(payFor(j).start.pay)), el("td", shortPay(j)), el("td", plain(payFor(j).ads)), el("td", years(j.requiredExperience)), el("td", j.coreSkills.slice(0, 3).map((s) => name(s)).join(state.lang === "ar" ? "، " : ", ")));
+    tr.append(th, el("td", plain(payFor(j).start.pay)), el("td", plain(SAUDI_PAY.groups[payFor(j).group].pay)), el("td", payFor(j).mid ? plain(payFor(j).mid) : "–"), el("td", plain(payFor(j).ads)), el("td", years(j.requiredExperience)), el("td", j.coreSkills.slice(0, 3).map((s) => name(s)).join(state.lang === "ar" ? "، " : ", ")));
     return tr;
   }));
   renderCompare();
@@ -78,7 +78,7 @@ function renderCompare() {
   $("compareA").replaceChildren(...jobGroups(JOB_MARKET_DATABASE, market.a)); $("compareB").replaceChildren(...jobGroups(JOB_MARKET_DATABASE, market.b));
   const pair = [market.a, market.b].map((id) => JOB_MARKET_DATABASE.find((j) => j.id === id));
   const rows = [
-    [t.yourScore, (j) => Object.keys(state.skills).length ? evaluateMatch(j, state).score + "%" : t.notYet], [t.startPay, (j) => startPay(j).text], [t.usualSalary, shortPay],
+    [t.yourScore, (j) => Object.keys(state.skills).length ? evaluateMatch(j, state).score + "%" : t.notYet], [t.startPay, (j) => startPay(j).text], [t.groupPay, groupPay], [t.adsPay, adsPay],
     [t.experienceNeeded, (j) => years(j.requiredExperience)], [t.minDegree, degreeName], [t.saudiAds, (j) => plain(payFor(j).ads)],
     [t.tableSkills, (j) => j.coreSkills.map((s) => name(s)).join(state.lang === "ar" ? "، " : ", ")],
   ];

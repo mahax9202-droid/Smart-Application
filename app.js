@@ -33,9 +33,9 @@ const TEXT = {
     payRange: (a, b) => a === b ? `نحو ${a} ريال شهرياً` : `من ${a} إلى ${b} ريال شهرياً`, payMiddle: (v) => `الوسيط ${v}`, payExpected: "توقعك", payBand: "نصف الإعلانات",
     payFrom: (n) => `${n} ${n >= 3 && n <= 10 ? "إعلانات" : "إعلاناً"} من جدارات، 2022–2023`,
     payPosition: { below: "توقعك أقل من معظم الإعلانات. يمكنك طلب راتب أعلى.", inside: "توقعك ضمن النطاق المعتاد في الإعلانات.", above: "توقعك أعلى من معظم الإعلانات. جهّز ما يبرره من خبرة وأعمال." },
-    payGroup: "إعلانات هذه الوظيفة قليلة، فهذا متوسط السعوديين في الفئة كلها (القطاع الخاص، 2022).", payFew: "متوسط الفئة، لقلة الإعلانات",
+    payGroup: "متوسط السعوديين في القطاع الخاص بكل سنوات الخبرة: الراتب الأساسي وبدل السكن. المرصد الوطني للعمل، الربع الثالث 2026.",
     
-    payShort: (v) => `نحو ${v} ريال شهرياً`, payGroupName: (g) => `متوسط فئة «${g}»`, payGroupValue: (w, m) => `${w} ريال للنساء، ${m} للرجال`, usualSalary: "الراتب المعتاد", englishShare: (n) => `تطلبها ${n}% من الإعلانات السعودية`, 
+    payShort: (v) => `نحو ${v} ريال شهرياً`, payGroupName: (g) => `متوسط فئة «${g}» 2026`, groupPay: "متوسط الفئة 2026", adsPay: "راتب الإعلانات 2022–2023", englishShare: (n) => `تطلبها ${n}% من الإعلانات السعودية`, 
     apply: "أين تقدّم؟", applyHint: "تفتح الإعلانات المنشورة حالياً في السعودية. تأكد من موعد الإغلاق في الإعلان.", applySites: { linkedin: ["لينكدإن", "آخر 30 يوماً"], bayt: ["بيت.كوم", "وظائف في السعودية"], jadarat: ["جدارات", (j) => `ابحث فيها عن «${j}»`] }, newTab: "يفتح في صفحة جديدة", aboutData: "عن البيانات",
     checks: "قبل أن تقدّم",
     check: {
@@ -49,7 +49,7 @@ const TEXT = {
     byPrompting: (n) => `متطلباتها من ${n} إعلاناً لوظائف ذكاء اصطناعي تطلب كتابة الأوامر (2026).`,
     pace: (h) => `الخطة على أساس ${h} ${h <= 10 ? "ساعات" : "ساعة"} أسبوعياً.`, 
     chartYears: "الراتب حسب الخبرة", chartAge: "متوسط الأجر حسب العمر", chartDegree: "متوسط الأجر حسب المؤهل", officialHint: "السعوديون، الربع الثالث 2026، الهيئة العامة للإحصاء", tipWomen: (v) => `النساء: ${v} ريال`, tipMen: (v) => `الرجال: ${v} ريال`, chartRegions: "الراتب حسب المنطقة", chartAllJobs: "ريال شهرياً", yearsLabel: { 0: "بدون خبرة", 2: "2–3 سنوات", 4: "4–6 سنوات", "7+": "7 سنوات فأكثر" },
-    salaryHint: (n) => `الشريط: نصف الإعلانات. الخط: الوسيط.${n}`, noRange: "لا توجد إعلانات سعودية كافية في هذا المجال لتحديد نطاق.", groupsNote: "المتوسط الرسمي لرواتب السعوديين في القطاع الخاص (2022): ", groupItem: (g, w, m) => `${g}: ${w} للنساء و${m} للرجال`, saudiAds: "إعلانات جدارات", kpiSaudi: "إعلانات سعودية", tipMiddle: (v) => `الراتب الوسيط: ${v} ريال`, tipRange: (a, b) => `نصف الإعلانات بين ${a} و${b} ريال`, tipAds: (n) => `إعلانات جدارات: ${n}`,
+    salaryHint: (n) => `الشريط: نصف الإعلانات. الخط: الوسيط.${n}`, noRange: "لا توجد إعلانات سعودية كافية في هذا المجال لتحديد نطاق.", groupsNote: "متوسط السعوديين في القطاع الخاص، الربع الثالث 2026: ", groupItem: (g, v) => `${g} ${v} ريال`, allNote: (all, mid) => `متوسط السعوديين في القطاع الخاص ${all} ريال، ونصفهم يتقاضون ${mid} ريال أو أقل (الربع الثالث 2026).`, saudiAds: "إعلانات جدارات", kpiSaudi: "إعلانات سعودية", tipMiddle: (v) => `الراتب الوسيط: ${v} ريال`, tipRange: (a, b) => `نصف الإعلانات بين ${a} و${b} ريال`, tipAds: (n) => `إعلانات جدارات: ${n}`,
     jobSearch: "ابحث عن وظيفة", jobCount: (n) => n === 0 ? "لا توجد وظيفة بهذا الاسم. جرّب كلمة أخرى." : `الوظائف المطابقة: ${n}`,
     print: "اطبع أو احفظ PDF", copy: "انسخ الملخص", copied: "تم النسخ", copyFailed: "تعذر النسخ", saved: "إجاباتك محفوظة على جهازك فقط.", reset: "ابدأ من جديد",
     boost: (s, level, a, b) => `طوّر «${s}» إلى المستوى ${level} لتصل إلى ${b}%.`,
@@ -90,7 +90,7 @@ const TEXT = {
     planGap: ["سد الفجوات الأساسية", (s) => `ابدأ بـ ${s}، وخصص لها وقتاً يومياً مع تمارين عملية.`], planNoGap: ["تعميق المهارات", (s) => `عزّز مستواك في ${s} بحل مشكلات أكثر تقدماً.`],
     planProject: ["بناء مشروع عملي", (s, j) => `نفّذ مشروعاً يشبه عمل ${j} ويستخدم ${s}، وانشره في معرض أعمالك.`],
     planApply: ["الاستعداد للتقديم", (s, j) => `حدّث سيرتك الذاتية وملفك في لينكدإن، وتدرّب على أسئلة مقابلات ${j}.`],
-    source: (d) => `المتطلبات: ${d.raw_rows.toLocaleString("en")} إعلان من لينكدإن (2023–2024، ومعظمها في أمريكا) قبل التنظيف، وإعلانات الذكاء الاصطناعي من 12 دولة (2026). الرواتب: إعلانات جدارات (أواخر 2022 وبداية 2023، وكثير منها للمبتدئين)، وقرارات التوطين (2021–2026)، وإحصاءات سوق العمل للربع الثالث 2026، ومتوسطات الأجور الرسمية لعام 2022. مستويات المهارات ومدد التعلم تقديرات.`,
+    source: (d) => `المتطلبات: ${d.raw_rows.toLocaleString("en")} إعلان من لينكدإن (2023–2024، ومعظمها في أمريكا) قبل التنظيف، وإعلانات الذكاء الاصطناعي من 12 دولة (2026). الرواتب: إعلانات جدارات (أواخر 2022 وبداية 2023، وكثير منها للمبتدئين)، وقرارات التوطين (2021–2026)، ومتوسطات الأجور الرسمية للربع الثالث 2026. مستويات المهارات ومدد التعلم تقديرات.`,
   },
   en: {
     steps: ["Job", "Background", "Skills", "Goal"], step1: "Which job do you want?", step2: "Tell us about your background", step3: "How strong are your skills?", step4: "What are you looking for?",
@@ -111,9 +111,9 @@ const TEXT = {
     payRange: (a, b) => a === b ? `About SAR ${a} a month` : `SAR ${a} to ${b} a month`, payMiddle: (v) => `Median ${v}`, payExpected: "You expect", payBand: "Half of the ads",
     payFrom: (n) => `${n} Jadarat ads, 2022–2023`,
     payPosition: { below: "You expect less than most ads offer. You can ask for more.", inside: "What you expect is within the usual range.", above: "You expect more than most ads offer. Prepare the experience and work that support it." },
-    payGroup: "This job has too few ads, so this is the average for Saudis in the whole group (private sector, 2022).", payFew: "Group average, because there are few ads",
+    payGroup: "Average for Saudis in the private sector at every experience level: basic salary and housing. National Labor Observatory, third quarter of 2026.",
     
-    payShort: (v) => `About SAR ${v} a month`, payGroupName: (g) => `Average for “${g}”`, payGroupValue: (w, m) => `SAR ${w} for women, ${m} for men`, usualSalary: "Usual salary", englishShare: (n) => `Asked for in ${n}% of Saudi ads`, 
+    payShort: (v) => `About SAR ${v} a month`, payGroupName: (g) => `Average for “${g}”, 2026`, groupPay: "Group average 2026", adsPay: "Salary in ads, 2022–2023", englishShare: (n) => `Asked for in ${n}% of Saudi ads`, 
     apply: "Where to apply", applyHint: "Opens the ads posted now in Saudi Arabia. Check the closing date in the ad.", applySites: { linkedin: ["LinkedIn", "Last 30 days"], bayt: ["Bayt.com", "Jobs in Saudi Arabia"], jadarat: ["Jadarat", (j) => `Search there for “${j}”`] }, newTab: "opens in a new page", aboutData: "About the data",
     checks: "Before you apply",
     check: {
@@ -127,7 +127,7 @@ const TEXT = {
     byPrompting: (n) => `Requirements from ${n} AI job ads that ask for prompt writing (2026).`,
     pace: (h) => `The plan assumes ${h} hours a week.`, 
     chartYears: "Salary by experience", chartAge: "Average wage by age", chartDegree: "Average wage by degree", officialHint: "Saudis, third quarter of 2026, GASTAT", tipWomen: (v) => `Women: SAR ${v}`, tipMen: (v) => `Men: SAR ${v}`, chartRegions: "Salary by region", chartAllJobs: "Riyals a month", yearsLabel: { 0: "No experience", 2: "2–3 years", 4: "4–6 years", "7+": "7 years or more" },
-    salaryHint: (n) => `Bar: half of the ads. Line: the median.${n}`, noRange: "There are not enough Saudi ads in this field to give a range.", groupsNote: "Official average private-sector salaries for Saudis (2022): ", groupItem: (g, w, m) => `${g}: ${w} for women and ${m} for men`, saudiAds: "Jadarat ads", kpiSaudi: "Saudi ads", tipMiddle: (v) => `Median salary: SAR ${v}`, tipRange: (a, b) => `Half of the ads are between SAR ${a} and ${b}`, tipAds: (n) => `Jadarat ads: ${n}`,
+    salaryHint: (n) => `Bar: half of the ads. Line: the median.${n}`, noRange: "There are not enough Saudi ads in this field to give a range.", groupsNote: "Average for Saudis in the private sector, third quarter of 2026: ", groupItem: (g, v) => `${g} SAR ${v}`, allNote: (all, mid) => `Saudis in the private sector earn SAR ${all} on average, and half of them earn SAR ${mid} or less (third quarter of 2026).`, saudiAds: "Jadarat ads", kpiSaudi: "Saudi ads", tipMiddle: (v) => `Median salary: SAR ${v}`, tipRange: (a, b) => `Half of the ads are between SAR ${a} and ${b}`, tipAds: (n) => `Jadarat ads: ${n}`,
     jobSearch: "Search for a job", jobCount: (n) => n === 0 ? "No job with that name. Try another word." : `Matching jobs: ${n}`,
     print: "Print or save as PDF", copy: "Copy summary", copied: "Copied", copyFailed: "Could not copy", saved: "Your answers stay on this device.", reset: "Start over",
     boost: (s, level, a, b) => `Bring “${s}” to level ${level} to reach ${b}%.`,
@@ -168,7 +168,7 @@ const TEXT = {
     planGap: ["Close the main gaps", (s) => `Start with ${s}. Practise a little every day with hands-on exercises.`], planNoGap: ["Deepen your skills", (s) => `Strengthen ${s} with more advanced problems.`],
     planProject: ["Build a practical project", (s, j) => `Complete a project based on real ${j} work, using ${s}, and add it to your portfolio.`],
     planApply: ["Prepare to apply", (s, j) => `Update your CV and LinkedIn profile, and practise ${j} interview questions.`],
-    source: (d) => `Requirements: ${d.raw_rows.toLocaleString("en")} LinkedIn ads before cleaning (2023–2024, mostly in the US), and AI job ads from 12 countries (2026). Salaries: Jadarat ads (late 2022 and early 2023, many for beginners) and official 2022 wage averages. Skill levels and learning times are estimates.`,
+    source: (d) => `Requirements: ${d.raw_rows.toLocaleString("en")} LinkedIn ads before cleaning (2023–2024, mostly in the US), and AI job ads from 12 countries (2026). Salaries: Jadarat ads (late 2022 and early 2023, many for beginners), Saudization decisions (2021–2026) and official wage averages (third quarter of 2026). Skill levels and learning times are estimates.`,
   },
 };
 const PRESETS = [
@@ -226,11 +226,9 @@ function renderJobs() {
   $("job").replaceChildren(...jobGroups(JOB_MARKET_DATABASE.filter((j) => hits.includes(j) || j.id === state.job), state.job));
   $("jobCount").textContent = word ? TEXT[state.lang].jobCount(hits.length) : "";
 }
-// Usual salary in a few words: the middle of the ads, or the average of the job group when there are too few ads.
-function shortPay(job) {
-  const t = TEXT[state.lang], pay = payFor(job), group = SAUDI_PAY.groups[pay.group];
-  return pay.mid ? t.payShort(plain(pay.mid)) : `${t.payGroupName(name(group))}: ${t.payGroupValue(plain(group.women), plain(group.men))}`;
-}
+// The newest official average for the group the job belongs to. It exists for every job.
+const groupPay = (job) => TEXT[state.lang].payShort(plain(SAUDI_PAY.groups[payFor(job).group].pay));
+const adsPay = (job) => payFor(job).mid ? TEXT[state.lang].payShort(plain(payFor(job).mid)) : "–";
 // What a beginner can expect, and where the number comes from.
 function startPay(job) {
   const t = TEXT[state.lang], { start, group } = payFor(job), rule = SAUDI_PAY.rules[start.rule];
@@ -264,10 +262,10 @@ function renderForm() {
   const t = TEXT[state.lang], job = currentJob();
   renderJobs();
   renderRegions();
-  const pay = payFor(job), start = startPay(job), first = fact(t.startPay, start.text);
+  const start = startPay(job), first = fact(t.startPay, start.text);
   first.className = "start"; first.append(el("dd", start.source, "hint"));
   $("jobCard").replaceChildren(first,
-    ...(pay.mid > pay.start.pay ? [fact(t.usualSalary, shortPay(job))] : []),
+    fact(t.payGroupName(name(SAUDI_PAY.groups[payFor(job).group])), groupPay(job)),
     fact(t.experienceNeeded, years(job.requiredExperience)),
     fact(t.tableSkills, job.coreSkills.slice(0, 3).map((s) => name(s)).join(state.lang === "ar" ? "، " : ", ")));
   $("degree").replaceChildren(...EDUCATION_LEVELS.map((e) => new Option(name(e), e.id, false, e.id === state.degree)));
@@ -343,7 +341,8 @@ function countTo(target) {
 }
 
 function renderPay(job) {
-  const t = TEXT[state.lang], pay = payFor(job), start = startPay(job), out = [el("p", `${t.startPay}: ${start.text}`, "pay-main"), el("p", start.source, "hint")];
+  const t = TEXT[state.lang], pay = payFor(job), start = startPay(job), out = [el("p", `${t.startPay}: ${start.text}`, "pay-main"), el("p", start.source, "hint"),
+    el("h3", t.payGroupName(name(SAUDI_PAY.groups[pay.group]))), el("p", groupPay(job)), el("p", t.payGroup, "hint")];
   if (pay.mid) {
     const most = Math.max(pay.high, state.expected || 0) * 1.15, at = (n) => (n / most) * 100 + "%";
     const bar = el("div", undefined, "scale-pay"), band = el("i"), middle = el("i", undefined, "mid"), key = el("ul", undefined, "key");
@@ -352,11 +351,11 @@ function renderPay(job) {
     entry("", t.payBand); entry("mid", t.payMiddle(plain(pay.mid)));
     if (state.expected) { const want = el("i", undefined, "want"); want.style.insetInlineStart = at(state.expected); bar.append(want); entry("want", `${t.payExpected} ${plain(state.expected)}`); }
     bar.setAttribute("aria-hidden", "true");
-    out.push(el("h3", t.usualSalary), el("p", t.payRange(plain(pay.low), plain(pay.high))), bar, key);
+    out.push(el("h3", t.adsPay), el("p", t.payRange(plain(pay.low), plain(pay.high))), bar, key);
     const position = payPosition(pay, state.expected);
     if (position !== "unknown") out.push(el("p", t.payPosition[position]));
     out.push(el("p", t.payFrom(pay.ads), "hint"));
-  } else out.push(el("h3", t.usualSalary), el("p", shortPay(job)), el("p", t.payGroup, "hint"));
+  }
   $("pay").replaceChildren(...out);
 }
 // Each link opens a live search on the site itself, so the ads shown there are the ones open now.
@@ -412,7 +411,7 @@ function renderReport() {
     const li = el("li"), info = el("div"), side = el("div"), b = el("button", t.choose, "quiet");
     b.type = "button"; b.setAttribute("aria-label", `${t.choose}: ${name(other, "title")}`);
     b.onclick = () => { state.job = other.id; renderForm(); submit(); };
-    info.append(el("b", name(other, "title")), el("p", shortPay(other)));
+    info.append(el("b", name(other, "title")), el("p", `${t.startPay}: ${startPay(other).text}`));
     side.append(el("span", score + "%", "pct"), b); li.append(info, side);
     return li;
   }));

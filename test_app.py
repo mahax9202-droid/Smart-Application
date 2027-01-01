@@ -237,7 +237,7 @@ NEW_JOBS = ["ai-engineer", "forward-deployed-engineer", "ai-consultant", "prompt
 def test_every_job_has_saudi_pay(job):
     pay = PAY["jobs"][job["id"]]
     group = PAY["groups"][pay["group"]]
-    assert 3_000 <= group["women"] <= group["men"] <= 30_000 and group["nameAr"]
+    assert 5_000 <= group["pay"] <= 25_000 and group["nameAr"]
     if "mid" in pay:
         assert pay["ads"] >= 5 and 3_000 <= pay["low"] <= pay["mid"] <= pay["high"] <= 50_000
     assert ("english" in pay) == ("mid" in pay and pay["ads"] >= 10)
@@ -358,9 +358,17 @@ def test_typing_a_title_selects_that_job():
     assert node("[e.findJob(jobs,'','chef',x=>x),e.findJob(jobs,'zzzz','chef',x=>x)]") == ["chef", "chef"]
 
 
-def test_group_salary_is_labelled_as_a_group_average():
+def test_group_salary_is_the_newest_official_average():
+    from saudi_salaries import GROUPS, GROUP_OF, OTHER_GROUP, PRIVATE_SECTOR
     app = read("app.js")
-    assert "متوسط فئة «${g}»" in app and "Average for “${g}”" in app
+    assert "متوسط فئة «${g}» 2026" in app and "Average for “${g}”, 2026" in app
+    assert "للنساء" not in app and not re.search(r"القطاع الخاص[^\n]{0,12}2022", app)  # the old 2022 averages are gone
+    assert {k: g["pay"] for k, g in PAY["groups"].items()} == {k: g[2] for k, g in GROUPS.items()}
+    counted = [g[2:] for g in GROUPS.values()] + [OTHER_GROUP]
+    mean = sum(p * n for p, n in counted) / sum(n for _, n in counted)
+    assert abs(mean / PRIVATE_SECTOR["all"] - 1) < 0.02 and PAY["private"] == PRIVATE_SECTOR
+    named = [job for jobs in GROUP_OF.values() for job in jobs.split()]
+    assert len(named) == len(set(named)) and set(named) <= {j["id"] for j in JOBS} and set(GROUP_OF) < set(GROUPS)
 
 
 @pytest.mark.parametrize("job", JOBS, ids=lambda j: j["id"])
