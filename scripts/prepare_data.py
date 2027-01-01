@@ -3,7 +3,8 @@ Clean the LinkedIn Job Postings (2023-2024) data and build data/jobs.js.
 
     python scripts/prepare_data.py
 
-Put postings.csv (Kaggle: arshkon/linkedin-job-postings) in the raw/ folder first.
+Put postings.csv (Kaggle: arshkon/linkedin-job-postings) in the raw/ folder first,
+and the 2026 AI postings described in ai_jobs.py in raw/ai/.
 """
 import json
 import os
@@ -12,6 +13,8 @@ from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 import pandas as pd
+
+import ai_jobs
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -274,13 +277,6 @@ def clean(df):
     return df, log
 
 
-def yearly_salary(df):
-    """Yearly US dollars. Impossible values become missing instead of skewing the range."""
-    hours = df.pay_period.map({"YEARLY": 1, "MONTHLY": 12, "BIWEEKLY": 26, "WEEKLY": 52, "HOURLY": 2080})
-    middle = df.med_salary.fillna((df.min_salary + df.max_salary) / 2) * hours
-    return middle.where((df.currency.fillna("USD") == "USD") & middle.between(25_000, 500_000))
-
-
 def skills_for(field):
     """The skills that can describe a job in this field."""
     if field in TECH_FIELDS:
@@ -326,11 +322,11 @@ def most_asked(found, pool, count):
 
 
 def build():
-    columns = ["job_id", "company_name", "title", "description", "max_salary", "med_salary", "min_salary", "pay_period", "currency"]
+    columns = ["job_id", "company_name", "title", "description"]
     df, log = clean(pd.read_csv(ROOT / "raw" / "postings.csv", usecols=columns))
     role = assign_roles(df.title)
     df, role = df[role.notna()].reset_index(drop=True), role[role.notna()].reset_index(drop=True)
-    found, salary = read_descriptions(df.description), yearly_salary(df)
+    found = read_descriptions(df.description)
     jobs = []
     for rid, en, ar, cat, cat_ar, *_ in ROLES:
         rows = found[role == rid]
@@ -338,13 +334,12 @@ def build():
         top = share[0][0]
         skills = [{"name": n, "nameAr": a, "requiredLevel": 4 if s >= 0.4 else 3, "weight": round(0.7 + 0.6 * s / top, 2),
                    "demandPct": round(100 * s), "learningWeeks": w} for s, n, a, w in share]
-        years, pay = rows.years.dropna(), salary[role == rid].dropna()
+        years = rows.years.dropna()
         degree = ("phd" if rows["phd"].mean() >= 0.5 else "bachelor" if rows["bachelor"].mean() >= 0.4
                   else "high-school" if rows["high-school"].mean() >= 0.3 else "any")
         jobs.append({"id": rid, "title": en, "titleAr": ar, "category": cat, "categoryAr": cat_ar,
                      "requiredExperience": float(years.median()), "minDegree": degree, "licensed": rid in LICENSED,
-                     "salaryLow": int(round(pay.quantile(.25), -3)), "salaryHigh": int(round(pay.quantile(.75), -3)),
-                     "postings": len(rows), "salaryPostings": len(pay), "experiencePostings": len(years), "coreSkills": skills})
+                     "postings": len(rows), "experiencePostings": len(years), "coreSkills": skills})
     order = [j["id"] for j in sorted(jobs, key=lambda j: -j["postings"])]
     for job in jobs:
         place = order.index(job["id"]) / len(order)
@@ -360,8 +355,12 @@ def build():
 
 if __name__ == "__main__":
     jobs, log, demand = build()
+    arabic = {n: a for n, a, *_ in SKILLS + GENERAL_SKILLS}
+    new_jobs, demand["Artificial Intelligence"], new_patterns, log["ai_postings_2026"] = ai_jobs.build(arabic)
+    jobs = new_jobs + jobs
     asked = {s["name"] for j in jobs for s in j["coreSkills"]}
     patterns = [{"name": n, "nameAr": a, "pattern": p} for n, a, p, _ in SKILLS + GENERAL_SKILLS if n in asked]
+    patterns += [p for p in new_patterns if p["name"] not in {x["name"] for x in patterns}]
     (ROOT / "data").mkdir(exist_ok=True)
     (ROOT / "data" / "jobs.js").write_text(
         "// Built by scripts/prepare_data.py from LinkedIn Job Postings (2023-2024).\n"
@@ -371,5 +370,5 @@ if __name__ == "__main__":
         "const JOB_MARKET_DATABASE = " + json.dumps(jobs, ensure_ascii=False, indent=1) + ";\n", encoding="utf-8")
     print(json.dumps(log, indent=1))
     for j in jobs:
-        print(f'{j["title"]:27} n={j["postings"]:5} exp={j["requiredExperience"]} ({j["experiencePostings"]}) pay={j["salaryLow"]}-{j["salaryHigh"]} ({j["salaryPostings"]}) {j["minDegree"]} |',
+        print(f'{j["title"]:27} n={j["postings"]:5} exp={j["requiredExperience"]} ({j["experiencePostings"]}) {j["minDegree"]} |',
               ", ".join(f'{s["name"]} {s["demandPct"]}%' for s in j["coreSkills"]))
