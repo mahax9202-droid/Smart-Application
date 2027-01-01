@@ -1,82 +1,473 @@
 {
   "task": "Predict the job role from the skills in the posting",
-  "postings": 3906,
-  "roles": 14,
-  "companies": 1981,
+  "postings": 48339,
+  "roles": 92,
+  "companies": 14008,
   "test": "5-fold cross-validation, no company in both train and test",
-  "accuracy": 0.589,
-  "macroF1": 0.597,
-  "baselineAccuracy": 0.116,
+  "accuracy": 0.483,
+  "topThreeAccuracy": 0.743,
+  "macroF1": 0.447,
+  "baselineAccuracy": 0.08,
   "perRole": {
+    "account-manager": {
+      "precision": 0.291,
+      "recall": 0.267,
+      "f1-score": 0.278
+    },
+    "accountant": {
+      "precision": 0.6,
+      "recall": 0.684,
+      "f1-score": 0.639
+    },
+    "accounting-manager": {
+      "precision": 0.59,
+      "recall": 0.483,
+      "f1-score": 0.531
+    },
+    "administrative-assistant": {
+      "precision": 0.485,
+      "recall": 0.487,
+      "f1-score": 0.486
+    },
+    "architect": {
+      "precision": 0.444,
+      "recall": 0.179,
+      "f1-score": 0.255
+    },
+    "auditor": {
+      "precision": 0.503,
+      "recall": 0.335,
+      "f1-score": 0.402
+    },
     "backend-developer": {
-      "precision": 0.554,
-      "recall": 0.438,
-      "f1-score": 0.489
+      "precision": 0.342,
+      "recall": 0.296,
+      "f1-score": 0.317
+    },
+    "bank-teller": {
+      "precision": 0.356,
+      "recall": 0.258,
+      "f1-score": 0.299
     },
     "bi-developer": {
-      "precision": 0.524,
-      "recall": 0.617,
-      "f1-score": 0.567
+      "precision": 0.462,
+      "recall": 0.44,
+      "f1-score": 0.451
+    },
+    "bookkeeper": {
+      "precision": 0.494,
+      "recall": 0.499,
+      "f1-score": 0.497
+    },
+    "business-analyst": {
+      "precision": 0.476,
+      "recall": 0.433,
+      "f1-score": 0.453
+    },
+    "business-development": {
+      "precision": 0.317,
+      "recall": 0.185,
+      "f1-score": 0.234
+    },
+    "cashier": {
+      "precision": 0.326,
+      "recall": 0.148,
+      "f1-score": 0.204
+    },
+    "chef": {
+      "precision": 0.723,
+      "recall": 0.852,
+      "f1-score": 0.782
+    },
+    "civil-engineer": {
+      "precision": 0.431,
+      "recall": 0.395,
+      "f1-score": 0.412
     },
     "cloud-architect": {
-      "precision": 0.484,
-      "recall": 0.443,
-      "f1-score": 0.463
+      "precision": 0.367,
+      "recall": 0.303,
+      "f1-score": 0.332
+    },
+    "construction-manager": {
+      "precision": 0.405,
+      "recall": 0.302,
+      "f1-score": 0.346
+    },
+    "content-writer": {
+      "precision": 0.572,
+      "recall": 0.542,
+      "f1-score": 0.557
+    },
+    "customer-service": {
+      "precision": 0.366,
+      "recall": 0.475,
+      "f1-score": 0.414
+    },
+    "customer-success": {
+      "precision": 0.265,
+      "recall": 0.113,
+      "f1-score": 0.158
     },
     "data-analyst": {
-      "precision": 0.555,
-      "recall": 0.459,
-      "f1-score": 0.502
+      "precision": 0.39,
+      "recall": 0.322,
+      "f1-score": 0.353
     },
     "data-engineer": {
-      "precision": 0.684,
-      "recall": 0.654,
-      "f1-score": 0.669
+      "precision": 0.597,
+      "recall": 0.586,
+      "f1-score": 0.591
     },
     "data-scientist": {
-      "precision": 0.609,
-      "recall": 0.58,
-      "f1-score": 0.594
+      "precision": 0.615,
+      "recall": 0.62,
+      "f1-score": 0.618
+    },
+    "database-administrator": {
+      "precision": 0.675,
+      "recall": 0.688,
+      "f1-score": 0.681
+    },
+    "dental-assistant": {
+      "precision": 0.308,
+      "recall": 0.656,
+      "f1-score": 0.419
     },
     "devops-engineer": {
-      "precision": 0.606,
-      "recall": 0.565,
-      "f1-score": 0.585
+      "precision": 0.581,
+      "recall": 0.54,
+      "f1-score": 0.56
+    },
+    "electrical-engineer": {
+      "precision": 0.602,
+      "recall": 0.462,
+      "f1-score": 0.523
+    },
+    "electrician": {
+      "precision": 0.515,
+      "recall": 0.366,
+      "f1-score": 0.427
+    },
+    "embedded-engineer": {
+      "precision": 0.509,
+      "recall": 0.639,
+      "f1-score": 0.567
+    },
+    "executive-assistant": {
+      "precision": 0.506,
+      "recall": 0.52,
+      "f1-score": 0.513
+    },
+    "financial-advisor": {
+      "precision": 0.39,
+      "recall": 0.519,
+      "f1-score": 0.446
+    },
+    "financial-analyst": {
+      "precision": 0.527,
+      "recall": 0.422,
+      "f1-score": 0.468
     },
     "frontend-developer": {
-      "precision": 0.527,
-      "recall": 0.608,
-      "f1-score": 0.565
+      "precision": 0.444,
+      "recall": 0.345,
+      "f1-score": 0.388
     },
     "fullstack-engineer": {
-      "precision": 0.527,
-      "recall": 0.443,
+      "precision": 0.316,
+      "recall": 0.231,
+      "f1-score": 0.266
+    },
+    "general-manager": {
+      "precision": 0.193,
+      "recall": 0.155,
+      "f1-score": 0.172
+    },
+    "graphic-designer": {
+      "precision": 0.656,
+      "recall": 0.63,
+      "f1-score": 0.643
+    },
+    "housekeeper": {
+      "precision": 0.515,
+      "recall": 0.619,
+      "f1-score": 0.563
+    },
+    "hr-specialist": {
+      "precision": 0.61,
+      "recall": 0.569,
+      "f1-score": 0.589
+    },
+    "hvac": {
+      "precision": 0.599,
+      "recall": 0.591,
+      "f1-score": 0.595
+    },
+    "industrial-engineer": {
+      "precision": 0.477,
+      "recall": 0.428,
+      "f1-score": 0.451
+    },
+    "interior-designer": {
+      "precision": 0.522,
+      "recall": 0.214,
+      "f1-score": 0.304
+    },
+    "it-support": {
+      "precision": 0.695,
+      "recall": 0.72,
+      "f1-score": 0.707
+    },
+    "lab-technician": {
+      "precision": 0.637,
+      "recall": 0.748,
+      "f1-score": 0.688
+    },
+    "lawyer": {
+      "precision": 0.682,
+      "recall": 0.75,
+      "f1-score": 0.714
+    },
+    "lecturer": {
+      "precision": 0.397,
+      "recall": 0.228,
+      "f1-score": 0.289
+    },
+    "machinist": {
+      "precision": 0.761,
+      "recall": 0.81,
+      "f1-score": 0.785
+    },
+    "maintenance-technician": {
+      "precision": 0.605,
+      "recall": 0.601,
+      "f1-score": 0.603
+    },
+    "marketing-manager": {
+      "precision": 0.37,
+      "recall": 0.271,
+      "f1-score": 0.313
+    },
+    "marketing-specialist": {
+      "precision": 0.388,
+      "recall": 0.237,
+      "f1-score": 0.294
+    },
+    "mechanic": {
+      "precision": 0.524,
+      "recall": 0.444,
       "f1-score": 0.481
     },
+    "mechanical-engineer": {
+      "precision": 0.511,
+      "recall": 0.41,
+      "f1-score": 0.455
+    },
+    "medical-assistant": {
+      "precision": 0.517,
+      "recall": 0.366,
+      "f1-score": 0.429
+    },
+    "mental-health": {
+      "precision": 0.509,
+      "recall": 0.36,
+      "f1-score": 0.422
+    },
     "ml-engineer": {
-      "precision": 0.502,
-      "recall": 0.734,
-      "f1-score": 0.596
+      "precision": 0.479,
+      "recall": 0.482,
+      "f1-score": 0.48
     },
     "mobile-developer": {
-      "precision": 0.693,
-      "recall": 0.848,
-      "f1-score": 0.763
+      "precision": 0.579,
+      "recall": 0.589,
+      "f1-score": 0.584
+    },
+    "network-engineer": {
+      "precision": 0.6,
+      "recall": 0.676,
+      "f1-score": 0.636
+    },
+    "nurse-practitioner": {
+      "precision": 0.279,
+      "recall": 0.104,
+      "f1-score": 0.151
+    },
+    "nursing-assistant": {
+      "precision": 0.259,
+      "recall": 0.146,
+      "f1-score": 0.187
+    },
+    "occupational-therapist": {
+      "precision": 0.14,
+      "recall": 0.031,
+      "f1-score": 0.05
+    },
+    "operations-manager": {
+      "precision": 0.163,
+      "recall": 0.056,
+      "f1-score": 0.084
+    },
+    "paralegal": {
+      "precision": 0.689,
+      "recall": 0.459,
+      "f1-score": 0.551
+    },
+    "pharmacist": {
+      "precision": 0.419,
+      "recall": 0.218,
+      "f1-score": 0.287
+    },
+    "pharmacy-technician": {
+      "precision": 0.587,
+      "recall": 0.497,
+      "f1-score": 0.538
+    },
+    "physical-therapist": {
+      "precision": 0.194,
+      "recall": 0.065,
+      "f1-score": 0.097
+    },
+    "physician": {
+      "precision": 0.073,
+      "recall": 0.065,
+      "f1-score": 0.069
+    },
+    "practical-nurse": {
+      "precision": 0.173,
+      "recall": 0.052,
+      "f1-score": 0.08
     },
     "product-manager": {
-      "precision": 0.696,
-      "recall": 0.8,
-      "f1-score": 0.744
+      "precision": 0.547,
+      "recall": 0.495,
+      "f1-score": 0.52
+    },
+    "production-supervisor": {
+      "precision": 0.4,
+      "recall": 0.329,
+      "f1-score": 0.361
+    },
+    "program-manager": {
+      "precision": 0.238,
+      "recall": 0.1,
+      "f1-score": 0.141
+    },
+    "project-manager": {
+      "precision": 0.492,
+      "recall": 0.658,
+      "f1-score": 0.563
     },
     "qa-engineer": {
-      "precision": 0.584,
-      "recall": 0.693,
-      "f1-score": 0.634
+      "precision": 0.438,
+      "recall": 0.35,
+      "f1-score": 0.389
+    },
+    "quality-engineer": {
+      "precision": 0.552,
+      "recall": 0.541,
+      "f1-score": 0.547
+    },
+    "radiology": {
+      "precision": 0.633,
+      "recall": 0.737,
+      "f1-score": 0.681
+    },
+    "recruiter": {
+      "precision": 0.477,
+      "recall": 0.506,
+      "f1-score": 0.491
+    },
+    "registered-nurse": {
+      "precision": 0.432,
+      "recall": 0.765,
+      "f1-score": 0.552
+    },
+    "restaurant-manager": {
+      "precision": 0.351,
+      "recall": 0.097,
+      "f1-score": 0.152
+    },
+    "sales-manager": {
+      "precision": 0.25,
+      "recall": 0.165,
+      "f1-score": 0.199
+    },
+    "sales-representative": {
+      "precision": 0.468,
+      "recall": 0.685,
+      "f1-score": 0.556
     },
     "security-analyst": {
-      "precision": 0.653,
-      "recall": 0.758,
-      "f1-score": 0.702
+      "precision": 0.621,
+      "recall": 0.497,
+      "f1-score": 0.552
+    },
+    "security-guard": {
+      "precision": 0.724,
+      "recall": 0.628,
+      "f1-score": 0.673
+    },
+    "server": {
+      "precision": 0.483,
+      "recall": 0.324,
+      "f1-score": 0.388
+    },
+    "social-media": {
+      "precision": 0.411,
+      "recall": 0.511,
+      "f1-score": 0.455
+    },
+    "software-engineer": {
+      "precision": 0.383,
+      "recall": 0.421,
+      "f1-score": 0.401
+    },
+    "store-manager": {
+      "precision": 0.504,
+      "recall": 0.507,
+      "f1-score": 0.506
+    },
+    "supply-chain": {
+      "precision": 0.539,
+      "recall": 0.527,
+      "f1-score": 0.533
+    },
+    "systems-administrator": {
+      "precision": 0.521,
+      "recall": 0.417,
+      "f1-score": 0.463
+    },
+    "tax-specialist": {
+      "precision": 0.719,
+      "recall": 0.662,
+      "f1-score": 0.689
+    },
+    "teacher": {
+      "precision": 0.791,
+      "recall": 0.768,
+      "f1-score": 0.779
+    },
+    "trainer": {
+      "precision": 0.442,
+      "recall": 0.343,
+      "f1-score": 0.386
+    },
+    "truck-driver": {
+      "precision": 0.599,
+      "recall": 0.687,
+      "f1-score": 0.64
+    },
+    "ux-designer": {
+      "precision": 0.797,
+      "recall": 0.827,
+      "f1-score": 0.812
+    },
+    "warehouse": {
+      "precision": 0.499,
+      "recall": 0.504,
+      "f1-score": 0.501
     }
   }
 }

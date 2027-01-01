@@ -34,11 +34,18 @@ function evaluateMatch(job, applicant) {
   return { score, status, weeks, acquired, missing, skillScore: Math.round(skillScore), expScore: Math.round(expScore), eduScore, showSkillDev: score < 70 };
 }
 
-// Scores every other role with the same rules and returns the best three.
-function similarJobs(jobs, currentId, applicant) {
+// Scores every other role with the same rules and returns the best ones.
+function similarJobs(jobs, currentId, applicant, count = 3) {
   return jobs.filter((j) => j.id !== currentId)
     .map((job) => ({ job, score: evaluateMatch(job, applicant).score }))
-    .sort((a, b) => b.score - a.score).slice(0, 3);
+    .sort((a, b) => b.score - a.score).slice(0, count);
 }
 
-if (typeof module !== "undefined") module.exports = { EDUCATION_LEVELS, evaluateMatch, similarJobs };
+// The single skill that raises the score most when it reaches the required level.
+function biggestBoost(job, applicant) {
+  const now = evaluateMatch(job, applicant);
+  return now.missing.map((m) => ({ ...m, from: now.score, to: evaluateMatch(job, { ...applicant, skills: { ...applicant.skills, [m.skill.name]: m.required } }).score }))
+    .sort((a, b) => b.to - a.to).find((m) => m.to > m.from) || null;
+}
+
+if (typeof module !== "undefined") module.exports = { EDUCATION_LEVELS, evaluateMatch, similarJobs, biggestBoost };

@@ -4,41 +4,56 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>التطبيق الذكي | Smart Application</title>
-<meta name="description" content="قِس جاهزيتك للوظائف التقنية بناءً على متطلبات إعلانات لينكدإن 2023–2024.">
-<link rel="icon" href="data:,">
+<meta name="description" content="قِس جاهزيتك لأكثر من 80 وظيفة بناءً على متطلبات إعلانات لينكدإن 2023–2024.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%230b6b60'/%3E%3Cpath d='M9 26a12 12 0 1 1 22 0' fill='none' stroke='%23fff' stroke-opacity='.45' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='m14 21 5 5 10-12' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<svg hidden><symbol id="i-print" viewBox="0 0 24 24"><path d="M7 8.5V3.5h10v5M7 17H3.5V8.5h17V17H17M7 14h10v6.5H7z"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="12" height="12" rx="2"/><path d="M15.5 8.5v-5h-12v12h5"/></symbol><symbol id="i-reset" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5M4.5 4v4.5H9"/></symbol><symbol id="i-compare" viewBox="0 0 24 24"><path d="M12 3.5v17M4 8h4.5M4 12h4.5M4 16h4.5M15.5 8H20M15.5 12H20M15.5 16H20"/></symbol><symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4 17a8.5 8.5 0 1 1 16 0M12 14l4-5"/><circle cx="12" cy="15" r="1.6"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 4v16h16M8.5 16v-4M13 16V8M17.5 16v-6"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></symbol><symbol id="i-degree" viewBox="0 0 24 24"><path d="M2.5 9 12 4.5 21.5 9 12 13.5zM6.5 11v4.5c3 2.5 8 2.5 11 0V11M21.5 9v5"/></symbol><symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3.5" y="7.5" width="17" height="12" rx="2"/><path d="M9 7.5V5h6v2.5M3.5 12.5h17"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></symbol><symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></symbol><symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3.5h8l4.5 4.5v12.5H6zM14 3.5V8h4.5M9 12.5h6M9 16h6"/></symbol><symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15.5V4M7.5 8.5 12 4l4.5 4.5M4.5 15v4.5h15V15"/></symbol><symbol id="i-list" viewBox="0 0 24 24"><path d="m4 6.5 1.5 1.5L8 5M4 16.5 5.5 18 8 15M11.5 7H20M11.5 17H20"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol><symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/><path d="M12 12h.01"/></symbol><symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="18.5" r="2"/><circle cx="18" cy="5.5" r="2"/><path d="M8 18.5h7a3.25 3.25 0 0 0 0-6.5H9a3.25 3.25 0 0 1 0-6.5h7"/></symbol><symbol id="i-money" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.8"/><path d="M6.5 12h.01M17.5 12h.01"/></symbol><symbol id="i-trend" viewBox="0 0 24 24"><path d="m3.5 17 6-6 4 4 7-8M15 7h5.5v5.5"/></symbol><symbol id="i-tag" viewBox="0 0 24 24"><path d="M3.5 11.5v-8h8l9 9-8 8zM8 8h.01"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></symbol><symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c5 5 5 12 0 17M12 3.5c-5 5-5 12 0 17"/></symbol></svg>
 <a class="skip" href="#form" data-t="skip"></a>
-<div class="academy"><div class="wrap"><strong data-t="academy"></strong><span data-t="program"></span></div></div>
 <header class="wrap top">
-  <div><h1 data-t="title"></h1><p data-t="tagline"></p></div>
+  <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9"/><path class="dial" d="M9 26a12 12 0 1 1 22 0"/><path d="m14 21 5 5 10-12"/></svg>
+    <div><h1 data-t="title"></h1><p data-t="tagline"></p></div></div>
   <div class="tools"><button type="button" id="theme" class="quiet"></button><button type="button" id="lang" class="quiet"></button></div>
 </header>
-<main class="wrap layout">
+<nav class="wrap views" data-label="views"><a href="#assess"><svg class="icon" aria-hidden="true"><use href="#i-gauge"/></svg><span data-t="viewAssess"></span></a><a href="#market"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg><span data-t="viewMarket"></span></a></nav>
+<main class="wrap layout" id="assess-view">
   <form id="form" class="panel" novalidate>
-    <h2 data-t="profile"></h2>
+    <h2><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg><span data-t="profile"></span></h2>
+    <div class="mode" role="group" data-label="modeLabel">
+      <button type="button" id="modeQuestions"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg><span data-t="modeQuestions"></span></button>
+      <button type="button" id="modeResume"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg><span data-t="modeResume"></span></button>
+    </div>
+    <div id="resumeBox" hidden>
+      <label class="drop" id="drop" for="resumeFile"><svg class="icon" aria-hidden="true"><use href="#i-upload"/></svg><b data-t="dropTitle"></b><span data-t="dropHint"></span></label>
+      <input type="file" id="resumeFile" accept=".pdf,.docx,.txt">
+      <details><summary data-t="pasteTitle"></summary><label for="resumeText" data-t="pasteLabel"></label><textarea id="resumeText" rows="6"></textarea><button type="button" class="quiet" id="readText" data-t="pasteButton"></button></details>
+      <p class="hint" data-t="privacy"></p>
+      <p id="resumeNote" role="status"></p>
+    </div>
+    <div id="questions">
     <div class="presets"><span data-t="examples"></span><div id="presets"></div></div>
-    <div class="field"><label for="degree" data-t="degree"></label><select id="degree"></select></div>
-    <div class="field"><label for="job" data-t="job"></label><select id="job"></select></div>
+    <div class="field"><label for="degree"><svg class="icon" aria-hidden="true"><use href="#i-degree"/></svg><span data-t="degree"></span></label><select id="degree"></select></div>
+    <div class="field"><label for="job"><svg class="icon" aria-hidden="true"><use href="#i-briefcase"/></svg><span data-t="job"></span></label><input type="search" id="jobSearch" data-placeholder="jobSearch" data-label="jobSearch" autocomplete="off"><select id="job"></select><p class="hint" id="jobCount" role="status"></p></div>
     <div class="field">
-      <div class="line"><label for="exp" data-t="experience"></label><output id="expValue" for="exp"></output></div>
+      <div class="line"><label for="exp"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><span data-t="experience"></span></label><output id="expValue" for="exp"></output></div>
       <input type="range" id="exp" min="0" max="12" step="0.5">
     </div>
-    <h3 data-t="skills"></h3>
+    <h3><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg><span data-t="skills"></span></h3>
     <p class="hint" data-t="scaleHint"></p>
     <div id="skills"></div>
-    <button type="submit" class="main" data-t="evaluate"></button>
+    <button type="submit" class="main" data-t="evaluate"></button><p class="saved hint"><span data-t="saved"></span> <button type="button" class="quiet" id="reset"><svg class="icon" aria-hidden="true"><use href="#i-reset"/></svg><span data-t="reset"></span></button></p>
+    </div>
   </form>
 
   <div id="results">
-    <section id="empty" class="panel empty"><h2 data-t="emptyTitle"></h2><p data-t="emptyText"></p></section>
+    <section id="empty" class="panel empty"><svg class="icon" aria-hidden="true"><use href="#i-gauge"/></svg><h2 data-t="emptyTitle"></h2><p data-t="emptyText"></p></section>
     <div id="report" hidden>
       <section class="panel" id="overview" tabindex="-1" aria-labelledby="overviewTitle">
-        <h2 id="overviewTitle" data-t="overview"></h2>
+        <h2 id="overviewTitle"><svg class="icon" aria-hidden="true"><use href="#i-gauge"/></svg><span data-t="overview"></span></h2>
         <div class="overview">
           <div class="gauge"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="arc"><stop offset="0" stop-color="var(--arc-a)"/><stop offset="1" stop-color="var(--arc-b)"/></linearGradient></defs><circle class="track" cx="60" cy="60" r="52"/><circle class="arc" id="arcLine" cx="60" cy="60" r="52"/></svg>
             <div><strong id="score"></strong><span data-t="outOf"></span></div></div>
@@ -48,29 +63,48 @@
           </div>
         </div>
         <dl class="facts" id="facts"></dl>
+        <p id="boost"></p>
+        <div class="actions"><button type="button" class="quiet" id="print"><svg class="icon" aria-hidden="true"><use href="#i-print"/></svg><span data-t="print"></span></button><button type="button" class="quiet" id="copy"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span data-t="copy"></span></button><span id="copied" role="status"></span></div>
       </section>
 
       <section class="panel" aria-labelledby="alignTitle">
-        <h2 id="alignTitle" data-t="alignment"></h2>
-        <div class="role"><h3 id="roleTitle"></h3><dl class="facts" id="roleFacts"></dl></div>
+        <h2 id="alignTitle"><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg><span data-t="alignment"></span></h2>
+        <div class="role"><h3 id="roleTitle"></h3><dl class="facts" id="roleFacts"></dl><p class="hint" id="licence" data-t="licence"></p></div>
         <h3 data-t="expCompare"></h3>
         <div id="expBars"></div><p id="expNote"></p>
-        <div class="two"><div><h3 data-t="acquired"></h3><ul id="acquired" class="tags ok"></ul></div><div><h3 data-t="missing"></h3><ul id="missing" class="tags gap"></ul></div></div>
+        <div class="two"><div><h3><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span data-t="acquired"></span></h3><ul id="acquired" class="tags ok"></ul></div><div><h3><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg><span data-t="missing"></span></h3><ul id="missing" class="tags gap"></ul></div></div>
       </section>
 
       <section class="panel" aria-labelledby="recTitle">
-        <h2 id="recTitle" data-t="recommend"></h2>
-        <h3 data-t="similar"></h3><p class="hint" data-t="similarHint"></p>
-        <ul id="similar" class="rows"></ul>
-        <div id="skillDev"><h3 data-t="skillDev"></h3><ul id="skillDevList" class="rows"></ul></div>
-        <h3 data-t="plan"></h3><ol id="plan" class="plan"></ol>
+        <h2 id="recTitle"><svg class="icon" aria-hidden="true"><use href="#i-route"/></svg><span data-t="recommend"></span></h2>
+        <h3><svg class="icon" aria-hidden="true"><use href="#i-briefcase"/></svg><span data-t="similar"></span></h3><p class="hint" data-t="similarHint"></p>
+        <ul id="similar" class="rows"></ul><button type="button" class="quiet" id="moreJobs"></button>
+        <div id="skillDev"><h3><svg class="icon" aria-hidden="true"><use href="#i-trend"/></svg><span data-t="skillDev"></span></h3><ul id="skillDevList" class="rows"></ul></div>
+        <h3><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg><span data-t="plan"></span></h3><ol id="plan" class="plan"></ol>
       </section>
     </div>
   </div>
 </main>
-<footer class="wrap"><p><b data-t="academy"></b> · <span data-t="program"></span></p><p data-t="source"></p></footer>
+<main class="wrap" id="market-view" hidden>
+  <div class="market-head"><div><h2 tabindex="-1" id="marketTitle" data-t="marketTitle"></h2><p class="hint" data-t="marketHint"></p></div><div class="filter"><label for="fields" data-t="fieldFilter"></label><select id="fields"></select></div></div>
+  <dl class="kpis panel" id="kpis"></dl>
+  <div class="charts">
+    <section class="panel"><h3><svg class="icon" aria-hidden="true"><use href="#i-briefcase"/></svg><span data-t="chartDemand"></span></h3><p class="hint" id="demandNote"></p><ul id="demandChart"></ul></section>
+    <section class="panel"><h3><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg><span data-t="chartSkills"></span></h3><p class="hint" data-t="chartSkillsHint"></p><ul id="skillChart"></ul></section>
+    <section class="panel wide"><h3><svg class="icon" aria-hidden="true"><use href="#i-money"/></svg><span data-t="chartSalary"></span></h3><p class="hint" id="salaryNote"></p><ul id="salaryChart"></ul><div class="axis" id="salaryAxis" aria-hidden="true"></div></section>
+  </div>
+  <section class="panel compare"><h3><svg class="icon" aria-hidden="true"><use href="#i-compare"/></svg><span data-t="compareTitle"></span></h3>
+    <div class="pair"><div><label for="compareA" data-t="firstJob"></label><select id="compareA"></select></div><div><label for="compareB" data-t="secondJob"></label><select id="compareB"></select></div></div>
+    <div class="scroll" tabindex="0" data-label="compareTitle"><table id="compareTable"></table></div>
+  </section>
+  <details class="panel"><summary data-t="tableTitle"></summary><div class="scroll" tabindex="0" data-label="tableTitle"><table id="marketTable"></table></div></details>
+</main>
+<div id="tip" hidden></div>
+<footer class="wrap"><p data-t="source"></p></footer>
 <script src="data/jobs.js"></script>
 <script src="engine.js"></script>
+<script src="resume.js"></script>
+<script src="dashboard.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

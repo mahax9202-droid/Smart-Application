@@ -4,6 +4,8 @@
 > Benchmarked against real-world data from **LinkedIn Job Postings (2023–2024)**.  
 > Designed with modern glassmorphism, responsive micro-animations, bilingual support (English & العربية), and strict adherence to the **Anti-Gravity Design Prompt**.
 
+**Live app:** https://nouraalmedlej.github.io/Smart-Application/
+
 ---
 
 ## 🌟 Key Capabilities & Architecture
@@ -18,10 +20,13 @@
 ---
 
 ### 2. Core Inputs Section (بيانات المتقدم)
+
+Applicants can **answer the questions** or **upload a resume** (PDF, DOCX, TXT or pasted text, in Arabic or English). The app reads the resume on the applicant's device, fills in the same questions and lets them review the answers. Skills with no stated level are set to 3.
+
 1. **Degree / Education Level:** High School / Diploma, Bachelor's Degree, Master's Degree, Ph.D. / Doctorate.
-2. **Target Job:** 12+ real-world tech & data roles derived from LinkedIn 2023–2024 hiring patterns (e.g., Machine Learning Engineer, Data Scientist, Frontend Developer, DevOps Engineer, Full Stack Engineer, Cloud Solutions Architect).
+2. **Target Job:** 92 roles in 16 fields derived from LinkedIn 2023–2024 postings, from technology and engineering to healthcare, finance, education and trades, with a search box.
 3. **Years of Experience:** Dual input control (Range Slider + dynamic value indicator).
-4. **Technical Skills & Proficiency:** Interactive **0 to 5 Proficiency Scale**:
+4. **Skills & Proficiency:** Interactive **0 to 5 Proficiency Scale**:
    - `0`: None
    - `1`: Novice
    - `2`: Familiar
@@ -72,6 +77,19 @@ The system computes a balanced **Overall Match Score (0–100%)** combining:
 
 ---
 
+### 5. Job Market Dashboard (لوحة سوق العمل)
+- Postings per job, yearly salary ranges and most requested skills, filtered by field.
+- Side-by-side comparison of any two jobs, including the applicant's score for each.
+- The same data as a table.
+
+### 6. Helpful Tools
+- The one skill that would raise the score most.
+- Print or save the result as PDF, and copy a short summary.
+- Answers are saved on the applicant's device only, and can be cleared with one button.
+- A note on jobs that usually need a professional licence.
+
+---
+
 ## 🧹 Data Cleaning
 
 The job requirements come from [LinkedIn Job Postings (2023–2024)](https://www.kaggle.com/datasets/arshkon/linkedin-job-postings) on Kaggle (CC BY-SA 4.0). `scripts/prepare_data.py` cleans the postings and builds `data/jobs.js`.
@@ -83,7 +101,7 @@ The job requirements come from [LinkedIn Job Postings (2023–2024)](https://www
 | Description too short to use | −636 |
 | Duplicates | −13,218 |
 | **Clean postings** | **109,988** |
-| Matching the 14 roles in the app | 3,906 |
+| Matching the 92 roles in the app | 48,339 |
 
 - Hourly, weekly and monthly pay is converted to yearly US dollars, and impossible values are left out.
 - Required experience is the middle value across the postings that state it. The salary range covers the middle half.
@@ -93,8 +111,9 @@ The job requirements come from [LinkedIn Job Postings (2023–2024)](https://www
 
 ## ✅ Testing
 
-- **App:** 22 tests check the score formula on 3,000 random applicants, every status message, all 14 jobs, the cleaning rules, and both languages.
-- **Model:** `train_model.py` learns to recognise a job role from the skills in a posting. It picks the right role out of 14 for **59%** of postings, compared with **12%** for always choosing the most common role. No company appears in both training and testing. Details are in `model_evaluation.json`.
+- **App:** 108 tests check the score formula on 3,000 random applicants, every status message, all 92 jobs, resume reading in Arabic and English, the cleaning rules, and both languages.
+- **Model:** `train_model.py` learns to recognise a job role from the skills in a posting. Across 92 roles it picks the right one for **48%** of postings, and the right one is in its top three for **74%**. Always choosing the most common role is right for 8%. No company appears in both training and testing. Details are in `model_evaluation.json`.
+- The readiness score itself uses the formula above, not the model.
 
 ```bash
 pip install -r requirements.txt
