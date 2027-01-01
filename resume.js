@@ -18,7 +18,7 @@ const levelIn = (text) => (LEVEL_WORDS.find(([, words]) => words.test(text)) || 
 // The level written next to a skill ("Python (advanced)") or at the start of its line ("Advanced: Python, SQL").
 function statedLevel(text, at, length) {
   const before = text.slice(0, at), after = text.slice(at + length);
-  const near = before.split(/[,;•|\n،؛:]/).pop() + " " + after.split(/[,;•|\n،؛]/)[0];
+  const near = before.split(/[,;•|\n،؛:]|\.\s/).pop() + " " + after.split(/[,;•|\n،؛]|\.\s/)[0];
   const label = before.split("\n").pop().match(/^[^:]{0,40}:/);
   return (near.length <= 60 && levelIn(near)) || (label && levelIn(label[0])) || 0;
 }

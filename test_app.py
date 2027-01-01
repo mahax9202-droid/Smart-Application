@@ -26,8 +26,8 @@ def read(name):
 
 
 def node(code, data=None):
-    script = ("const fs=require('fs');const {JOB_MARKET_DATABASE:jobs,DATA_SUMMARY:summary,SKILL_DEMAND:demand,SKILL_PATTERNS:patterns}=new Function(fs.readFileSync('data/jobs.js','utf8')"
-              "+';return {JOB_MARKET_DATABASE,DATA_SUMMARY,SKILL_DEMAND,SKILL_PATTERNS}')();const e=require('./engine.js');const resume=require('./resume.js');const input=JSON.parse(fs.readFileSync(0,'utf8'));"
+    script = ("const fs=require('fs');const {JOB_MARKET_DATABASE:jobs,DATA_SUMMARY:summary,SKILL_DEMAND:demand,SKILL_PATTERNS:patterns,SAUDI_PAY:pay}=new Function(fs.readFileSync('data/jobs.js','utf8')"
+              "+fs.readFileSync('data/saudi.js','utf8')+';return {JOB_MARKET_DATABASE,DATA_SUMMARY,SKILL_DEMAND,SKILL_PATTERNS,SAUDI_PAY}')();const e=require('./engine.js');const resume=require('./resume.js');const input=JSON.parse(fs.readFileSync(0,'utf8'));"
               f"(async()=>console.log(JSON.stringify(await ({code}))))()")
     out = subprocess.run(["node", "-e", script], input=json.dumps(data), capture_output=True, text=True, encoding="utf-8", cwd=ROOT, check=True)
     return json.loads(out.stdout)
@@ -102,9 +102,8 @@ def test_job_data_is_complete_and_sensible():
     assert len(JOBS) >= 80 and len({j["id"] for j in JOBS}) == len(JOBS)
     for j in JOBS:
         assert j["titleAr"] and j["categoryAr"] and j["marketDemandAr"]
-        assert j["postings"] >= 50 and j["salaryPostings"] >= 15 and j["experiencePostings"] >= 15
+        assert j["postings"] >= 50 and j["experiencePostings"] >= 15
         assert 1 <= j["requiredExperience"] <= 10
-        assert 25_000 <= j["salaryLow"] < j["salaryHigh"] <= 500_000
         assert len(j["coreSkills"]) == 6 and len({s["name"] for s in j["coreSkills"]}) == 6
         for s in j["coreSkills"]:
             assert s["nameAr"] and 1 <= s["requiredLevel"] <= 5 and s["weight"] > 0
@@ -118,14 +117,12 @@ def test_cleaning_adds_up():
 
 def test_cleaning_rules():
     pd = pytest.importorskip("pandas")
-    from prepare_data import clean, required_years, yearly_salary
+    from prepare_data import clean, required_years
     long = "Build data pipelines with Python and SQL. " * 10
     raw = pd.DataFrame({"job_id": [1, 2, 3, 4, 5], "company_name": ["A", "A", "B", "C", "D"], "title": ["Data Engineer", " data  engineer ", "Data Engineer", None, "X"],
                         "description": [long, long, long, long, "short"]})
     out, log = clean(raw)
     assert list(out.job_id) == [1, 3] and log["duplicates"] == 1
-    pay = pd.DataFrame({"pay_period": ["HOURLY", "YEARLY", "YEARLY"], "med_salary": [50, 5, 120000], "min_salary": [None] * 3, "max_salary": [None] * 3, "currency": ["USD", "USD", "EUR"]})
-    assert yearly_salary(pay).tolist()[0] == 104000 and yearly_salary(pay).isna().tolist() == [False, True, True]
     assert required_years("5+ years of professional experience and 3 years SQL experience") == 3
     assert required_years("a company with 50 years of history") is None
 
@@ -133,10 +130,16 @@ def test_cleaning_rules():
 def test_exact_messages():
     app = read("app.js")
     for text in ["Excellent Match — You are highly qualified for this job.", "You are close to being qualified for this job.",
-                 "Unfortunately, you are not currently qualified for this job. Explore similar jobs that match your skills.",
-                 "تطابق ممتاز — أنت مؤهل تماماً لهذه الوظيفة", "أنت قريب جداً من التأهل لهذه الوظيفة",
-                 "للأسف، أنت لست مؤهلاً حالياً لهذه الوظيفة. استكشف وظائف مشابهة تتناسب مع مهاراتك"]:
+                 "تطابق ممتاز — أنت مؤهل تماماً لهذه الوظيفة", "أنت قريب جداً من التأهل لهذه الوظيفة"]:
         assert text in app
+
+
+def test_low_results_give_the_percentage_and_never_reject():
+    app = read("app.js")
+    for text in ["جاهزيتك الآن ${n}%", "You are ${n}% ready"]:
+        assert app.count(text) == 2  # a good base, and a starting point
+    for rejection in ["Unfortunately", "not currently qualified", "not qualified", "للأسف", "لست مؤهل"]:
+        assert rejection not in app
 
 
 def test_arabic_first_and_fully_translated():
@@ -209,6 +212,8 @@ def test_arabic_resume_fills_the_questions():
 def test_resume_without_answers_says_so():
     r = resume("I like long walks and cooking for friends at home.")
     assert r["skills"] == {} and r["experience"] is None and r["degree"] is None
+    sentences = resume("I build reports every week for the whole company. Python (expert). I also use SQL in most of my daily work.")
+    assert sentences["skills"] == {"Python": 5, "SQL": 3}  # a level belongs to its own sentence
     assert resume("Worked with Python. 30 years of experience")["experience"] == 12  # the slider ends at 12
 
 
@@ -220,3 +225,107 @@ def test_word_file_is_read(method):
         z.writestr("word/document.xml", "<w:document><w:p><w:r><w:t>Python &amp; SQL</w:t></w:r></w:p><w:p><w:r><w:t>بايثون</w:t></w:r></w:p></w:document>")
     text = node("resume.readDocx(Uint8Array.from(Buffer.from(input,'base64')).buffer)", base64.b64encode(file.getvalue()).decode())
     assert text.split("\n")[:2] == ["Python & SQL", "بايثون"]
+
+
+PAY = node("pay")
+NEW_JOBS = ["ai-engineer", "forward-deployed-engineer", "ai-consultant", "prompt-engineer"]
+
+
+@pytest.mark.parametrize("job", JOBS, ids=lambda j: j["id"])
+def test_every_job_has_saudi_pay(job):
+    pay = PAY["jobs"][job["id"]]
+    group = PAY["groups"][pay["group"]]
+    assert 3_000 <= group["women"] <= group["men"] <= 30_000 and group["nameAr"]
+    if "mid" in pay:
+        assert pay["ads"] >= 5 and 3_000 <= pay["low"] <= pay["mid"] <= pay["high"] <= 50_000
+    assert ("english" in pay) == ("mid" in pay and pay["ads"] >= 10)
+
+
+def test_saudi_cleaning_adds_up():
+    s = PAY["summary"]
+    assert s["raw_ads"] - s["repeated_ids"] - s["unbelievable_salary"] - s["reposts"] == s["clean_ads"]
+    assert sum(j["ads"] for j in PAY["jobs"].values()) == s["matched_ads"] <= s["clean_ads"]
+    assert sum("mid" in j for j in PAY["jobs"].values()) == s["jobs_with_range"]
+    assert sum(y["ads"] for y in PAY["byYears"]) == s["clean_ads"]
+    assert sum(r["ads"] for r in PAY["byRegion"]) <= s["clean_ads"]
+    assert not any("salaryLow" in j for j in JOBS)  # no dollar salaries left
+
+
+def test_saudi_cleaning_rules():
+    pd = pytest.importorskip("pandas")
+    from saudi_salaries import clean
+    row = lambda i, pay, company="1", title="محاسب": {"job_post_id": str(i), "job_title": title, "benefits": f"[['Salary', '{pay}']]", "exper": "0 Years", "qualif": "", "comp_no": company, "city": "x"}
+    raw = pd.DataFrame([row(1, 5000), row(1, 5000), row(2, 5000), row(3, 5000, "2"), row(4, 50), row(5, 999999), row(6, 6000)])
+    ads, log = clean(raw)
+    assert list(ads.job_post_id) == ["1", "3", "6"]
+    assert (log["repeated_ids"], log["unbelievable_salary"], log["reposts"]) == (1, 2, 1)
+
+
+@pytest.mark.parametrize("title, job", [
+    ("محاسب عام", "accountant"), ("مدير موارد بشرية أمن سيبراني", None), ("فني مختبر طبي", "lab-technician"), ("محضر مختبر علوم", None), ("كهربائي سيارات", None),
+    ("كهربائي مباني", "electrician"), ("أخصائي جودة", "quality-engineer"), ("مراقب الجودة", "quality-engineer"), ("اخصائي  تسويق", "marketing-specialist"), ("طبيب أسنان", None)])
+def test_arabic_titles_go_to_the_right_job(title, job):
+    pytest.importorskip("pandas")
+    from saudi_salaries import job_for
+    assert job_for(title) == job
+
+
+def test_saudi_numbers_match_the_source_files():
+    pd = pytest.importorskip("pandas")
+    source = ROOT / "raw" / "saudi" / "Jadarat_data.csv"
+    if not source.exists():
+        pytest.skip("the source files are not part of the repository")
+    from saudi_salaries import clean, job_for
+    ads, _ = clean(pd.read_csv(source, dtype={"job_post_id": str}))
+    jobs = ads.title.map(job_for)
+    for job, pay in PAY["jobs"].items():
+        values = sorted(ads.pay[jobs == job])
+        assert len(values) == pay["ads"]
+        if "mid" in pay:
+            at = (len(values) - 1) / 2
+            median = (values[int(at)] + values[int(at + 0.5)]) / 2
+            assert abs(median - pay["mid"]) <= 50
+
+
+def test_new_ai_jobs_come_from_enough_ads():
+    by_id = {j["id"]: j for j in JOBS}
+    for job in NEW_JOBS:
+        assert by_id[job]["postings"] >= 200 and by_id[job]["year"] == 2026
+    assert by_id["prompt-engineer"]["coreSkills"][0]["name"] == "Prompt Engineering"
+    names = {}
+    for j in JOBS:
+        for s in j["coreSkills"]:
+            assert names.setdefault(s["name"], s["nameAr"]) == s["nameAr"]  # one Arabic name for each skill
+    r = resume("AI engineer. Built AI agents and RAG pipelines with LLMs. Prompt engineering (advanced), Python")
+    assert {"AI Agents", "RAG & Model Evaluation", "Large Language Models", "Python"} <= set(r["skills"]) and r["skills"]["Prompt Engineering"] == 4
+
+
+def test_extra_questions_never_change_the_score():
+    extra = {"situation": "student", "english": "none", "licence": "no", "projects": "none", "cv": "no", "expected": 90000, "region": "Riyadh", "hours": 5}
+    for job in JOBS:
+        plain = case(job, -1, 2)
+        a, b = evaluate([plain, {**plain, **extra}])
+        assert a == b
+
+
+def test_points_add_up_to_the_score():
+    for r in evaluate([case(j, o, 1) for j in JOBS for o in (0, -2, -5)]):
+        assert abs(sum(r["parts"].values()) - r["score"]) <= 0.5001
+
+
+def test_study_time_changes_the_weeks():
+    assert node("[[12,5],[12,10],[12,20],[1,20],[0,5],[9,null]].map(([w,h])=>e.paceWeeks(w,h))") == [24, 12, 6, 1, 0, 9]
+
+
+def test_expected_salary_is_compared_with_the_range():
+    pay = {"low": 4000, "mid": 5000, "high": 6000}
+    assert node("[3000,4000,6000,6001,null].map(x=>e.payPosition(input,x))", pay) == ["below", "inside", "inside", "above", "unknown"]
+    assert node("e.payPosition({ads:2},5000)") == "unknown"
+
+
+def test_checklist_uses_only_answered_questions():
+    checks = lambda job, a: node("e.applicationChecks(input.job,input.a).map(c=>[c.id,c.ok])", {"job": job, "a": a})
+    assert checks({"licensed": True}, {}) == []
+    answers = {"english": "basic", "licence": "yes", "projects": "some", "cv": "no"}
+    assert checks({"licensed": True}, answers) == [["english", False], ["licence", True], ["projects", True], ["cv", False]]
+    assert "licence" not in dict(checks({"licensed": False}, answers))

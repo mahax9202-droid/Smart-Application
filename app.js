@@ -6,6 +6,7 @@ function arabicCount(n, one, two, few, many) {
   return Number.isInteger(n) && n >= 3 && n <= 10 ? `${n} ${few}` : `${number(n)} ${many}`;
 }
 const yearsAr = (n) => arabicCount(n, "سنة واحدة", "سنتان", "سنوات", "سنة");
+const pointsAr = (n) => arabicCount(n, "نقطة واحدة", "نقطتان", "نقاط", "نقطة");
 const weeksAr = (n) => arabicCount(n, "أسبوع واحد", "أسبوعان", "أسابيع", "أسبوعاً");
 const weeksAfterAr = (n) => n === 2 ? "أسبوعين" : weeksAr(n); // after a preposition
 const yearsEn = (n) => `${number(n)} ${n === 1 ? "year" : "years"}`;
@@ -13,35 +14,67 @@ const weeksEn = (n) => `${n} ${n === 1 ? "week" : "weeks"}`;
 
 const TEXT = {
   ar: {
-    jobSearch: "ابحث باسم الوظيفة أو المجال", jobCount: (n) => n === 0 ? "لا توجد وظيفة بهذا الاسم. جرّب كلمة أخرى." : `الوظائف المطابقة: ${n}`,
+    steps: ["الوظيفة", "خلفيتك", "مهاراتك", "هدفك"], step1: "ما الوظيفة التي تريدها؟", step2: "حدّثنا عن خلفيتك", step3: "ما مستوى مهاراتك؟", step4: "ما الذي تبحث عنه؟",
+    step2Lead: "المؤهل والخبرة يدخلان في النسبة. الأسئلة الاختيارية تضيف نصائح تناسبك.", step4Lead: "كل أسئلة هذه الخطوة اختيارية، ولا تغيّر نسبتك.",
+    next: "التالي", back: "السابق", edit: "عدّل إجاباتك", stepOf: (a, b) => `الخطوة ${a} من ${b}`,
+    minDegree: "المؤهل المطلوب غالباً", expected: "الراتب الشهري الذي تتوقعه", expectedHint: "اختياري، بالريال", region: "المنطقة التي تفضلها", anyRegion: "أي منطقة",
+    ask: {
+      situation: ["ما وضعك الحالي؟", { student: "أدرس", graduate: "تخرجت حديثاً", employed: "أعمل", changing: "أغيّر مجالي" }],
+      english: ["ما مستواك في الإنجليزية؟", { none: "لا أتحدثها", basic: "أساسي", good: "جيد", fluent: "طلِق" }],
+      licence: ["هل لديك الترخيص المهني لهذه الوظيفة؟", { yes: "نعم", no: "ليس بعد" }],
+      projects: ["هل لديك أعمال تعرضها على جهة التوظيف؟", { none: "لا", some: "عمل أو اثنان", many: "ثلاثة أو أكثر" }],
+      cv: ["هل سيرتك الذاتية محدّثة؟", { yes: "نعم", no: "ليس بعد" }],
+      hours: ["كم ساعة تستطيع التعلم أسبوعياً؟", { 5: "5", 10: "10", 15: "15", 20: "20" }],
+    },
+    payRange: (a, b) => a === b ? `نحو ${a} ريال شهرياً` : `من ${a} إلى ${b} ريال شهرياً`, payMiddle: (v) => `الوسيط ${v}`, payExpected: "توقعك", payBand: "نصف الإعلانات",
+    payFrom: (n) => `من ${n} ${n >= 3 && n <= 10 ? "إعلانات" : "إعلاناً"} في جدارات، أواخر 2022 وبداية 2023. كثير منها للمبتدئين.`,
+    payPosition: { below: "توقعك أقل من معظم الإعلانات. يمكنك طلب راتب أعلى.", inside: "توقعك ضمن النطاق المعتاد في الإعلانات.", above: "توقعك أعلى من معظم الإعلانات. جهّز ما يبرره من خبرة وأعمال." },
+    payGroup: (g, w, m) => `متوسط رواتب السعوديين في القطاع الخاص لفئة «${g}» كان ${w} ريال للنساء و${m} ريال للرجال في 2022.`, payFew: "لا توجد إعلانات سعودية كافية لتحديد نطاق لهذه الوظيفة.",
+    payRegion: (r, v, n) => `في ${r}، الراتب الوسيط لكل الوظائف ${v} ريال (${n} إعلاناً).`,
+    payShort: (v) => `نحو ${v} ريال شهرياً`, payShortGroup: (w, m) => `متوسط الفئة: ${w} ريال للنساء و${m} للرجال`, usualSalary: "الراتب المعتاد", englishShare: (n) => `تطلبها ${n}% من الإعلانات السعودية`, englishLabel: "الإنجليزية",
+    checks: "قبل أن تقدّم",
+    check: {
+      english: { ok: ["الإنجليزية جاهزة", "اذكر مستواك في السيرة."], todo: ["طوّر الإنجليزية", "ركّز على مفردات مجالك والمقابلات."] },
+      licence: { ok: ["لديك الترخيص المهني", "أرفقه مع طلب التقديم."], todo: ["احصل على الترخيص المهني", "ابدأ به مبكراً، فمعظم الجهات تطلبه قبل التعيين."] },
+      projects: { ok: ["لديك أعمال تعرضها", "ضع أقربها إلى الوظيفة أولاً."], todo: ["جهّز عملاً واحداً تعرضه", "مشروع صغير مكتمل يوضح مستواك أكثر من وصفه."] },
+      cv: { ok: ["سيرتك محدّثة", "عدّل ملخصها ليناسب كل وظيفة."], todo: ["حدّث سيرتك الذاتية", "أضف المهارات التي وصلت فيها إلى المستوى المطلوب."] },
+    },
+    tips: { student: ["وأنت تدرس", "اختر تدريباً تعاونياً قريباً من هذه الوظيفة."], graduate: ["لحديثي التخرج", "اطّلع على برنامج «تمهير» للتدريب على رأس العمل، وتأكد من شروطه."], employed: ["وأنت تعمل", "اطلب مهمة في عملك الحالي تستخدم إحدى المهارات الناقصة."], changing: ["عند تغيير المجال", "ابدأ سيرتك بالمهارات المشتركة بين مجالك السابق وهذه الوظيفة."] },
+    partOf: (a, b) => `${a} من ${b} نقطة`, newJob: (n) => `وظيفة حديثة. متطلباتها من ${n} إعلاناً في 12 دولة أوروبية وأمريكية، أكتوبر 2026.`,
+    byPrompting: (n) => `قليل من الإعلانات يستخدم هذا المسمى، لذلك أخذنا المتطلبات من ${n} إعلاناً لوظائف ذكاء اصطناعي تطلب كتابة الأوامر (أكتوبر 2026).`,
+    pace: (h) => `محسوبة على ${h} ساعات تعلم أسبوعياً.`, paceMany: (h) => `محسوبة على ${h} ساعة تعلم أسبوعياً.`,
+    chartYears: "الراتب حسب الخبرة", chartRegions: "الراتب حسب المنطقة", chartAllJobs: "كل الوظائف في إعلانات جدارات، بالريال شهرياً", yearsLabel: { 0: "بدون خبرة", 2: "2–3 سنوات", 4: "4–6 سنوات", "7+": "7 سنوات فأكثر" },
+    salaryHint: (n) => `الشريط هو نصف الإعلانات، والخط هو الوسيط (نصف الرواتب أعلى منه ونصفها أقل). ${n}`, noRange: "لا توجد إعلانات سعودية كافية في هذا المجال لتحديد نطاق.", groupsNote: "المتوسط الرسمي لرواتب السعوديين في القطاع الخاص (2022): ", groupItem: (g, w, m) => `${g}: ${w} للنساء و${m} للرجال`, demandAi: "إعلانات من 12 دولة، أكتوبر 2026", saudiAds: "إعلانات جدارات", kpiSaudi: "إعلانات سعودية فيها راتب", tipMiddle: (v) => `الراتب الوسيط: ${v} ريال`, tipRange: (a, b) => `نصف الإعلانات بين ${a} و${b} ريال`, tipAds: (n) => `إعلانات جدارات: ${n}`,
+    jobSearch: "ابحث بالاسم", jobCount: (n) => n === 0 ? "لا توجد وظيفة بهذا الاسم. جرّب كلمة أخرى." : `الوظائف المطابقة: ${n}`,
     print: "اطبع أو احفظ PDF", copy: "انسخ الملخص", copied: "تم النسخ", copyFailed: "تعذر النسخ", saved: "تُحفظ إجاباتك على هذا الجهاز فقط.", reset: "ابدأ من جديد",
     boost: (s, level, a, b) => `أكثر مهارة ترفع نتيجتك: «${s}». إذا وصلت إلى المستوى ${level} ترتفع نتيجتك من ${a}% إلى ${b}%.`,
     licence: "تتطلب هذه الوظيفة عادةً ترخيصاً أو شهادة مهنية، والنتيجة لا تغني عنها.", more: "اعرض 10 وظائف", less: "اعرض 3 فقط",
     summary: (j, n, m) => `نتيجتي لوظيفة ${j}: ${n}%${m ? `. مهارات أعمل على تطويرها: ${m}` : ""}`,
     compareTitle: "قارن بين وظيفتين", firstJob: "الوظيفة الأولى", secondJob: "الوظيفة الثانية", yourScore: "نتيجتك", notYet: "احسب جاهزيتك أولاً", topOnly: (n) => ` أعلى ${n} وظيفة.`,
-    views: "أقسام التطبيق", viewAssess: "قيّم جاهزيتك", viewMarket: "لوحة سوق العمل",
+    views: "أقسام التطبيق", viewAssess: "جاهزيتي", viewMarket: "سوق العمل",
     modeLabel: "طريقة إدخال البيانات", modeQuestions: "أجب عن الأسئلة", modeResume: "ارفع سيرتك الذاتية",
     dropTitle: "اختر ملف سيرتك الذاتية أو اسحبه إلى هنا", dropHint: "PDF أو DOCX أو TXT، حتى 10 ميجابايت", pasteTitle: "أو الصق نص السيرة", pasteLabel: "نص السيرة الذاتية", pasteButton: "اقرأ النص",
     privacy: "تُقرأ سيرتك على جهازك ولا تُرفع إلى أي خادم.", reading: "جارٍ قراءة السيرة…",
     resumeDone: (n) => `وجدنا ${n === 1 ? "مهارة واحدة" : n === 2 ? "مهارتين" : n <= 10 ? `${n} مهارات` : `${n} مهارة`} وعبّأنا الأسئلة، واخترنا أقرب وظيفة لها. راجع الإجابات ثم اضغط «احسب جاهزيتي».`,
     resumeGuess: "المهارات التي لم تذكر السيرة مستواها وضعناها عند 3.", resumeNoYears: "لم نجد سنوات الخبرة، فأدخلها بنفسك.", resumeNoDegree: "لم نجد المؤهل العلمي، فاختره بنفسك.",
     resumeErrors: { type: "هذا النوع غير مدعوم. استخدم ملف PDF أو DOCX أو TXT.", size: "الملف أكبر من 10 ميجابايت.", empty: "لم نجد نصاً في الملف. قد يكون صورة ممسوحة ضوئياً، فالصق النص بدلاً من ذلك.", unreadable: "تعذرت قراءة الملف. الصق نص السيرة بدلاً من ذلك.", noSkills: "لم نجد مهارات نعرفها في السيرة. أجب عن الأسئلة أدناه." },
-    marketTitle: "لوحة سوق العمل", marketHint: "من إعلانات لينكدإن، مارس وأبريل 2024، ومعظمها في أمريكا. اضغط على وظيفة لتقيّم جاهزيتك لها.", fieldFilter: "المجال", allFields: "كل المجالات",
-    kpiPostings: "إعلانات تم تحليلها", kpiJobs: "وظائف", kpiSkill: "المهارة الأكثر طلباً", kpiSalary: "الوظيفة الأعلى راتباً",
-    chartDemand: "عدد الإعلانات لكل وظيفة", chartDemandHint: "بعد حذف الإعلانات المكررة", chartSalary: "نطاق الراتب السنوي بالدولار", chartSalaryHint: "نصف الرواتب المعلنة يقع داخل الشريط", chartSkills: "المهارات الأكثر طلباً", chartSkillsHint: "نسبة الإعلانات التي تذكر المهارة",
-    tipPostings: (n) => `الإعلانات: ${n}`, tipSalary: (a, b, n) => `الراتب: من ${a} إلى ${b} (ذُكر في ${n} إعلاناً)`, tipExperience: (n) => `الخبرة المطلوبة عادةً: ${yearsAr(n)}`, tipPick: "اضغط لتقييم جاهزيتك", tipSkill: (n) => `مذكورة في ${n}% من الإعلانات`, pickJob: (j, n) => `${j}، الإعلانات: ${n}. قيّم جاهزيتك لها`,
-    tableTitle: "عرض البيانات في جدول", tablePostings: "الإعلانات", jobColumn: "الوظيفة", experienceNeeded: "الخبرة المطلوبة عادةً", tableSkills: "أهم المهارات",
+    marketTitle: "سوق العمل بالأرقام", marketHint: "رواتب بالريال من إعلانات منصة جدارات، ومهارات من إعلانات لينكدإن. اضغط على وظيفة لتقيّم جاهزيتك لها.", fieldFilter: "المجال", allFields: "كل المجالات",
+    kpiPostings: "إعلانات وظائف تم تحليلها", kpiJobs: "وظائف", kpiSkill: "المهارة الأكثر طلباً", kpiSalary: "أعلى راتب وسيط",
+    chartDemand: "الوظائف الأكثر إعلاناً", chartDemandHint: "إعلانات لينكدإن 2024، ومعظمها في أمريكا، بعد حذف المكرر", chartSalary: "الراتب الشهري بالريال", chartSkills: "المهارات الأكثر طلباً", chartSkillsHint: "نسبة إعلانات لينكدإن التي تذكر المهارة",
+    tipPostings: (n) => `الإعلانات: ${n}`, tipExperience: (n) => `الخبرة المطلوبة عادةً: ${yearsAr(n)}`, tipPick: "اضغط لتقييم جاهزيتك", tipSkill: (n) => `مذكورة في ${n}% من الإعلانات`, pickJob: (j, n) => `${j}، الإعلانات: ${n}. قيّم جاهزيتك لها`,
+    tableTitle: "عرض البيانات في جدول", jobColumn: "الوظيفة", experienceNeeded: "الخبرة المطلوبة عادةً", tableSkills: "أهم المهارات",
     skip: "انتقل إلى النموذج",
-    title: "التطبيق الذكي", tagline: "اعرف مدى جاهزيتك للوظيفة التي تطمح إليها، وما الذي ينقصك للوصول إليها.",
+    title: "التطبيق الذكي", tagline: "اختر وظيفة، وسنقيس جاهزيتك لها بالنسبة المئوية ونرتب لك ما تطوره.",
     dark: "الوضع الداكن", light: "الوضع الفاتح", other: "English",
-    profile: "بيانات المتقدم", examples: "أمثلة جاهزة", degree: "المؤهل العلمي", job: "الوظيفة المستهدفة", experience: "سنوات الخبرة",
-    skills: "المهارات", scaleHint: "قيّم مستواك من 0 (لا يوجد) إلى 5 (خبير).", levels: ["لا يوجد", "مبتدئ", "معرفة أساسية", "متوسط", "متقدم", "خبير"],
-    evaluate: "احسب جاهزيتي", emptyTitle: "نتيجتك ستظهر هنا", emptyText: "أدخل مؤهلك وخبرتك وقيّم مهاراتك، ثم اضغط «احسب جاهزيتي».",
-    overview: "النتيجة العامة", outOf: "من 100", growth: "مقياس إمكانات النمو",
-    status: { excellent: "تطابق ممتاز — أنت مؤهل تماماً لهذه الوظيفة", close: "أنت قريب جداً من التأهل لهذه الوظيفة", below: "للأسف، أنت لست مؤهلاً حالياً لهذه الوظيفة. استكشف وظائف مشابهة تتناسب مع مهاراتك" },
+    examples: "أمثلة جاهزة", degree: "المؤهل العلمي", job: "الوظيفة المستهدفة", experience: "سنوات الخبرة",
+    skills: "المهارات", scaleHint: "قيّم مستواك من 0 (لا يوجد) إلى 5 (خبير). هذه أكثر ست مهارات تطلبها الإعلانات لهذه الوظيفة.", levels: ["لا يوجد", "مبتدئ", "معرفة أساسية", "متوسط", "متقدم", "خبير"],
+    evaluate: "احسب جاهزيتي", 
+    overview: "جاهزيتك لوظيفة", outOf: "من 100", growth: "مقياس إمكانات النمو",
+    status: { excellent: "تطابق ممتاز — أنت مؤهل تماماً لهذه الوظيفة", close: "أنت قريب جداً من التأهل لهذه الوظيفة" },
+    below: (n) => n >= 50 ? `جاهزيتك الآن ${n}%. لديك أساس جيد، و${pointsAr(70 - n)} تقرّبك من التأهل.` : `جاهزيتك الآن ${n}%. هذه نقطة بدايتك، والخطة أدناه ترتب لك ما تطوره أولاً.`,
     weeksNeeded: (n) => `تحتاج إلى حوالي ${weeksAfterAr(n)} من التطوير لتصبح جاهزاً`, ready: "أنت جاهز للتقديم الآن.",
     skillFit: "توافق المهارات", expFit: "فرق الخبرة", eduFit: "المؤهل العلمي", deltaOver: (n) => n ? `أعلى بمقدار ${n === 2 ? "سنتين" : yearsAr(n)}` : "مطابقة للمطلوب", deltaUnder: (n) => `أقل بمقدار ${n === 2 ? "سنتين" : yearsAr(n)}`, eduMet: "يفي بالمطلوب", eduBelow: "أقل من المطلوب غالباً",
-    alignment: "تفاصيل التوافق مع الوظيفة", category: "المجال", salary: "الراتب السنوي في أمريكا", demand: "الطلب", minDegree: "المؤهل المطلوب غالباً", anyDegree: "غير محدد غالباً",
+    alignment: "تفاصيل التوافق مع الوظيفة", category: "المجال", salary: "الراتب في السعودية", demand: "الطلب", anyDegree: "غير محدد غالباً",
     expCompare: "مقارنة سنوات الخبرة", required: "المطلوب عادةً", yours: "خبرتك",
     expOver: (n) => n ? `خبرتك تزيد عن المطلوب بمقدار ${n === 2 ? "سنتين" : yearsAr(n)}.` : "خبرتك تساوي المطلوب.", expUnder: (n) => `ينقصك ${yearsAr(n)} من الخبرة المطلوبة عادةً.`,
     acquired: "مهارات لديك", missing: "مهارات تحتاج إلى تطوير", noAcquired: "لم تصل أي مهارة إلى المستوى المطلوب بعد", noMissing: "لا توجد فجوات في المهارات الأساسية", levelTag: (a, b) => `${a} من ${b}`,
@@ -52,38 +85,70 @@ const TEXT = {
     planGap: ["سد الفجوات الأساسية", (s) => `ابدأ بـ ${s}، وخصص لها وقتاً يومياً مع تمارين عملية.`], planNoGap: ["تعميق المهارات", (s) => `عزّز مستواك في ${s} بحل مشكلات أكثر تقدماً.`],
     planProject: ["بناء مشروع عملي", (s, j) => `نفّذ مشروعاً يشبه عمل ${j} ويستخدم ${s}، وانشره في معرض أعمالك.`],
     planApply: ["الاستعداد للتقديم", (s, j) => `حدّث سيرتك الذاتية وملفك في لينكدإن، وتدرّب على أسئلة مقابلات ${j}.`],
-    source: (d) => `متطلبات الوظائف مستخرجة من إعلانات لينكدإن (2023–2024) بعد تنظيف ${d.raw_rows.toLocaleString("en")} إعلان. مستويات المهارات المطلوبة تقدير مبني على تكرارها في الإعلانات.`,
+    source: (d) => `متطلبات الوظائف من إعلانات لينكدإن (2023–2024) بعد تنظيف ${d.raw_rows.toLocaleString("en")} إعلان، ومن إعلانات الذكاء الاصطناعي لعام 2026. الرواتب من إعلانات جدارات ومتوسطات الأجور الرسمية. مستويات المهارات المطلوبة ومدد التعلم تقديرات.`,
   },
   en: {
-    jobSearch: "Search by job or field", jobCount: (n) => n === 0 ? "No job with that name. Try another word." : `Matching jobs: ${n}`,
+    steps: ["Job", "Background", "Skills", "Goal"], step1: "Which job do you want?", step2: "Tell us about your background", step3: "How strong are your skills?", step4: "What are you looking for?",
+    step2Lead: "Education and experience count towards your percentage. The optional questions add advice that fits you.", step4Lead: "Every question in this step is optional and does not change your percentage.",
+    next: "Next", back: "Back", edit: "Edit your answers", stepOf: (a, b) => `Step ${a} of ${b}`,
+    minDegree: "Degree usually asked for", expected: "Monthly salary you expect", expectedHint: "Optional, in riyals", region: "Region you prefer", anyRegion: "Any region",
+    ask: {
+      situation: ["Where are you now?", { student: "Studying", graduate: "Recent graduate", employed: "Working", changing: "Changing field" }],
+      english: ["How good is your English?", { none: "None", basic: "Basic", good: "Good", fluent: "Fluent" }],
+      licence: ["Do you have the professional licence for this job?", { yes: "Yes", no: "Not yet" }],
+      projects: ["Do you have work to show an employer?", { none: "No", some: "One or two pieces", many: "Three or more" }],
+      cv: ["Is your CV up to date?", { yes: "Yes", no: "Not yet" }],
+      hours: ["How many hours can you study each week?", { 5: "5", 10: "10", 15: "15", 20: "20" }],
+    },
+    payRange: (a, b) => a === b ? `About SAR ${a} a month` : `SAR ${a} to ${b} a month`, payMiddle: (v) => `Median ${v}`, payExpected: "You expect", payBand: "Half of the ads",
+    payFrom: (n) => `From ${n} Jadarat ads, late 2022 and early 2023. Many are for beginners.`,
+    payPosition: { below: "You expect less than most ads offer. You can ask for more.", inside: "What you expect is within the usual range.", above: "You expect more than most ads offer. Prepare the experience and work that support it." },
+    payGroup: (g, w, m) => `The average private-sector salary for Saudis in “${g}” was SAR ${w} for women and SAR ${m} for men in 2022.`, payFew: "There are not enough Saudi ads to give a range for this job.",
+    payRegion: (r, v, n) => `In ${r}, the median salary across all jobs is SAR ${v} (${n} ads).`,
+    payShort: (v) => `About SAR ${v} a month`, payShortGroup: (w, m) => `Group average: SAR ${w} for women, ${m} for men`, usualSalary: "Usual salary", englishShare: (n) => `Asked for in ${n}% of Saudi ads`, englishLabel: "English",
+    checks: "Before you apply",
+    check: {
+      english: { ok: ["Your English is ready", "State your level in your CV."], todo: ["Improve your English", "Focus on the vocabulary of your field and on interviews."] },
+      licence: { ok: ["You have the professional licence", "Attach it to your application."], todo: ["Get the professional licence", "Start early, because most employers need it before hiring."] },
+      projects: { ok: ["You have work to show", "Put the piece closest to the job first."], todo: ["Prepare one piece of work to show", "A small finished project shows your level better than a description."] },
+      cv: { ok: ["Your CV is up to date", "Adjust its summary for each job."], todo: ["Update your CV", "Add the skills that have reached the required level."] },
+    },
+    tips: { student: ["While you study", "Choose co-op training close to this job."], graduate: ["For recent graduates", "Look at the Tamheer on-the-job training programme and check its conditions."], employed: ["While you work", "Ask for a task in your current job that uses one of the missing skills."], changing: ["When changing field", "Open your CV with the skills your old field shares with this job."] },
+    partOf: (a, b) => `${a} of ${b} points`, newJob: (n) => `A new kind of job. Its requirements come from ${n} ads in the US and 11 European countries, October 2026.`,
+    byPrompting: (n) => `Few ads use this title, so the requirements come from ${n} AI job ads that ask for prompt writing (October 2026).`,
+    pace: (h) => `Based on ${h} hours of study a week.`, paceMany: (h) => `Based on ${h} hours of study a week.`,
+    chartYears: "Salary by experience", chartRegions: "Salary by region", chartAllJobs: "All jobs in the Jadarat ads, riyals a month", yearsLabel: { 0: "No experience", 2: "2–3 years", 4: "4–6 years", "7+": "7 years or more" },
+    salaryHint: (n) => `The bar is half of the ads, and the line is the median (half pay more, half pay less).${n}`, noRange: "There are not enough Saudi ads in this field to give a range.", groupsNote: "Official average private-sector salaries for Saudis (2022): ", groupItem: (g, w, m) => `${g}: ${w} for women and ${m} for men`, demandAi: "Ads from 12 countries, October 2026", saudiAds: "Jadarat ads", kpiSaudi: "Saudi ads with a salary", tipMiddle: (v) => `Median salary: SAR ${v}`, tipRange: (a, b) => `Half of the ads are between SAR ${a} and ${b}`, tipAds: (n) => `Jadarat ads: ${n}`,
+    jobSearch: "Search by name", jobCount: (n) => n === 0 ? "No job with that name. Try another word." : `Matching jobs: ${n}`,
     print: "Print or save as PDF", copy: "Copy summary", copied: "Copied", copyFailed: "Could not copy", saved: "Your answers are saved on this device only.", reset: "Start over",
     boost: (s, level, a, b) => `The skill that raises your score most: “${s}”. At level ${level}, your score goes from ${a}% to ${b}%.`,
     licence: "This job usually needs a professional licence or certificate, which this score does not replace.", more: "Show 10 jobs", less: "Show only 3",
     summary: (j, n, m) => `My score for ${j}: ${n}%${m ? `. Skills I am developing: ${m}` : ""}`,
     compareTitle: "Compare two jobs", firstJob: "First job", secondJob: "Second job", yourScore: "Your score", notYet: "Check your readiness first", topOnly: (n) => ` Top ${n} jobs.`,
-    views: "App sections", viewAssess: "Check your readiness", viewMarket: "Job market dashboard",
+    views: "App sections", viewAssess: "My readiness", viewMarket: "Job market",
     modeLabel: "How to enter your details", modeQuestions: "Answer the questions", modeResume: "Upload your resume",
     dropTitle: "Choose your resume or drop it here", dropHint: "PDF, DOCX or TXT, up to 10 MB", pasteTitle: "Or paste the resume text", pasteLabel: "Resume text", pasteButton: "Read the text",
     privacy: "Your resume is read on your device and is not uploaded to any server.", reading: "Reading your resume…",
     resumeDone: (n) => `We found ${n} ${n === 1 ? "skill" : "skills"} filled in the questions and picked the closest job. Review the answers, then press “Check my readiness”.`,
     resumeGuess: "Skills with no level in the resume are set to 3.", resumeNoYears: "We could not find your years of experience, so please enter them.", resumeNoDegree: "We could not find your education level, so please choose it.",
     resumeErrors: { type: "This file type is not supported. Use PDF, DOCX or TXT.", size: "The file is larger than 10 MB.", empty: "We found no text in the file. It may be a scanned image, so paste the text instead.", unreadable: "We could not read the file. Paste the resume text instead.", noSkills: "We found no skills we know in the resume. Answer the questions below." },
-    marketTitle: "Job market dashboard", marketHint: "From LinkedIn postings, March and April 2024, mostly in the US. Press a job to check your readiness for it.", fieldFilter: "Field", allFields: "All fields",
-    kpiPostings: "Postings analysed", kpiJobs: "Jobs", kpiSkill: "Most requested skill", kpiSalary: "Highest-paid job",
-    chartDemand: "Postings per job", chartDemandHint: "After removing duplicates", chartSalary: "Yearly salary range in US dollars", chartSalaryHint: "Half of the listed salaries fall inside the bar", chartSkills: "Most requested skills", chartSkillsHint: "Share of postings that mention the skill",
-    tipPostings: (n) => `Postings: ${n}`, tipSalary: (a, b, n) => `Salary: ${a} to ${b} (listed in ${n} postings)`, tipExperience: (n) => `Experience usually required: ${yearsEn(n)}`, tipPick: "Press to check your readiness", tipSkill: (n) => `Mentioned in ${n}% of postings`, pickJob: (j, n) => `${j}, ${n} postings. Check your readiness for it`,
-    tableTitle: "Show the data as a table", tablePostings: "Postings", jobColumn: "Job", experienceNeeded: "Experience usually required", tableSkills: "Top skills",
+    marketTitle: "The job market in numbers", marketHint: "Salaries in riyals from Jadarat job ads, and skills from LinkedIn ads. Press a job to check your readiness for it.", fieldFilter: "Field", allFields: "All fields",
+    kpiPostings: "Job ads analysed", kpiJobs: "Jobs", kpiSkill: "Most requested skill", kpiSalary: "Highest median salary",
+    chartDemand: "Most advertised jobs", chartDemandHint: "LinkedIn ads from 2024, mostly in the US, after removing duplicates", chartSalary: "Monthly salary in riyals", chartSkills: "Most requested skills", chartSkillsHint: "Share of LinkedIn ads that mention the skill",
+    tipPostings: (n) => `Postings: ${n}`, tipExperience: (n) => `Experience usually required: ${yearsEn(n)}`, tipPick: "Press to check your readiness", tipSkill: (n) => `Mentioned in ${n}% of postings`, pickJob: (j, n) => `${j}, ${n} postings. Check your readiness for it`,
+    tableTitle: "Show the data as a table", jobColumn: "Job", experienceNeeded: "Experience usually required", tableSkills: "Top skills",
     skip: "Skip to the form",
-    title: "Smart Application", tagline: "See how ready you are for the job you want, and what you need to get there.",
+    title: "Smart Application", tagline: "Choose a job. We measure how ready you are as a percentage and show what to develop.",
     dark: "Dark mode", light: "Light mode", other: "العربية",
-    profile: "Applicant profile", examples: "Examples", degree: "Education level", job: "Target job", experience: "Years of experience",
-    skills: "Skills", scaleHint: "Rate yourself from 0 (none) to 5 (expert).", levels: ["None", "Novice", "Familiar", "Intermediate", "Advanced", "Expert"],
-    evaluate: "Check my readiness", emptyTitle: "Your result will appear here", emptyText: "Enter your education and experience, rate your skills, then press “Check my readiness”.",
-    overview: "Overall result", outOf: "out of 100", growth: "Growth potential meter",
-    status: { excellent: "Excellent Match — You are highly qualified for this job.", close: "You are close to being qualified for this job.", below: "Unfortunately, you are not currently qualified for this job. Explore similar jobs that match your skills." },
+    examples: "Examples", degree: "Education level", job: "Target job", experience: "Years of experience",
+    skills: "Skills", scaleHint: "Rate yourself from 0 (none) to 5 (expert). These are the six skills the ads for this job ask for most.", levels: ["None", "Novice", "Familiar", "Intermediate", "Advanced", "Expert"],
+    evaluate: "Check my readiness", 
+    overview: "Your readiness for", outOf: "out of 100", growth: "Growth potential meter",
+    status: { excellent: "Excellent Match — You are highly qualified for this job.", close: "You are close to being qualified for this job." },
+    below: (n) => n >= 50 ? `You are ${n}% ready. You have a good base, and ${70 - n} more ${70 - n === 1 ? "point brings" : "points bring"} you close to qualified.` : `You are ${n}% ready. This is your starting point, and the plan below shows what to develop first.`,
     weeksNeeded: (n) => `You need about ${weeksEn(n)} of development to become ready`, ready: "You are ready to apply now.",
     skillFit: "Skill fit", expFit: "Experience difference", eduFit: "Education", deltaOver: (n) => n ? `${yearsEn(n)} above` : "Meets requirement", deltaUnder: (n) => `${yearsEn(n)} below`, eduMet: "Meets requirement", eduBelow: "Below what is usually asked",
-    alignment: "Job alignment breakdown", category: "Field", salary: "Yearly salary in the US", demand: "Demand", minDegree: "Degree usually asked for", anyDegree: "Often not stated",
+    alignment: "Job alignment breakdown", category: "Field", salary: "Salary in Saudi Arabia", demand: "Demand", anyDegree: "Often not stated",
     expCompare: "Experience comparison", required: "Usually required", yours: "Your experience",
     expOver: (n) => n ? `You have ${yearsEn(n)} more than required.` : "Your experience meets the requirement.", expUnder: (n) => `You are ${yearsEn(n)} short of what is usually required.`,
     acquired: "Skills you have", missing: "Skills to develop", noAcquired: "No skill has reached the required level yet", noMissing: "No gaps in the core skills", levelTag: (a, b) => `${a} of ${b}`,
@@ -94,7 +159,7 @@ const TEXT = {
     planGap: ["Close the main gaps", (s) => `Start with ${s}. Practise a little every day with hands-on exercises.`], planNoGap: ["Deepen your skills", (s) => `Strengthen ${s} with more advanced problems.`],
     planProject: ["Build a practical project", (s, j) => `Complete a project like the work of a ${j}, using ${s}, and add it to your portfolio.`],
     planApply: ["Prepare to apply", (s, j) => `Update your CV and LinkedIn profile, and practise ${j} interview questions.`],
-    source: (d) => `Job requirements come from LinkedIn postings (2023–2024), after cleaning ${d.raw_rows.toLocaleString("en")} postings. Required skill levels are estimates based on how often each skill is asked for.`,
+    source: (d) => `Job requirements come from LinkedIn ads (2023–2024), after cleaning ${d.raw_rows.toLocaleString("en")} ads, and from 2026 ads for AI jobs. Salaries come from Jadarat ads and official wage averages. Required skill levels and learning times are estimates.`,
   },
 };
 const PRESETS = [
@@ -102,10 +167,17 @@ const PRESETS = [
   { ar: "قريب من الجاهزية", en: "Nearly ready", degree: "bachelor", job: "data-analyst", experience: 2, offset: -1 },
   { ar: "حديث تخرج", en: "New graduate", degree: "bachelor", job: "data-scientist", experience: 0, offset: -2 },
 ];
-const state = { lang: "ar", theme: "dark", degree: "bachelor", job: JOB_MARKET_DATABASE[0].id, experience: 0, skills: {}, shown: false, mode: "questions", resume: null, moreJobs: false };
-const fresh = () => ({ degree: "bachelor", job: JOB_MARKET_DATABASE[0].id, experience: 0, skills: {} });
+// Extra questions. They add advice and never change the score.
+const CHOICES = [
+  { id: "situation", step: 2, icon: "user" }, { id: "english", step: 2, icon: "chat" }, { id: "licence", step: 2, icon: "badge", only: (job) => job.licensed },
+  { id: "hours", step: 4, icon: "clock" }, { id: "projects", step: 4, icon: "briefcase" }, { id: "cv", step: 4, icon: "file" },
+];
+const LAST_STEP = 4, TEETH = 50;
+const fresh = () => ({ degree: "bachelor", job: JOB_MARKET_DATABASE[0].id, experience: 0, skills: {}, situation: null, english: null, licence: null, projects: null, cv: null, expected: null, region: "", hours: 10 });
+const ANSWERS = Object.keys(fresh());
+const state = { lang: "ar", theme: "dark", ...fresh(), step: 1, field: "all", shown: false, mode: "questions", resume: null, moreJobs: false };
 // Answers stay in this browser. Storage can be blocked, and then the app works without saving.
-function save() { try { localStorage.setItem("smart-application", JSON.stringify({ lang: state.lang, theme: state.theme, degree: state.degree, job: state.job, experience: state.experience, skills: state.skills })); } catch (error) { /* not saved */ } }
+function save() { try { localStorage.setItem("smart-application", JSON.stringify(Object.fromEntries(["lang", "theme", ...ANSWERS].map((k) => [k, state[k]])))); } catch (error) { /* not saved */ } }
 function restore() {
   try {
     const kept = JSON.parse(localStorage.getItem("smart-application")) || {};
@@ -114,6 +186,8 @@ function restore() {
 }
 const $ = (id) => document.getElementById(id);
 const currentJob = () => JOB_MARKET_DATABASE.find((j) => j.id === state.job);
+const payFor = (job) => SAUDI_PAY.jobs[job.id];
+const plain = (n) => n.toLocaleString("en");
 const name = (o, key = "name") => o[state.lang === "ar" ? key + "Ar" : key];
 const years = (n) => state.lang === "ar" ? (n === 0 ? "بدون خبرة" : yearsAr(n)) : yearsEn(n);
 function el(tag, text, cls) { const e = document.createElement(tag); if (text !== undefined) e.textContent = text; if (cls) e.className = cls; return e; }
@@ -122,7 +196,7 @@ function icon(id) {
   svg.setAttribute("class", "icon"); svg.setAttribute("aria-hidden", "true"); use.setAttribute("href", "#i-" + id); svg.append(use);
   return svg;
 }
-function fact(label, value, symbol) { const d = el("div"), dt = el("dt"); dt.append(icon(symbol), label); d.append(dt, el("dd", value)); return d; }
+function fact(label, value) { const d = el("div"); d.append(el("dt", label), el("dd", value)); return d; }
 
 function jobGroups(jobs, selected) {
   const groups = {};
@@ -133,32 +207,62 @@ function jobGroups(jobs, selected) {
   });
   return Object.values(groups);
 }
+function fieldOptions(selected) {
+  return [["all", TEXT[state.lang].allFields], ...new Map(JOB_MARKET_DATABASE.map((j) => [j.category, name(j, "category")]))].map(([id, label]) => new Option(label, id, false, id === selected));
+}
 // The chosen job always stays in the list, so searching never changes the answer by itself.
 function renderJobs() {
   const word = plainText($("jobSearch").value.trim());
-  const hits = JOB_MARKET_DATABASE.filter((j) => plainText(`${j.title} ${j.titleAr} ${j.category} ${j.categoryAr}`).includes(word));
+  const hits = JOB_MARKET_DATABASE.filter((j) => (state.field === "all" || j.category === state.field) && plainText(`${j.title} ${j.titleAr} ${j.category} ${j.categoryAr}`).includes(word));
+  $("field").replaceChildren(...fieldOptions(state.field));
   $("job").replaceChildren(...jobGroups(JOB_MARKET_DATABASE.filter((j) => hits.includes(j) || j.id === state.job), state.job));
-  $("jobCount").textContent = word ? TEXT[state.lang].jobCount(hits.length) : "";
+  $("jobCount").textContent = word || state.field !== "all" ? TEXT[state.lang].jobCount(hits.length) : "";
+}
+// Usual salary in a few words: the middle of the ads, or the average of the job group when there are too few ads.
+function shortPay(job) {
+  const t = TEXT[state.lang], pay = payFor(job), group = SAUDI_PAY.groups[pay.group];
+  return pay.mid ? t.payShort(plain(pay.mid)) : t.payShortGroup(plain(group.women), plain(group.men));
+}
+const degreeName = (job) => { const e = EDUCATION_LEVELS.find((x) => x.id === job.minDegree); return e ? name(e) : TEXT[state.lang].anyDegree; };
+
+const degreeMet = (job) => { const at = (id) => EDUCATION_LEVELS.findIndex((e) => e.id === id); return at(state.degree) >= at(job.minDegree); };
+
+function choiceBox(choice) {
+  const t = TEXT[state.lang], [question, options] = t.ask[choice.id], box = el("fieldset"), legend = el("legend"), list = el("div", undefined, "options");
+  legend.append(icon(choice.icon), question);
+  Object.entries(options).forEach(([value, text]) => {
+    const label = el("label"), input = el("input");
+    Object.assign(input, { type: "radio", name: choice.id, value, checked: String(state[choice.id]) === value });
+    input.onchange = () => { state[choice.id] = choice.id === "hours" ? +value : value; refresh(); };
+    label.append(input, el("span", text)); list.append(label);
+  });
+  box.append(legend, list);
+  return box;
 }
 
 function renderForm() {
-  const t = TEXT[state.lang];
-  $("degree").replaceChildren(...EDUCATION_LEVELS.map((e) => new Option(name(e), e.id, false, e.id === state.degree)));
+  const t = TEXT[state.lang], job = currentJob(), pay = payFor(job);
   renderJobs();
-  $("exp").value = state.experience;
+  $("jobCard").replaceChildren(fact(t.usualSalary, shortPay(job)), fact(t.experienceNeeded, years(job.requiredExperience)), fact(t.minDegree, degreeName(job)),
+    ...(pay.english === undefined ? [] : [fact(t.englishLabel, t.englishShare(pay.english))]));
+  $("degree").replaceChildren(...EDUCATION_LEVELS.map((e) => new Option(name(e), e.id, false, e.id === state.degree)));
+  $("exp").value = state.experience; $("exp").style.setProperty("--p", (state.experience / 12) * 100 + "%");
   $("expValue").textContent = years(state.experience);
   $("exp").setAttribute("aria-valuetext", years(state.experience));
+  [2, 4].forEach((step) => $("choices" + step).replaceChildren(...CHOICES.filter((c) => c.step === step && (!c.only || c.only(job))).map(choiceBox)));
+  $("expected").value = state.expected ? plain(state.expected) : "";
+  $("region").replaceChildren(new Option(t.anyRegion, ""), ...SAUDI_PAY.byRegion.map((r) => new Option(name(r), r.name, false, r.name === state.region)));
   $("presets").replaceChildren(...PRESETS.map((p) => {
     const b = el("button", p[state.lang], "quiet");
     b.type = "button";
     b.onclick = () => {
       Object.assign(state, { degree: p.degree, job: p.job, experience: p.experience, skills: {} });
       currentJob().coreSkills.forEach((s) => { state.skills[s.name] = s.requiredLevel + p.offset; });
-      $("jobSearch").value = ""; renderForm(); submit();
+      $("jobSearch").value = ""; state.field = "all"; renderForm(); submit();
     };
     return b;
   }));
-  $("skills").replaceChildren(...currentJob().coreSkills.map((skill, i) => {
+  $("skills").replaceChildren(...job.coreSkills.map((skill, i) => {
     const box = el("fieldset"), level = el("span", "", "level"), scale = el("div", undefined, "scale");
     const show = () => { const v = state.skills[skill.name] || 0; level.textContent = t.levels[v]; };
     for (let v = 0; v <= 5; v++) {
@@ -175,70 +279,125 @@ function renderForm() {
   }));
 }
 
+function renderStep() {
+  const t = TEXT[state.lang], waiting = state.mode === "resume" && $("questions").hidden;
+  document.querySelectorAll("[data-step]").forEach((s) => { s.hidden = +s.dataset.step !== state.step; });
+  $("steps").replaceChildren(...t.steps.map((label, i) => {
+    const li = el("li"), b = el("button", label), n = i + 1;
+    b.type = "button"; b.setAttribute("aria-label", `${t.stepOf(n, LAST_STEP)}: ${label}`); b.onclick = () => goTo(n);
+    if (n === state.step) li.setAttribute("aria-current", "step"); else if (n < state.step) li.className = "done";
+    li.append(b);
+    return li;
+  }));
+  $("back").hidden = state.step === 1;
+  $("next").hidden = state.step === 1 && waiting;
+  $("nextText").textContent = state.step === LAST_STEP ? t.evaluate : t.next;
+}
+function goTo(step) {
+  state.step = step; renderStep(); scrollTo(0, 0);
+  document.querySelector(`[data-step="${step}"] h2`).focus({ preventScroll: true });
+}
+
+// The gauge is a woven ring: each tooth is two points out of 100.
+function drawRing() {
+  const shape = (d, i, cls) => { const p = document.createElementNS("http://www.w3.org/2000/svg", "path"); p.setAttribute("d", d); p.setAttribute("transform", `rotate(${(i * 360) / TEETH} 60 60)`); p.setAttribute("class", cls); return p; };
+  $("ring").replaceChildren(...Array.from({ length: TEETH }, (_, i) => [shape("M56.6 13 60 2l3.400 11z", i, "out"), shape("M57.200 15h5.600L60 21z", i, "in")]).flat());
+}
+function lightRing(score) { [...$("ring").children].forEach((p, i) => p.classList.toggle("on", Math.floor(i / 2) < Math.round((score / 100) * TEETH))); }
 let counting = 0;
 function countTo(target) {
   cancelAnimationFrame(counting);
   const from = parseInt($("score").textContent, 10) || 0, start = performance.now();
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches || document.hidden) { $("score").textContent = target + "%"; return; }
+  const show = (n) => { $("score").textContent = n + "%"; lightRing(n); };
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || document.hidden) { show(target); return; }
   const step = (now) => {
-    const p = Math.min(Math.max(0, now - start) / 700, 1);
-    $("score").textContent = Math.round(from + (target - from) * (1 - (1 - p) ** 3)) + "%";
+    const p = Math.min(Math.max(0, now - start) / 800, 1);
+    show(Math.round(from + (target - from) * (1 - (1 - p) ** 3)));
     if (p < 1) counting = requestAnimationFrame(step);
   };
   counting = requestAnimationFrame(step);
 }
 
-function renderReport() {
-  const t = TEXT[state.lang], job = currentJob(), r = evaluateMatch(job, state);
-  const diff = state.experience - job.requiredExperience, rank = (id) => EDUCATION_LEVELS.findIndex((e) => e.id === id);
-  $("empty").hidden = true; $("report").hidden = false;
-  countTo(r.score);
-  $("arcLine").style.strokeDashoffset = 326.7 * (1 - r.score / 100);
-  $("status").replaceChildren(icon({ excellent: "check", close: "trend", below: "up" }[r.status]), el("span", t.status[r.status])); $("status").className = r.status;
-  $("growthFill").style.width = (r.weeks ? r.score : 100) + "%";
-  $("growthText").textContent = r.weeks ? t.weeksNeeded(r.weeks) : t.ready;
-  $("facts").replaceChildren(fact(t.skillFit, r.skillScore + "%", "code"), fact(t.expFit, diff >= 0 ? t.deltaOver(diff) : t.deltaUnder(-diff), "clock"), fact(t.eduFit, rank(state.degree) >= rank(job.minDegree) ? t.eduMet : t.eduBelow, "degree"));
+function renderPay(job) {
+  const t = TEXT[state.lang], pay = payFor(job), group = SAUDI_PAY.groups[pay.group], out = [];
+  if (pay.mid) {
+    const most = Math.max(pay.high, state.expected || 0) * 1.15, at = (n) => (n / most) * 100 + "%";
+    const bar = el("div", undefined, "scale-pay"), band = el("i"), middle = el("i", undefined, "mid"), key = el("ul", undefined, "key");
+    band.style.insetInlineStart = at(pay.low); band.style.width = `max(6px, ${((pay.high - pay.low) / most) * 100}%)`; middle.style.insetInlineStart = at(pay.mid); bar.append(band, middle);
+    const entry = (cls, text) => { const li = el("li"); li.append(el("i", undefined, cls), text); key.append(li); };
+    entry("", t.payBand); entry("mid", t.payMiddle(plain(pay.mid)));
+    if (state.expected) { const want = el("i", undefined, "want"); want.style.insetInlineStart = at(state.expected); bar.append(want); entry("want", `${t.payExpected} ${plain(state.expected)}`); }
+    bar.setAttribute("aria-hidden", "true");
+    out.push(el("p", t.payRange(plain(pay.low), plain(pay.high)), "pay-main"), bar, key);
+    const position = payPosition(pay, state.expected);
+    if (position !== "unknown") out.push(el("p", t.payPosition[position]));
+    out.push(el("p", t.payFrom(pay.ads), "hint"));
+  } else out.push(el("p", t.payFew));
+  out.push(el("p", t.payGroup(name(group), plain(group.women), plain(group.men)), pay.mid ? "hint" : ""));
+  const region = SAUDI_PAY.byRegion.find((r) => r.name === state.region);
+  if (region) out.push(el("p", t.payRegion(name(region), plain(region.mid), region.ads), "hint"));
+  $("pay").replaceChildren(...out);
+}
+function renderChecks(job) {
+  const t = TEXT[state.lang], pay = payFor(job);
+  const row = (symbol, cls, [title, text], extra) => { const li = el("li", undefined, cls); li.append(icon(symbol), el("b", title), el("p", [text, extra].filter(Boolean).join(" "))); return li; };
+  const rows = applicationChecks(job, state).map((c) => row(c.ok ? "check" : "up", c.ok ? "ok" : "", t.check[c.id][c.ok ? "ok" : "todo"], c.id === "english" && pay.english !== undefined && t.englishShare(pay.english) + "."));
+  if (state.situation) rows.push(row("route", "tip", t.tips[state.situation]));
+  $("checksBox").hidden = !rows.length; $("checks").replaceChildren(...rows);
+}
 
-  const title = name(job, "title");
+function renderReport() {
+  const t = TEXT[state.lang], job = currentJob(), r = evaluateMatch(job, state), weeks = paceWeeks(r.weeks, state.hours);
+  const diff = state.experience - job.requiredExperience, title = name(job, "title");
+  $("form").hidden = true; $("report").hidden = false;
+  countTo(r.score);
+  $("overviewJob").textContent = title;
+  $("status").textContent = r.status === "below" ? t.below(r.score) : t.status[r.status]; $("status").className = r.status;
+  $("growthFill").style.width = (r.weeks ? r.score : 100) + "%";
+  $("growthText").textContent = r.weeks ? `${t.weeksNeeded(weeks)}. ${state.hours > 10 ? t.paceMany(state.hours) : t.pace(state.hours)}` : t.ready;
+  $("facts").replaceChildren(...[[t.skillFit, Math.round(r.skillScore) + "%", r.parts.skills, 65], [t.expFit, diff >= 0 ? t.deltaOver(diff) : t.deltaUnder(-diff), r.parts.experience, 25], [t.eduFit, degreeMet(job) ? t.eduMet : t.eduBelow, r.parts.education, 10]].map(([label, value, got, of]) => {
+    const row = fact(label, value); row.append(el("dd", t.partOf(number(got), of), "part")); return row;
+  }));
+  const boost = biggestBoost(job, state);
+  $("boost").hidden = !boost;
+  if (boost) $("boost").replaceChildren(icon("trend"), el("span", t.boost(name(boost.skill), boost.required, boost.from, boost.to)));
+
   $("roleTitle").textContent = title;
-  const degree = EDUCATION_LEVELS.find((e) => e.id === job.minDegree);
-  const pay = `$${job.salaryLow.toLocaleString("en")} – $${job.salaryHigh.toLocaleString("en")}`;
-  const salary = fact(t.salary, pay, "money"); salary.lastChild.dir = "ltr";
-  $("roleFacts").replaceChildren(fact(t.category, name(job, "category"), "tag"), salary, fact(t.demand, name(job, "marketDemand"), "trend"), fact(t.minDegree, degree ? name(degree) : t.anyDegree, "degree"));
+  $("roleFacts").replaceChildren(fact(t.category, name(job, "category")), fact(t.demand, name(job, "marketDemand")), fact(t.minDegree, degreeName(job)));
+  $("licence").hidden = !job.licensed && !job.year;
+  $("licence").textContent = job.year ? (job.byPrompting ? t.byPrompting : t.newJob)(plain(job.postings)) : t.licence;
   const most = Math.max(job.requiredExperience, state.experience, 1);
-  $("expBars").replaceChildren(...[[t.required, job.requiredExperience, ""], [t.yours, state.experience, "you"]].map(([label, n, cls]) => {
+  $("expBars").replaceChildren(...[[t.required, job.requiredExperience, "need"], [t.yours, state.experience, ""]].map(([label, n, cls]) => {
     const d = el("div"), line = el("div", undefined, "line"), bar = el("div", undefined, "bar"), fill = el("i", undefined, cls);
     line.append(el("span", label), el("b", years(n))); fill.style.width = (n / most) * 100 + "%"; bar.append(fill); d.append(line, bar);
     return d;
   }));
   $("expNote").textContent = diff >= 0 ? t.expOver(diff) : t.expUnder(-diff);
-  const tags = (id, list, none) => $(id).replaceChildren(...(list.length ? list.map((m) => { const li = el("li"); li.append(icon(id === "acquired" ? "check" : "up"), el("bdi", name(m.skill)), ": ", el("bdi", t.levelTag(m.level, m.required))); return li; }) : [el("li", none, "none")]));
+  const tags = (id, list, none) => $(id).replaceChildren(...(list.length ? list.map((m) => { const li = el("li"); li.append(icon(id === "acquired" ? "check" : "up"), el("bdi", name(m.skill)), el("bdi", t.levelTag(m.level, m.required))); return li; }) : [el("li", none, "none")]));
   tags("acquired", r.acquired, t.noAcquired); tags("missing", r.missing, t.noMissing);
+  renderPay(job); renderChecks(job);
 
   $("similar").replaceChildren(...similarJobs(JOB_MARKET_DATABASE, job.id, state, state.moreJobs ? 10 : 3).map(({ job: other, score }) => {
     const li = el("li"), info = el("div"), side = el("div"), b = el("button", t.choose, "quiet");
     b.type = "button"; b.setAttribute("aria-label", `${t.choose}: ${name(other, "title")}`);
     b.onclick = () => { state.job = other.id; renderForm(); submit(); };
-    info.append(el("b", name(other, "title")), el("p", name(other, "category")));
+    info.append(el("b", name(other, "title")), el("p", shortPay(other)));
     side.append(el("span", score + "%", "pct"), b); li.append(info, side);
     return li;
   }));
   $("moreJobs").textContent = state.moreJobs ? t.less : t.more; $("moreJobs").setAttribute("aria-expanded", state.moreJobs);
-  const boost = biggestBoost(job, state);
-  $("boost").hidden = !boost;
-  if (boost) $("boost").replaceChildren(icon("trend"), el("span", t.boost(name(boost.skill), boost.required, boost.from, boost.to)));
-  $("licence").hidden = !job.licensed; $("copied").textContent = "";
+  $("copied").textContent = "";
   $("skillDev").hidden = !r.showSkillDev;
   $("skillDevList").replaceChildren(...(r.missing.length ? r.missing.map((m) => {
     const li = el("li"), info = el("div");
-    info.append(el("b", name(m.skill)), el("p", t.devTip(m)));
+    info.append(el("b", name(m.skill)), el("p", t.devTip({ ...m, weeks: paceWeeks(m.weeks, state.hours) })));
     li.append(info, el("span", m.gap >= 2 ? t.high : t.medium, m.gap >= 2 ? "below" : "close"));
     return li;
   }) : [el("li", t.noGapAdvice)]));
   const names = (list) => list.slice(0, 2).map((s) => name(s)).join(t.and);
   const core = names(job.coreSkills), first = r.missing.length ? t.planGap : t.planNoGap;
   const steps = [[first[0], first[1](r.missing.length ? names(r.missing.map((m) => m.skill)) : core)], [t.planProject[0], t.planProject[1](core, title)], [t.planApply[0], t.planApply[1](core, title)]];
-  $("plan").replaceChildren(...steps.map(([head, body], i) => { const li = el("li"); li.append(el("span", t.periods[i]), el("b", head), el("p", body)); return li; }));
+  $("plan").replaceChildren(...steps.map(([heading, body], i) => { const li = el("li"); li.append(el("span", t.periods[i]), el("b", heading), el("p", body)); return li; }));
 }
 // Shows the questions, or the resume box first. A resume fills in the same questions.
 function renderMode() {
@@ -249,16 +408,16 @@ function renderMode() {
   const note = !r ? "" : r.reading ? t.reading : r.error ? t.resumeErrors[r.error] : [t.resumeDone(Object.keys(r.skills).length),
     r.stated.length < Object.keys(r.skills).length && t.resumeGuess, r.experience === null && t.resumeNoYears, r.degree === null && t.resumeNoDegree].filter(Boolean).join(" ");
   $("resumeNote").textContent = note; $("resumeNote").className = r && r.error ? "below" : "";
+  renderStep();
 }
 function useResumeText(text) {
   const r = parseResume(text, SKILL_PATTERNS);
-  state.shown = false; $("report").hidden = true; $("empty").hidden = false;
   if (!Object.keys(r.skills).length) state.resume = { error: "noSkills" };
   else {
     state.resume = r; state.skills = { ...r.skills };
     state.experience = r.experience === null ? 0 : r.experience;
     if (r.degree) state.degree = r.degree;
-    state.job = similarJobs(JOB_MARKET_DATABASE, "", state, 1)[0].job.id; $("jobSearch").value = ""; save();
+    state.job = similarJobs(JOB_MARKET_DATABASE, "", state, 1)[0].job.id; $("jobSearch").value = ""; state.field = "all"; save();
     renderForm();
   }
   renderMode();
@@ -275,16 +434,16 @@ function showView() {
   document.querySelectorAll(".views a").forEach((a) => { if ((a.hash === "#market") === market) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
 }
 function refresh() { save(); if (state.shown) renderReport(); }
-function submit() { state.shown = true; renderReport(); $("overview").focus({ preventScroll: true }); $("overview").scrollIntoView({ block: "start" }); }
+function submit() { state.shown = true; save(); renderReport(); scrollTo(0, 0); $("overview").focus({ preventScroll: true }); }
+function edit(step) { state.shown = false; $("report").hidden = true; $("form").hidden = false; goTo(step); }
 function renderAll() {
   const t = TEXT[state.lang], root = document.documentElement;
   root.lang = state.lang; root.dir = state.lang === "ar" ? "rtl" : "ltr"; root.dataset.theme = state.theme;
   document.title = t.title;
   document.querySelectorAll("[data-t]").forEach((e) => { const v = t[e.dataset.t]; e.textContent = typeof v === "function" ? v(DATA_SUMMARY) : v; });
   document.querySelectorAll("[data-label]").forEach((e) => e.setAttribute("aria-label", t[e.dataset.label]));
-  document.querySelectorAll("[data-placeholder]").forEach((e) => { e.placeholder = t[e.dataset.placeholder]; });
-  $("lang").replaceChildren(icon("globe"), t.other); $("lang").lang = state.lang === "ar" ? "en" : "ar";
-  $("theme").replaceChildren(icon(state.theme === "dark" ? "sun" : "moon"), state.theme === "dark" ? t.light : t.dark);
+  $("lang").textContent = t.other; $("lang").lang = state.lang === "ar" ? "en" : "ar";
+  $("theme").replaceChildren(icon(state.theme === "dark" ? "sun" : "moon"), el("span", state.theme === "dark" ? t.light : t.dark));
   renderForm(); renderMode(); refresh(); renderDashboard();
 }
 $("modeQuestions").onclick = () => { state.mode = "questions"; renderMode(); };
@@ -295,7 +454,11 @@ $("drop").ondragover = (e) => { e.preventDefault(); $("drop").classList.add("ove
 $("drop").ondragleave = () => $("drop").classList.remove("over");
 $("drop").ondrop = (e) => { e.preventDefault(); $("drop").classList.remove("over"); useResumeFile(e.dataTransfer.files[0]); };
 $("jobSearch").oninput = renderJobs;
+$("jobSearch").onkeydown = (e) => { if (e.key === "Enter") e.preventDefault(); };
+$("field").onchange = (e) => { state.field = e.target.value; renderJobs(); };
 $("moreJobs").onclick = () => { state.moreJobs = !state.moreJobs; renderReport(); };
+$("edit").onclick = () => edit(1);
+$("back").onclick = () => goTo(state.step - 1);
 $("print").onclick = () => print();
 $("copy").onclick = async () => {
   const t = TEXT[state.lang], r = evaluateMatch(currentJob(), state);
@@ -303,20 +466,23 @@ $("copy").onclick = async () => {
   try { await navigator.clipboard.writeText(text); $("copied").textContent = t.copied; } catch (error) { $("copied").textContent = t.copyFailed; }
 };
 $("reset").onclick = () => {
-  Object.assign(state, fresh(), { shown: false, resume: null, moreJobs: false });
-  $("jobSearch").value = ""; $("resumeText").value = ""; $("report").hidden = true; $("empty").hidden = false;
-  renderForm(); renderMode(); refresh(); $("degree").focus();
+  Object.assign(state, fresh(), { field: "all", shown: false, resume: null, moreJobs: false });
+  $("jobSearch").value = ""; $("resumeText").value = "";
+  save(); renderForm(); renderMode(); goTo(1);
 };
 window.onhashchange = () => { showView(); if (location.hash === "#market") renderDashboard(); scrollTo(0, 0); };
-$("form").onsubmit = (e) => { e.preventDefault(); submit(); };
+$("form").onsubmit = (e) => { e.preventDefault(); if (state.step < LAST_STEP) goTo(state.step + 1); else submit(); };
 $("degree").onchange = (e) => { state.degree = e.target.value; refresh(); };
 $("job").onchange = (e) => { state.job = e.target.value; renderForm(); refresh(); };
-$("exp").oninput = (e) => { state.experience = +e.target.value; $("expValue").textContent = years(state.experience); e.target.setAttribute("aria-valuetext", years(state.experience)); refresh(); };
+$("exp").oninput = (e) => { state.experience = +e.target.value; e.target.style.setProperty("--p", (state.experience / 12) * 100 + "%"); $("expValue").textContent = years(state.experience); e.target.setAttribute("aria-valuetext", years(state.experience)); refresh(); };
+$("expected").onchange = (e) => { state.expected = +plainText(e.target.value).replace(/[^0-9.]/g, "") || null; e.target.value = state.expected ? plain(state.expected) : ""; refresh(); };
+$("region").onchange = (e) => { state.region = e.target.value; refresh(); };
 $("lang").onclick = () => { state.lang = state.lang === "ar" ? "en" : "ar"; renderAll(); };
 $("theme").onclick = () => { state.theme = state.theme === "dark" ? "light" : "dark"; renderAll(); };
 $("fields").onchange = (e) => { market.field = e.target.value; renderDashboard(); };
 $("compareA").onchange = (e) => { market.a = e.target.value; renderCompare(); };
 $("compareB").onchange = (e) => { market.b = e.target.value; renderCompare(); };
+drawRing();
 restore();
 renderAll();
 showView();

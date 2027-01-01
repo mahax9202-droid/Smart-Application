@@ -31,7 +31,7 @@ function evaluateMatch(job, applicant) {
     : status === "close" ? Math.max(2, Math.min(4, Math.round(gapUnits * 1.2)))
     : Math.max(5, Math.min(12, Math.round(gapUnits * 1.5) + (expGap > 0 ? 2 : 0)));
   missing.sort((a, b) => b.gap * b.skill.weight - a.gap * a.skill.weight);
-  return { score, status, weeks, acquired, missing, skillScore: Math.round(skillScore), expScore: Math.round(expScore), eduScore, showSkillDev: score < 70 };
+  return { score, status, weeks, acquired, missing, skillScore: Math.round(skillScore), expScore: Math.round(expScore), eduScore, parts: { skills: 0.65 * skillScore, experience: 0.25 * expScore, education: 0.1 * eduScore }, showSkillDev: score < 70 };
 }
 
 // Scores every other role with the same rules and returns the best ones.
@@ -48,4 +48,23 @@ function biggestBoost(job, applicant) {
     .sort((a, b) => b.to - a.to).find((m) => m.to > m.from) || null;
 }
 
-if (typeof module !== "undefined") module.exports = { EDUCATION_LEVELS, evaluateMatch, similarJobs, biggestBoost };
+// The estimates assume 10 hours of practice a week. This changes them to the applicant's own pace.
+function paceWeeks(weeks, hours) { return weeks ? Math.max(1, Math.round((weeks * 10) / (hours || 10))) : 0; }
+
+// Where the expected monthly salary stands against the middle half of Saudi ads.
+function payPosition(pay, expected) {
+  if (!expected || !pay.mid) return "unknown";
+  return expected < pay.low ? "below" : expected > pay.high ? "above" : "inside";
+}
+
+// Things employers ask for that are not part of the score. Unanswered questions are left out.
+function applicationChecks(job, applicant) {
+  const checks = [];
+  if (applicant.english) checks.push({ id: "english", ok: ["good", "fluent"].includes(applicant.english) });
+  if (job.licensed && applicant.licence) checks.push({ id: "licence", ok: applicant.licence === "yes" });
+  if (applicant.projects) checks.push({ id: "projects", ok: applicant.projects !== "none" });
+  if (applicant.cv) checks.push({ id: "cv", ok: applicant.cv === "yes" });
+  return checks;
+}
+
+if (typeof module !== "undefined") module.exports = { EDUCATION_LEVELS, evaluateMatch, similarJobs, biggestBoost, paceWeeks, payPosition, applicationChecks };
