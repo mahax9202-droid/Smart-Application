@@ -3,9 +3,8 @@ Cleans Saudi monthly salaries and builds data/saudi.js.
 
     python scripts/saudi_salaries.py
 
-Needs three files in raw/saudi/:
+Needs two files in raw/saudi/:
   Jadarat_data.csv           job ads from the Jadarat platform (Kaggle, CC0)
-  profession.csv             average private-sector salary by profession (KAPSARC data portal)
   labor_market_2026_q3.xlsx  Labor Market Statistics, third quarter of 2026 (GASTAT)
 """
 import json
@@ -99,25 +98,30 @@ TITLES = [
     ("frontend-developer", r"^مطور مواقع"),
 ]
 
-# Groups in the official table. They cover every job, including those with too few ads.
+# Average monthly wage of Saudis in the private sector (basic salary and housing) and their number in thousands, by major occupation group.
+# Labor Market Snapshot, third quarter of 2026, National Labor Observatory, page 24 (Figure 12). They cover every job, including those with few ads.
 GROUPS = {
-    "managers": ("Administrative and business directors", "Managers", "المديرون"),
-    "specialists": ("Scientific, technical and human specialists", "Specialists", "الاختصاصيون"),
-    "technicians": ("Scientific, technical and human technicians", "Technicians", "الفنيون"),
-    "clerical": ("Clerical jobs", "Clerical jobs", "الوظائف الكتابية"),
-    "sales": ("Sales jobs", "Sales jobs", "وظائف البيع"),
-    "services": ("Services jobs", "Service jobs", "وظائف الخدمات"),
-    "trades": ("Auxiliary basic engineering jobs", "Engineering support trades", "المهن الهندسية المساعدة"),
+    "managers": ("Managers", "المديرون", 22_400, 241),
+    "specialists": ("Professionals", "الاختصاصيون", 11_000, 896),
+    "technicians": ("Technicians", "الفنيون", 8_300, 549),
+    "clerical": ("Clerical jobs", "الأعمال المكتبية", 6_100, 551),
+    "services": ("Services and sales", "الخدمات والمبيعات", 5_200, 328),
+    "trades": ("Craft trades", "الحرفيون", 7_400, 55),
+    "operators": ("Drivers and machine operators", "السائقون ومشغلو الآلات", 9_200, 75),
 }
+OTHER_GROUP = (6_600, 57)  # elementary jobs, only needed to check the total
+# The same report, pages 33 and 34: all Saudis in the private sector.
+PRIVATE_SECTOR = {"all": 9_653, "median": 5_222, "women": 6_884, "men": 11_690}
+# Groups follow the international job classification (ISCO-08). Jobs not listed here are professionals.
 GROUP_OF = {
     "managers": "product-manager marketing-manager business-development operations-manager restaurant-manager store-manager accounting-manager sales-manager "
-                "customer-success program-manager construction-manager general-manager project-manager",
+                "program-manager construction-manager general-manager project-manager",
     "technicians": "qa-engineer medical-assistant pharmacy-technician lab-technician paralegal it-support practical-nurse dental-assistant radiology "
-                   "maintenance-technician production-supervisor",
-    "clerical": "bookkeeper customer-service administrative-assistant executive-assistant bank-teller",
-    "sales": "sales-representative account-manager cashier",
-    "services": "chef security-guard server housekeeper nursing-assistant",
-    "trades": "warehouse truck-driver electrician hvac mechanic machinist",
+                   "maintenance-technician production-supervisor account-manager",
+    "clerical": "bookkeeper customer-service administrative-assistant executive-assistant bank-teller warehouse",
+    "services": "sales-representative cashier chef security-guard server housekeeper nursing-assistant",
+    "trades": "electrician hvac mechanic machinist",
+    "operators": "truck-driver",
 }
 # The lowest monthly salary that counts a Saudi employee towards the Saudization rate of a profession.
 # Each figure was read in the announcement of the Ministry of Human Resources (links in the README).
@@ -237,15 +241,16 @@ def spread(pay):
     return {"ads": len(pay), "low": low, "mid": mid, "high": high}
 
 
-def build(raw, averages, job_ids, by_age, by_degree):
+def build(raw, job_ids, by_age, by_degree):
     ads, log = clean(raw)
     ads = ads.assign(job=ads.title.map(job_for))
     log["matched_ads"] = int(ads.job.notna().sum())
     group_of = {job: group for group, jobs in GROUP_OF.items() for job in jobs.split()}
-    latest = averages[averages.year == averages.year.max()]
-    saudis = latest[latest.nationality == "Saudis"].set_index(["profession", "gender"]).salary
-    groups = {key: {"name": en, "nameAr": ar, "women": int(round(saudis[source, "Female"], -2)), "men": int(round(saudis[source, "Male"], -2))}
-              for key, (source, en, ar) in GROUPS.items()}
+    counted = [(pay, people) for *_, pay, people in GROUPS.values()] + [OTHER_GROUP]
+    mean = sum(pay * people for pay, people in counted) / sum(people for _, people in counted)
+    if abs(mean / PRIVATE_SECTOR["all"] - 1) > 0.02:
+        raise ValueError("The group wages do not add up to the average for all Saudis")
+    groups = {key: {"name": en, "nameAr": ar, "pay": pay} for key, (en, ar, pay, _) in GROUPS.items()}
     group_in_ads = ads.job.map(lambda job: group_of.get(job, "specialists"), na_action="ignore")
     group_starts = {key: spread(ads[(group_in_ads == key) & (ads.years <= 1)].pay) for key in GROUPS}
     jobs = {}
@@ -268,15 +273,14 @@ def build(raw, averages, job_ids, by_age, by_degree):
     rules = {key: {"pay": pay, "year": year, "name": en, "nameAr": ar} for key, (pay, year, en, ar, _) in RULES.items()}
     official = {"byAge": [{"name": AGES[k], "nameAr": AGES[k], **v} for k, v in official_wages(by_age, AGES, "B").items()],
                 "byDegree": [{"name": DEGREES[k][0], "nameAr": DEGREES[k][1], **v} for k, v in official_wages(by_degree, DEGREES, "A").items()]}
-    log["average_year"] = int(averages.year.max())
-    return {"summary": log, "groups": groups, "jobs": jobs, "byYears": by_years, "byRegion": by_region, "towns": TOWNS, "rules": rules, "official": official}, ads
+    return {"summary": log, "groups": groups, "jobs": jobs, "byYears": by_years, "byRegion": by_region, "towns": TOWNS, "rules": rules, "official": official, "private": PRIVATE_SECTOR}, ads
 
 
 def main():
     source = (ROOT / "data" / "jobs.js").read_text(encoding="utf-8")
     job_ids = re.findall(r'"?id"?: ?"([\w-]+)"', source)
     raw = pd.read_csv(ROOT / "raw" / "saudi" / "Jadarat_data.csv", dtype={"job_post_id": str})
-    data, ads = build(raw, pd.read_csv(ROOT / "raw" / "saudi" / "profession.csv"), job_ids, sheet_rows(WAGES, "Table 6-1-1"), sheet_rows(WAGES, "Table 6-2"))
+    data, ads = build(raw, job_ids, sheet_rows(WAGES, "Table 6-1-1"), sheet_rows(WAGES, "Table 6-2"))
     (ROOT / "data" / "saudi.js").write_text("// Built by scripts/saudi_salaries.py. Riyals a month.\nconst SAUDI_PAY = " + json.dumps(data, ensure_ascii=False) + ";\n", encoding="utf-8", newline="\n")
     print(json.dumps(data["summary"], indent=1))
     return data, ads
