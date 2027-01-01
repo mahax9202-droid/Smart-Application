@@ -1,8 +1,272 @@
 // Built by scripts/prepare_data.py from LinkedIn Job Postings (2023-2024).
-const DATA_SUMMARY = {"raw_rows": 123849, "missing_title_or_description": 7, "description_too_short": 636, "duplicates": 13218, "clean_rows": 109988, "postings_used": 48339};
-const SKILL_DEMAND = {"all": [{"name": "Team Leadership", "nameAr": "قيادة الفريق", "pct": 26}, {"name": "Customer Service", "nameAr": "خدمة العملاء", "pct": 24}, {"name": "Sales", "nameAr": "المبيعات", "pct": 21}, {"name": "Microsoft Office", "nameAr": "برامج مايكروسوفت أوفيس", "pct": 17}, {"name": "Budgeting & Forecasting", "nameAr": "الميزانيات والتوقعات", "pct": 14}, {"name": "Training Delivery", "nameAr": "تقديم التدريب", "pct": 14}, {"name": "Research", "nameAr": "البحث", "pct": 13}, {"name": "Excel", "nameAr": "إكسل", "pct": 13}, {"name": "Vendor Management", "nameAr": "إدارة الموردين", "pct": 13}, {"name": "Stakeholder Management", "nameAr": "إدارة أصحاب المصلحة", "pct": 12}], "Data": [{"name": "SQL", "nameAr": "لغة SQL", "pct": 61}, {"name": "Python", "nameAr": "بايثون", "pct": 49}, {"name": "ETL Pipelines", "nameAr": "خطوط معالجة البيانات", "pct": 30}, {"name": "Data Visualization", "nameAr": "تصوير البيانات", "pct": 28}, {"name": "Statistics", "nameAr": "الإحصاء", "pct": 28}, {"name": "Data Warehousing", "nameAr": "مستودعات البيانات", "pct": 28}, {"name": "Machine Learning", "nameAr": "تعلم الآلة", "pct": 26}, {"name": "AWS", "nameAr": "خدمات أمازون السحابية", "pct": 24}, {"name": "Data Modeling", "nameAr": "نمذجة البيانات", "pct": 23}, {"name": "Azure", "nameAr": "مايكروسوفت أزور", "pct": 21}], "Software": [{"name": "REST APIs", "nameAr": "واجهات REST البرمجية", "pct": 43}, {"name": "Java", "nameAr": "جافا", "pct": 40}, {"name": "Agile & Scrum", "nameAr": "أجايل وسكرم", "pct": 40}, {"name": "JavaScript", "nameAr": "جافاسكربت", "pct": 36}, {"name": "SQL", "nameAr": "لغة SQL", "pct": 29}, {"name": "Python", "nameAr": "بايثون", "pct": 29}, {"name": "AWS", "nameAr": "خدمات أمازون السحابية", "pct": 28}, {"name": "CI/CD", "nameAr": "التكامل والنشر المستمر", "pct": 27}, {"name": "React", "nameAr": "رياكت", "pct": 25}, {"name": "Git", "nameAr": "جِت", "pct": 24}], "Cloud & Security": [{"name": "Hardware Support", "nameAr": "دعم الأجهزة", "pct": 33}, {"name": "Windows & Microsoft 365", "nameAr": "ويندوز ومايكروسوفت 365", "pct": 30}, {"name": "Networking", "nameAr": "الشبكات", "pct": 27}, {"name": "Azure", "nameAr": "مايكروسوفت أزور", "pct": 26}, {"name": "AWS", "nameAr": "خدمات أمازون السحابية", "pct": 23}, {"name": "Python", "nameAr": "بايثون", "pct": 22}, {"name": "Network Security", "nameAr": "أمن الشبكات", "pct": 21}, {"name": "Ticketing Systems", "nameAr": "أنظمة التذاكر", "pct": 20}, {"name": "Linux", "nameAr": "لينكس", "pct": 18}, {"name": "CI/CD", "nameAr": "التكامل والنشر المستمر", "pct": 16}], "Product": [{"name": "Agile & Scrum", "nameAr": "أجايل وسكرم", "pct": 74}, {"name": "Stakeholder Management", "nameAr": "إدارة أصحاب المصلحة", "pct": 74}, {"name": "User Stories", "nameAr": "قصص المستخدم", "pct": 69}, {"name": "Product Roadmaps", "nameAr": "خارطة طريق المنتج", "pct": 64}, {"name": "UX Basics", "nameAr": "أساسيات تجربة المستخدم", "pct": 26}, {"name": "REST APIs", "nameAr": "واجهات REST البرمجية", "pct": 12}, {"name": "SQL", "nameAr": "لغة SQL", "pct": 12}, {"name": "Excel", "nameAr": "إكسل", "pct": 10}, {"name": "Data Visualization", "nameAr": "تصوير البيانات", "pct": 8}, {"name": "AWS", "nameAr": "خدمات أمازون السحابية", "pct": 7}], "Design": [{"name": "Adobe Creative Suite", "nameAr": "برامج أدوبي", "pct": 54}, {"name": "Figma & Prototyping", "nameAr": "فيجما والنماذج الأولية", "pct": 45}, {"name": "UX Basics", "nameAr": "أساسيات تجربة المستخدم", "pct": 44}, {"name": "Brand Management", "nameAr": "إدارة العلامة التجارية", "pct": 37}, {"name": "Research", "nameAr": "البحث", "pct": 37}, {"name": "Stakeholder Management", "nameAr": "إدارة أصحاب المصلحة", "pct": 30}, {"name": "Typography & Layout", "nameAr": "الخطوط والتنسيق", "pct": 29}, {"name": "CAD & Revit", "nameAr": "الرسم الهندسي بالحاسب", "pct": 22}, {"name": "Microsoft Office", "nameAr": "برامج مايكروسوفت أوفيس", "pct": 19}, {"name": "Team Leadership", "nameAr": "قيادة الفريق", "pct": 18}], "Engineering": [{"name": "Vendor Management", "nameAr": "إدارة الموردين", "pct": 30}, {"name": "Team Leadership", "nameAr": "قيادة الفريق", "pct": 30}, {"name": "CAD & Revit", "nameAr": "الرسم الهندسي بالحاسب", "pct": 28}, {"name": "Budgeting & Forecasting", "nameAr": "الميزانيات والتوقعات", "pct": 26}, {"name": "Quality Control", "nameAr": "ضبط الجودة", "pct": 24}, {"name": "Microsoft Office", "nameAr": "برامج مايكروسوفت أوفيس", "pct": 24}, {"name": "Process Improvement", "nameAr": "تحسين العمليات", "pct": 21}, {"name": "Project Management", "nameAr": "إدارة المشاريع", "pct": 20}, {"name": "Technical Drawings", "nameAr": "قراءة المخططات", "pct": 17}, {"name": "Excel", "nameAr": "إكسل", "pct": 16}], "Healthcare": [{"name": "Patient Care", "nameAr": "رعاية المرضى", "pct": 50}, {"name": "CPR & Life Support", "nameAr": "الإنعاش ودعم الحياة", "pct": 47}, {"name": "Treatment Planning", "nameAr": "خطط العلاج", "pct": 25}, {"name": "Team Leadership", "nameAr": "قيادة الفريق", "pct": 24}, {"name": "Medication Management", "nameAr": "إدارة الأدوية", "pct": 23}, {"name": "Diagnosis", "nameAr": "التشخيص", "pct": 21}, {"name": "Clinical Assessment", "nameAr": "التقييم السريري", "pct": 19}, {"name": "Customer Service", "nameAr": "خدمة العملاء", "pct": 15}, {"name": "Medical Records", "nameAr": "السجلات الطبية", "pct": 13}, {"name": "Training Delivery", "nameAr": "تقديم التدريب", "pct": 13}], "Finance": [{"name": "Excel", "nameAr": "إكسل", "pct": 40}, {"name": "Financial Reporting", "nameAr": "التقارير المالية", "pct": 40}, {"name": "Reconciliation", "nameAr": "التسويات المحاسبية", "pct": 39}, {"name": "Budgeting & Forecasting", "nameAr": "الميزانيات والتوقعات", "pct": 34}, {"name": "Team Leadership", "nameAr": "قيادة الفريق", "pct": 30}, {"name": "Accounting Standards", "nameAr": "المعايير المحاسبية", "pct": 29}, {"name": "Cash Handling", "nameAr": "التعامل النقدي", "pct": 27}, {"name": "Invoicing", "nameAr": "الفواتير", "pct": 27}, {"name": "Microsoft Office", "nameAr": "برامج مايكروسوفت أوفيس", "pct": 26}, {"name": "Accounting Software", "nameAr": "البرامج المحاسبية", "pct": 22}], "Marketing": [{"name": "Brand Management", "nameAr": "إدارة العلامة التجارية", "pct": 49}, {"name": "Social Media", "nameAr": "وسائل التواصل الاجتماعي", "pct": 42}, {"name": "Sales", "nameAr": "المبيعات", "pct": 41}, {"name": "Content Writing", "nameAr": "كتابة المحتوى", "pct": 40}, {"name": "Research", "nameAr": "البحث", "pct": 37}, {"name": "Digital Marketing", "nameAr": "التسويق الرقمي", "pct": 30}, {"name": "Team Leadership", "nameAr": "قيادة الفريق", "pct": 23}, {"name": "Stakeholder Management", "nameAr": "إدارة أصحاب المصلحة", "pct": 23}, {"name": "Project Management", "nameAr": "إدارة المشاريع", "pct": 23}, {"name": "Microsoft Office", "nameAr": "برامج مايكروسوفت أوفيس", "pct": 22}], "Sales & Service": [{"name": "Sales", "nameAr": "المبيعات", "pct": 82}, {"name": "Customer Service", "nameAr": "خدمة العملاء", "pct": 56}, {"name": "Microsoft Office", "nameAr": "برامج مايكروسوفت أوفيس", "pct": 23}, {"name": "CRM Software", "nameAr": "أنظمة إدارة العملاء", "pct": 22}, {"name": "Negotiation", "nameAr": "التفاوض", "pct": 21}, {"name": "Team Leadership", "nameAr": "قيادة الفريق", "pct": 20}, {"name": "Lead Generation", "nameAr": "توليد العملاء المحتملين", "pct": 19}, {"name": "Brand Management", "nameAr": "إدارة العلامة التجارية", "pct": 18}, {"name": "Budgeting & Forecasting", "nameAr": "الميزانيات والتوقعات", "pct": 16}, {"name": "Training Delivery", "nameAr": "تقديم التدريب", "pct": 16}], "HR": [{"name": "Recruiting", "nameAr": "التوظيف", "pct": 67}, {"name": "HR Systems", "nameAr": "أنظمة الموارد البشرية", "pct": 39}, {"name": "Team Leadership", "nameAr": "قيادة الفريق", "pct": 36}, {"name": "Microsoft Office", "nameAr": "برامج مايكروسوفت أوفيس", "pct": 34}, {"name": "Training Delivery", "nameAr": "تقديم التدريب", "pct": 31}, {"name": "Employee Relations", "nameAr": "علاقات الموظفين", "pct": 31}, {"name": "Labor Law", "nameAr": "أنظمة العمل", "pct": 28}, {"name": "Payroll & Benefits", "nameAr": "الرواتب والمزايا", "pct": 25}, {"name": "Excel", "nameAr": "إكسل", "pct": 20}, {"name": "Customer Service", "nameAr": "خدمة العملاء", "pct": 19}], "Operations": [{"name": "Team Leadership", "nameAr": "قيادة الفريق", "pct": 35}, {"name": "Project Management", "nameAr": "إدارة المشاريع", "pct": 30}, {"name": "Budgeting & Forecasting", "nameAr": "الميزانيات والتوقعات", "pct": 29}, {"name": "Vendor Management", "nameAr": "إدارة الموردين", "pct": 28}, {"name": "Stakeholder Management", "nameAr": "إدارة أصحاب المصلحة", "pct": 27}, {"name": "Customer Service", "nameAr": "خدمة العملاء", "pct": 24}, {"name": "Microsoft Office", "nameAr": "برامج مايكروسوفت أوفيس", "pct": 21}, {"name": "Driving License", "nameAr": "رخصة القيادة", "pct": 20}, {"name": "Inventory Management", "nameAr": "إدارة المخزون", "pct": 19}, {"name": "Training Delivery", "nameAr": "تقديم التدريب", "pct": 19}], "Education": [{"name": "Lesson Planning", "nameAr": "تخطيط الدروس", "pct": 60}, {"name": "Classroom Management", "nameAr": "إدارة الصف", "pct": 55}, {"name": "Team Leadership", "nameAr": "قيادة الفريق", "pct": 36}, {"name": "Student Assessment", "nameAr": "تقييم الطلاب", "pct": 28}, {"name": "Training Delivery", "nameAr": "تقديم التدريب", "pct": 27}, {"name": "Research", "nameAr": "البحث", "pct": 16}, {"name": "E-learning Tools", "nameAr": "أدوات التعليم الإلكتروني", "pct": 13}, {"name": "Microsoft Office", "nameAr": "برامج مايكروسوفت أوفيس", "pct": 11}, {"name": "Stakeholder Management", "nameAr": "إدارة أصحاب المصلحة", "pct": 11}, {"name": "CPR & Life Support", "nameAr": "الإنعاش ودعم الحياة", "pct": 8}], "Legal & Admin": [{"name": "Microsoft Office", "nameAr": "برامج مايكروسوفت أوفيس", "pct": 43}, {"name": "Litigation", "nameAr": "التقاضي", "pct": 30}, {"name": "Calendar & Travel", "nameAr": "تنسيق المواعيد والسفر", "pct": 27}, {"name": "Research", "nameAr": "البحث", "pct": 26}, {"name": "Front Desk", "nameAr": "الاستقبال والهاتف", "pct": 26}, {"name": "Excel", "nameAr": "إكسل", "pct": 23}, {"name": "Legal Drafting", "nameAr": "الصياغة القانونية", "pct": 23}, {"name": "Scheduling", "nameAr": "الجدولة", "pct": 21}, {"name": "Customer Service", "nameAr": "خدمة العملاء", "pct": 21}, {"name": "Team Leadership", "nameAr": "قيادة الفريق", "pct": 17}], "Hospitality & Retail": [{"name": "Customer Service", "nameAr": "خدمة العملاء", "pct": 53}, {"name": "Team Leadership", "nameAr": "قيادة الفريق", "pct": 44}, {"name": "Cleaning & Sanitizing", "nameAr": "التنظيف والتعقيم", "pct": 43}, {"name": "Sales", "nameAr": "المبيعات", "pct": 42}, {"name": "Inventory Management", "nameAr": "إدارة المخزون", "pct": 32}, {"name": "Brand Management", "nameAr": "إدارة العلامة التجارية", "pct": 28}, {"name": "Cash Handling", "nameAr": "التعامل النقدي", "pct": 25}, {"name": "Merchandising", "nameAr": "عرض المنتجات", "pct": 25}, {"name": "Food Preparation", "nameAr": "تحضير الطعام", "pct": 24}, {"name": "Food Safety", "nameAr": "سلامة الغذاء", "pct": 24}], "Trades": [{"name": "Troubleshooting", "nameAr": "تشخيص الأعطال", "pct": 45}, {"name": "Preventive Maintenance", "nameAr": "الصيانة الوقائية", "pct": 42}, {"name": "Safety Standards", "nameAr": "معايير السلامة", "pct": 38}, {"name": "Cleaning & Sanitizing", "nameAr": "التنظيف والتعقيم", "pct": 37}, {"name": "Mechanical Systems", "nameAr": "الأنظمة الميكانيكية", "pct": 33}, {"name": "Driving License", "nameAr": "رخصة القيادة", "pct": 33}, {"name": "Technical Drawings", "nameAr": "قراءة المخططات", "pct": 30}, {"name": "HVAC Systems", "nameAr": "أنظمة التكييف", "pct": 25}, {"name": "Electrical Systems", "nameAr": "الأنظمة الكهربائية", "pct": 25}, {"name": "Hand & Power Tools", "nameAr": "العدد اليدوية والكهربائية", "pct": 23}]};
-const SKILL_PATTERNS = [{"name": "Python", "nameAr": "بايثون", "pattern": "\\bpython\\b"}, {"name": "SQL", "nameAr": "لغة SQL", "pattern": "\\bsql\\b"}, {"name": "Java", "nameAr": "جافا", "pattern": "\\bjava\\b"}, {"name": "JavaScript", "nameAr": "جافاسكربت", "pattern": "\\bjavascript\\b|\\bjs\\b"}, {"name": "C++", "nameAr": "C++", "pattern": "c\\+\\+"}, {"name": "R", "nameAr": "لغة R", "pattern": "\\br\\b(?=[,/ ]+(python|sas|sql|or|and)\\b)|python[,/ ]+(and |or )?r\\b"}, {"name": "HTML & CSS", "nameAr": "HTML و CSS", "pattern": "\\bhtml5?\\b|\\bcss3?\\b"}, {"name": "React", "nameAr": "رياكت", "pattern": "\\breact(\\.?js)?\\b"}, {"name": "Angular", "nameAr": "أنجولار", "pattern": "\\bangular"}, {"name": "REST APIs", "nameAr": "واجهات REST البرمجية", "pattern": "\\brest(ful)?\\b(?! of)|\\bapis?\\b"}, {"name": "Git", "nameAr": "جِت", "pattern": "\\bgit(hub|lab)?\\b"}, {"name": "Swift / iOS", "nameAr": "سويفت و iOS", "pattern": "\\bswift\\b|\\bios\\b"}, {"name": "Kotlin / Android", "nameAr": "كوتلن وأندرويد", "pattern": "\\bkotlin\\b|\\bandroid\\b"}, {"name": "AWS", "nameAr": "خدمات أمازون السحابية", "pattern": "\\baws\\b|amazon web services"}, {"name": "Azure", "nameAr": "مايكروسوفت أزور", "pattern": "\\bazure\\b"}, {"name": "Kubernetes", "nameAr": "كوبرنيتس", "pattern": "\\bkubernetes\\b|\\bk8s\\b"}, {"name": "Terraform", "nameAr": "تيرافورم", "pattern": "\\bterraform\\b"}, {"name": "CI/CD", "nameAr": "التكامل والنشر المستمر", "pattern": "\\bci ?/ ?cd\\b|continuous integration|\\bjenkins\\b"}, {"name": "Linux", "nameAr": "لينكس", "pattern": "\\blinux\\b"}, {"name": "Machine Learning", "nameAr": "تعلم الآلة", "pattern": "machine learning"}, {"name": "Deep Learning", "nameAr": "التعلم العميق", "pattern": "deep learning|pytorch|tensorflow"}, {"name": "Statistics", "nameAr": "الإحصاء", "pattern": "\\bstatistic"}, {"name": "Data Visualization", "nameAr": "تصوير البيانات", "pattern": "data visuali[sz]ation|\\bdashboards?\\b"}, {"name": "Power BI", "nameAr": "باور بي آي", "pattern": "power ?bi\\b"}, {"name": "Tableau", "nameAr": "تابلو", "pattern": "\\btableau\\b"}, {"name": "Excel", "nameAr": "إكسل", "pattern": "\\bexcel\\b(?! (in|at)\\b)"}, {"name": "ETL Pipelines", "nameAr": "خطوط معالجة البيانات", "pattern": "\\betl\\b|data pipelines?"}, {"name": "Data Warehousing", "nameAr": "مستودعات البيانات", "pattern": "data warehous|snowflake|redshift|bigquery"}, {"name": "Data Modeling", "nameAr": "نمذجة البيانات", "pattern": "data model"}, {"name": "Automated Testing", "nameAr": "الاختبار الآلي", "pattern": "selenium|cypress|automated test|test automation"}, {"name": "Test Planning", "nameAr": "تخطيط الاختبارات", "pattern": "test (plans?|cases?|scripts?)"}, {"name": "Network Security", "nameAr": "أمن الشبكات", "pattern": "network security|firewalls?"}, {"name": "SIEM", "nameAr": "مراقبة الأحداث الأمنية", "pattern": "\\bsiem\\b|splunk"}, {"name": "Risk Assessment", "nameAr": "تقييم المخاطر", "pattern": "risk (assessment|management|analysis)"}, {"name": "Incident Response", "nameAr": "الاستجابة للحوادث", "pattern": "incident (response|handling|management)"}, {"name": "Security Standards", "nameAr": "معايير الأمن", "pattern": "\\bnist\\b|iso ?27001|\\bsoc ?2\\b"}, {"name": "Agile & Scrum", "nameAr": "أجايل وسكرم", "pattern": "\\bagile\\b|\\bscrum\\b"}, {"name": "Product Roadmaps", "nameAr": "خارطة طريق المنتج", "pattern": "roadmap"}, {"name": "User Stories", "nameAr": "قصص المستخدم", "pattern": "user stor(y|ies)|backlog"}, {"name": "Stakeholder Management", "nameAr": "إدارة أصحاب المصلحة", "pattern": "stakeholders?"}, {"name": "UX Basics", "nameAr": "أساسيات تجربة المستخدم", "pattern": "user experience|\\bux\\b"}, {"name": "Networking", "nameAr": "الشبكات", "pattern": "tcp/?ip|\\bdns\\b|\\bdhcp\\b|\\b[lw]an\\b|routers?|switches|\\brouting\\b"}, {"name": "Windows & Microsoft 365", "nameAr": "ويندوز ومايكروسوفت 365", "pattern": "\\bwindows\\b|office ?365|microsoft ?365|\\bo365\\b|m365"}, {"name": "Active Directory", "nameAr": "إدارة حسابات المستخدمين", "pattern": "active directory|\\bentra\\b"}, {"name": "Hardware Support", "nameAr": "دعم الأجهزة", "pattern": "\\bhardware\\b|laptops?|printers?"}, {"name": "Ticketing Systems", "nameAr": "أنظمة التذاكر", "pattern": "ticket|servicenow"}, {"name": "Virtualization", "nameAr": "الأجهزة الافتراضية", "pattern": "vmware|hyper-?v|virtuali[sz]ation"}, {"name": "Backup & Recovery", "nameAr": "النسخ الاحتياطي والاستعادة", "pattern": "backups?|disaster recovery"}, {"name": "Performance Tuning", "nameAr": "تحسين أداء قواعد البيانات", "pattern": "performance tuning|query (optimi[sz]ation|tuning)|database performance"}, {"name": "Customer Service", "nameAr": "خدمة العملاء", "pattern": "customer (service|care|experience|satisfaction)"}, {"name": "Sales", "nameAr": "المبيعات", "pattern": "\\bsales\\b"}, {"name": "Negotiation", "nameAr": "التفاوض", "pattern": "negotiat"}, {"name": "CRM Software", "nameAr": "أنظمة إدارة العملاء", "pattern": "\\bcrm\\b|salesforce|hubspot"}, {"name": "Lead Generation", "nameAr": "توليد العملاء المحتملين", "pattern": "prospecting|lead generation|cold call"}, {"name": "Digital Marketing", "nameAr": "التسويق الرقمي", "pattern": "digital marketing|digital media|paid media|google ads"}, {"name": "Social Media", "nameAr": "وسائل التواصل الاجتماعي", "pattern": "social media"}, {"name": "Content Writing", "nameAr": "كتابة المحتوى", "pattern": "copywriting|content (creation|development|writing|strategy)|proofread|\\bediting\\b"}, {"name": "Brand Management", "nameAr": "إدارة العلامة التجارية", "pattern": "\\bbrand(ing)?\\b"}, {"name": "Adobe Creative Suite", "nameAr": "برامج أدوبي", "pattern": "adobe|photoshop|illustrator|indesign"}, {"name": "Figma & Prototyping", "nameAr": "فيجما والنماذج الأولية", "pattern": "\\bfigma\\b|prototyp|wirefram"}, {"name": "Typography & Layout", "nameAr": "الخطوط والتنسيق", "pattern": "typograph|\\blayouts?\\b"}, {"name": "CAD & Revit", "nameAr": "الرسم الهندسي بالحاسب", "pattern": "\\bcad\\b|autocad|\\brevit\\b|solidworks"}, {"name": "Building Codes", "nameAr": "أنظمة البناء", "pattern": "building codes?|electrical code|\\bnec\\b"}, {"name": "Technical Drawings", "nameAr": "قراءة المخططات", "pattern": "blueprints?|schematics?|technical drawings?|construction documents"}, {"name": "Root Cause Analysis", "nameAr": "تحليل الأسباب الجذرية", "pattern": "root cause"}, {"name": "Lean & Six Sigma", "nameAr": "لين وستة سيجما", "pattern": "six sigma|\\blean\\b"}, {"name": "Quality Control", "nameAr": "ضبط الجودة", "pattern": "quality (control|assurance|standards|management)"}, {"name": "Safety Standards", "nameAr": "معايير السلامة", "pattern": "\\bosha\\b|safety (standards|regulations|procedures|protocols|policies|rules)"}, {"name": "Embedded C & Firmware", "nameAr": "برمجة الأنظمة المدمجة", "pattern": "embedded|firmware|\\brtos\\b"}, {"name": "Patient Care", "nameAr": "رعاية المرضى", "pattern": "patient care|care of patients|patient safety|direct care"}, {"name": "Clinical Assessment", "nameAr": "التقييم السريري", "pattern": "assessments?\\b.{0,40}patient|patient.{0,40}assess|clinical (assessment|skills|practice|experience)"}, {"name": "Medication Management", "nameAr": "إدارة الأدوية", "pattern": "medications?"}, {"name": "CPR & Life Support", "nameAr": "الإنعاش ودعم الحياة", "pattern": "\\bcpr\\b|\\bbls\\b|\\bacls\\b|life support"}, {"name": "Medical Records", "nameAr": "السجلات الطبية", "pattern": "medical records?|\\behr\\b|\\bemr\\b|electronic health"}, {"name": "Treatment Planning", "nameAr": "خطط العلاج", "pattern": "treatment plans?|care plans?|plan of care"}, {"name": "Lab Testing", "nameAr": "الفحوصات المخبرية", "pattern": "laborator(y|ies)|specimens?"}, {"name": "Crisis Intervention", "nameAr": "التدخل في الأزمات", "pattern": "crisis"}, {"name": "Financial Reporting", "nameAr": "التقارير المالية", "pattern": "financial (reports?|reporting|statements?)"}, {"name": "Accounting Standards", "nameAr": "المعايير المحاسبية", "pattern": "\\bgaap\\b|\\bifrs\\b|accounting (standards|principles)"}, {"name": "Reconciliation", "nameAr": "التسويات المحاسبية", "pattern": "reconcil"}, {"name": "Budgeting & Forecasting", "nameAr": "الميزانيات والتوقعات", "pattern": "budget|forecast"}, {"name": "Financial Modeling", "nameAr": "النمذجة المالية", "pattern": "financial model"}, {"name": "Tax Preparation", "nameAr": "إعداد الضرائب", "pattern": "tax (returns?|preparation|compliance|planning|provision)"}, {"name": "Internal Controls", "nameAr": "الرقابة الداخلية", "pattern": "internal controls?|\\bsox\\b|sarbanes"}, {"name": "Accounting Software", "nameAr": "البرامج المحاسبية", "pattern": "quickbooks|netsuite|accounting software|\\boracle\\b"}, {"name": "Invoicing", "nameAr": "الفواتير", "pattern": "invoic|accounts payable"}, {"name": "Investment Knowledge", "nameAr": "المعرفة الاستثمارية", "pattern": "investments?|securities"}, {"name": "Recruiting", "nameAr": "التوظيف", "pattern": "recruit|talent acquisition|sourcing candidates|interviewing"}, {"name": "Employee Relations", "nameAr": "علاقات الموظفين", "pattern": "employee (relations|engagement)"}, {"name": "Labor Law", "nameAr": "أنظمة العمل", "pattern": "labor laws?|employment laws?|\\bfmla\\b"}, {"name": "HR Systems", "nameAr": "أنظمة الموارد البشرية", "pattern": "\\bhris\\b|workday|applicant tracking|\\bats\\b"}, {"name": "Project Management", "nameAr": "إدارة المشاريع", "pattern": "project management|\\bpmp\\b|manage projects"}, {"name": "Scheduling", "nameAr": "الجدولة", "pattern": "\\bscheduling\\b"}, {"name": "Team Leadership", "nameAr": "قيادة الفريق", "pattern": "\\bleadership\\b|lead(ing)? (a |the )?team|supervis(e|es|ing) "}, {"name": "Requirements Analysis", "nameAr": "تحليل المتطلبات", "pattern": "business requirements|requirements (gathering|analysis|documentation)|functional requirements"}, {"name": "Process Improvement", "nameAr": "تحسين العمليات", "pattern": "process improvement|continuous improvement"}, {"name": "Inventory Management", "nameAr": "إدارة المخزون", "pattern": "inventory"}, {"name": "Procurement", "nameAr": "المشتريات", "pattern": "procurement|purchasing|strategic sourcing"}, {"name": "Vendor Management", "nameAr": "إدارة الموردين", "pattern": "vendors?\\b|suppliers?"}, {"name": "Forklift Operation", "nameAr": "تشغيل الرافعة الشوكية", "pattern": "forklift|pallet jack"}, {"name": "Shipping & Receiving", "nameAr": "الشحن والاستلام", "pattern": "shipping|receiving"}, {"name": "Driving License", "nameAr": "رخصة القيادة", "pattern": "driver['’]?s licen[sc]e|\\bcdl\\b|driving record"}, {"name": "Lesson Planning", "nameAr": "تخطيط الدروس", "pattern": "lesson plan|curriculum"}, {"name": "Classroom Management", "nameAr": "إدارة الصف", "pattern": "classroom"}, {"name": "Student Assessment", "nameAr": "تقييم الطلاب", "pattern": "student (progress|learning|achievement|performance|assessment)"}, {"name": "Research", "nameAr": "البحث", "pattern": "\\bresearch\\b|publications?"}, {"name": "Training Delivery", "nameAr": "تقديم التدريب", "pattern": "training (programs?|materials|sessions|delivery)|facilitat"}, {"name": "E-learning Tools", "nameAr": "أدوات التعليم الإلكتروني", "pattern": "e-?learning|\\blms\\b|articulate|learning management"}, {"name": "Legal Research", "nameAr": "البحث القانوني", "pattern": "legal research"}, {"name": "Legal Drafting", "nameAr": "الصياغة القانونية", "pattern": "pleadings|\\bbriefs\\b|legal documents|draft(ing)? .{0,30}(contracts|agreements|motions|documents)"}, {"name": "Litigation", "nameAr": "التقاضي", "pattern": "litigation|\\btrials?\\b|discovery"}, {"name": "Microsoft Office", "nameAr": "برامج مايكروسوفت أوفيس", "pattern": "microsoft office|ms office|\\boutlook\\b|powerpoint"}, {"name": "Calendar & Travel", "nameAr": "تنسيق المواعيد والسفر", "pattern": "calendars?|travel arrangements"}, {"name": "Front Desk", "nameAr": "الاستقبال والهاتف", "pattern": "phone calls|answer(ing)? (the )?(phones?|calls)|front desk|greet"}, {"name": "Food Safety", "nameAr": "سلامة الغذاء", "pattern": "food safety|sanitation|servsafe|food handl"}, {"name": "Food Preparation", "nameAr": "تحضير الطعام", "pattern": "food prep|prepar\\w+ .{0,20}(food|meals|ingredients)|recipes?|\\bculinary\\b"}, {"name": "Menu & Cost Control", "nameAr": "قائمة الطعام والتكلفة", "pattern": "\\bmenus?\\b|food costs?|labor costs?|cost control"}, {"name": "Cash Handling", "nameAr": "التعامل النقدي", "pattern": "\\bcash\\b|point of sale|\\bpos\\b"}, {"name": "Merchandising", "nameAr": "عرض المنتجات", "pattern": "merchandis"}, {"name": "Troubleshooting", "nameAr": "تشخيص الأعطال", "pattern": "troubleshoot"}, {"name": "Diagnosis", "nameAr": "التشخيص", "pattern": "\\bdiagnos\\w+"}, {"name": "Preventive Maintenance", "nameAr": "الصيانة الوقائية", "pattern": "prevent(at)?ive maintenance"}, {"name": "Electrical Systems", "nameAr": "الأنظمة الكهربائية", "pattern": "electrical (systems?|work|wiring|components|equipment)|wiring"}, {"name": "Mechanical Systems", "nameAr": "الأنظمة الميكانيكية", "pattern": "hydraulics?|pneumatics?|mechanical (systems?|equipment|repairs?)"}, {"name": "HVAC Systems", "nameAr": "أنظمة التكييف", "pattern": "\\bhvac\\b|refrigerat"}, {"name": "Plumbing", "nameAr": "السباكة", "pattern": "plumbing"}, {"name": "Welding", "nameAr": "اللحام", "pattern": "\\bweld"}, {"name": "CNC & Machining", "nameAr": "تشغيل آلات CNC", "pattern": "\\bcnc\\b|lathes?|machining"}, {"name": "Precision Measurement", "nameAr": "القياس الدقيق", "pattern": "calipers|micrometers?|measuring (tools|instruments)"}, {"name": "Hand & Power Tools", "nameAr": "العدد اليدوية والكهربائية", "pattern": "(hand|power) tools"}, {"name": "Cleaning & Sanitizing", "nameAr": "التنظيف والتعقيم", "pattern": "\\bclean(ing|s)?\\b|saniti[sz]|\\bmop|vacuum"}, {"name": "Patrol & Surveillance", "nameAr": "الدوريات والمراقبة", "pattern": "patrol|surveillance|\\bcctv\\b|access control"}, {"name": "Incident Reporting", "nameAr": "كتابة تقارير الحوادث", "pattern": "incident reports?|reports? (of )?(incidents|irregularities)|write reports"}, {"name": "Dental Care", "nameAr": "العناية بالأسنان", "pattern": "chairside|dental (procedures?|care|instruments|hygiene|radiograph|x-?ray)|oral (health|hygiene)"}, {"name": "Medical Imaging", "nameAr": "التصوير الطبي", "pattern": "imaging|radiograph|x-?rays?|\\bmri\\b|\\bct\\b|ultrasound"}];
+const DATA_SUMMARY = {"raw_rows": 123849, "missing_title_or_description": 7, "description_too_short": 636, "duplicates": 13218, "clean_rows": 109988, "postings_used": 48339, "ai_postings_2026": 2208};
+const SKILL_DEMAND = {"all": [{"name": "Team Leadership", "nameAr": "قيادة الفريق", "pct": 26}, {"name": "Customer Service", "nameAr": "خدمة العملاء", "pct": 24}, {"name": "Sales", "nameAr": "المبيعات", "pct": 21}, {"name": "Microsoft Office", "nameAr": "برامج مايكروسوفت أوفيس", "pct": 17}, {"name": "Budgeting & Forecasting", "nameAr": "الميزانيات والتوقعات", "pct": 14}, {"name": "Training Delivery", "nameAr": "تقديم التدريب", "pct": 14}, {"name": "Research", "nameAr": "البحث", "pct": 13}, {"name": "Excel", "nameAr": "إكسل", "pct": 13}, {"name": "Vendor Management", "nameAr": "إدارة الموردين", "pct": 13}, {"name": "Stakeholder Management", "nameAr": "إدارة أصحاب المصلحة", "pct": 12}], "Data": [{"name": "SQL", "nameAr": "لغة SQL", "pct": 61}, {"name": "Python", "nameAr": "بايثون", "pct": 49}, {"name": "ETL Pipelines", "nameAr": "خطوط معالجة البيانات", "pct": 30}, {"name": "Data Visualization", "nameAr": "تصوير البيانات", "pct": 28}, {"name": "Statistics", "nameAr": "الإحصاء", "pct": 28}, {"name": "Data Warehousing", "nameAr": "مستودعات البيانات", "pct": 28}, {"name": "Machine Learning", "nameAr": "تعلم الآلة", "pct": 26}, {"name": "AWS", "nameAr": "خدمات أمازون السحابية", "pct": 24}, {"name": "Data Modeling", "nameAr": "نمذجة البيانات", "pct": 23}, {"name": "Azure", "nameAr": "مايكروسوفت أزور", "pct": 21}], "Software": [{"name": "REST APIs", "nameAr": "واجهات REST البرمجية", "pct": 43}, {"name": "Java", "nameAr": "جافا", "pct": 40}, {"name": "Agile & Scrum", "nameAr": "أجايل وسكرم", "pct": 40}, {"name": "JavaScript", "nameAr": "جافاسكربت", "pct": 36}, {"name": "SQL", "nameAr": "لغة SQL", "pct": 29}, {"name": "Python", "nameAr": "بايثون", "pct": 29}, {"name": "AWS", "nameAr": "خدمات أمازون السحابية", "pct": 28}, {"name": "CI/CD", "nameAr": "التكامل والنشر المستمر", "pct": 27}, {"name": "React", "nameAr": "رياكت", "pct": 25}, {"name": "Git", "nameAr": "جِت", "pct": 24}], "Cloud & Security": [{"name": "Hardware Support", "nameAr": "دعم الأجهزة", "pct": 33}, {"name": "Windows & Microsoft 365", "nameAr": "ويندوز ومايكروسوفت 365", "pct": 30}, {"name": "Networking", "nameAr": "الشبكات", "pct": 27}, {"name": "Azure", "nameAr": "مايكروسوفت أزور", "pct": 26}, {"name": "AWS", "nameAr": "خدمات أمازون السحابية", "pct": 23}, {"name": "Python", "nameAr": "بايثون", "pct": 22}, {"name": "Network Security", "nameAr": "أمن الشبكات", "pct": 21}, {"name": "Ticketing Systems", "nameAr": "أنظمة التذاكر", "pct": 20}, {"name": "Linux", "nameAr": "لينكس", "pct": 18}, {"name": "CI/CD", "nameAr": "التكامل والنشر المستمر", "pct": 16}], "Product": [{"name": "Agile & Scrum", "nameAr": "أجايل وسكرم", "pct": 74}, {"name": "Stakeholder Management", "nameAr": "إدارة أصحاب المصلحة", "pct": 74}, {"name": "User Stories", "nameAr": "قصص المستخدم", "pct": 69}, {"name": "Product Roadmaps", "nameAr": "خارطة طريق المنتج", "pct": 64}, {"name": "UX Basics", "nameAr": "أساسيات تجربة المستخدم", "pct": 26}, {"name": "REST APIs", "nameAr": "واجهات REST البرمجية", "pct": 12}, {"name": "SQL", "nameAr": "لغة SQL", "pct": 12}, {"name": "Excel", "nameAr": "إكسل", "pct": 10}, {"name": "Data Visualization", "nameAr": "تصوير البيانات", "pct": 8}, {"name": "AWS", "nameAr": "خدمات أمازون السحابية", "pct": 7}], "Design": [{"name": "Adobe Creative Suite", "nameAr": "برامج أدوبي", "pct": 54}, {"name": "Figma & Prototyping", "nameAr": "فيجما والنماذج الأولية", "pct": 45}, {"name": "UX Basics", "nameAr": "أساسيات تجربة المستخدم", "pct": 44}, {"name": "Brand Management", "nameAr": "إدارة العلامة التجارية", "pct": 37}, {"name": "Research", "nameAr": "البحث", "pct": 37}, {"name": "Stakeholder Management", "nameAr": "إدارة أصحاب المصلحة", "pct": 30}, {"name": "Typography & Layout", "nameAr": "الخطوط والتنسيق", "pct": 29}, {"name": "CAD & Revit", "nameAr": "الرسم الهندسي بالحاسب", "pct": 22}, {"name": "Microsoft Office", "nameAr": "برامج مايكروسوفت أوفيس", "pct": 19}, {"name": "Team Leadership", "nameAr": "قيادة الفريق", "pct": 18}], "Engineering": [{"name": "Vendor Management", "nameAr": "إدارة الموردين", "pct": 30}, {"name": "Team Leadership", "nameAr": "قيادة الفريق", "pct": 30}, {"name": "CAD & Revit", "nameAr": "الرسم الهندسي بالحاسب", "pct": 28}, {"name": "Budgeting & Forecasting", "nameAr": "الميزانيات والتوقعات", "pct": 26}, {"name": "Quality Control", "nameAr": "ضبط الجودة", "pct": 24}, {"name": "Microsoft Office", "nameAr": "برامج مايكروسوفت أوفيس", "pct": 24}, {"name": "Process Improvement", "nameAr": "تحسين العمليات", "pct": 21}, {"name": "Project Management", "nameAr": "إدارة المشاريع", "pct": 20}, {"name": "Technical Drawings", "nameAr": "قراءة المخططات", "pct": 17}, {"name": "Excel", "nameAr": "إكسل", "pct": 16}], "Healthcare": [{"name": "Patient Care", "nameAr": "رعاية المرضى", "pct": 50}, {"name": "CPR & Life Support", "nameAr": "الإنعاش ودعم الحياة", "pct": 47}, {"name": "Treatment Planning", "nameAr": "خطط العلاج", "pct": 25}, {"name": "Team Leadership", "nameAr": "قيادة الفريق", "pct": 24}, {"name": "Medication Management", "nameAr": "إدارة الأدوية", "pct": 23}, {"name": "Diagnosis", "nameAr": "التشخيص", "pct": 21}, {"name": "Clinical Assessment", "nameAr": "التقييم السريري", "pct": 19}, {"name": "Customer Service", "nameAr": "خدمة العملاء", "pct": 15}, {"name": "Medical Records", "nameAr": "السجلات الطبية", "pct": 13}, {"name": "Training Delivery", "nameAr": "تقديم التدريب", "pct": 13}], "Finance": [{"name": "Excel", "nameAr": "إكسل", "pct": 40}, {"name": "Financial Reporting", "nameAr": "التقارير المالية", "pct": 40}, {"name": "Reconciliation", "nameAr": "التسويات المحاسبية", "pct": 39}, {"name": "Budgeting & Forecasting", "nameAr": "الميزانيات والتوقعات", "pct": 34}, {"name": "Team Leadership", "nameAr": "قيادة الفريق", "pct": 30}, {"name": "Accounting Standards", "nameAr": "المعايير المحاسبية", "pct": 29}, {"name": "Cash Handling", "nameAr": "التعامل النقدي", "pct": 27}, {"name": "Invoicing", "nameAr": "الفواتير", "pct": 27}, {"name": "Microsoft Office", "nameAr": "برامج مايكروسوفت أوفيس", "pct": 26}, {"name": "Accounting Software", "nameAr": "البرامج المحاسبية", "pct": 22}], "Marketing": [{"name": "Brand Management", "nameAr": "إدارة العلامة التجارية", "pct": 49}, {"name": "Social Media", "nameAr": "وسائل التواصل الاجتماعي", "pct": 42}, {"name": "Sales", "nameAr": "المبيعات", "pct": 41}, {"name": "Content Writing", "nameAr": "كتابة المحتوى", "pct": 40}, {"name": "Research", "nameAr": "البحث", "pct": 37}, {"name": "Digital Marketing", "nameAr": "التسويق الرقمي", "pct": 30}, {"name": "Team Leadership", "nameAr": "قيادة الفريق", "pct": 23}, {"name": "Stakeholder Management", "nameAr": "إدارة أصحاب المصلحة", "pct": 23}, {"name": "Project Management", "nameAr": "إدارة المشاريع", "pct": 23}, {"name": "Microsoft Office", "nameAr": "برامج مايكروسوفت أوفيس", "pct": 22}], "Sales & Service": [{"name": "Sales", "nameAr": "المبيعات", "pct": 82}, {"name": "Customer Service", "nameAr": "خدمة العملاء", "pct": 56}, {"name": "Microsoft Office", "nameAr": "برامج مايكروسوفت أوفيس", "pct": 23}, {"name": "CRM Software", "nameAr": "أنظمة إدارة العملاء", "pct": 22}, {"name": "Negotiation", "nameAr": "التفاوض", "pct": 21}, {"name": "Team Leadership", "nameAr": "قيادة الفريق", "pct": 20}, {"name": "Lead Generation", "nameAr": "توليد العملاء المحتملين", "pct": 19}, {"name": "Brand Management", "nameAr": "إدارة العلامة التجارية", "pct": 18}, {"name": "Budgeting & Forecasting", "nameAr": "الميزانيات والتوقعات", "pct": 16}, {"name": "Training Delivery", "nameAr": "تقديم التدريب", "pct": 16}], "HR": [{"name": "Recruiting", "nameAr": "التوظيف", "pct": 67}, {"name": "HR Systems", "nameAr": "أنظمة الموارد البشرية", "pct": 39}, {"name": "Team Leadership", "nameAr": "قيادة الفريق", "pct": 36}, {"name": "Microsoft Office", "nameAr": "برامج مايكروسوفت أوفيس", "pct": 34}, {"name": "Training Delivery", "nameAr": "تقديم التدريب", "pct": 31}, {"name": "Employee Relations", "nameAr": "علاقات الموظفين", "pct": 31}, {"name": "Labor Law", "nameAr": "أنظمة العمل", "pct": 28}, {"name": "Payroll & Benefits", "nameAr": "الرواتب والمزايا", "pct": 25}, {"name": "Excel", "nameAr": "إكسل", "pct": 20}, {"name": "Customer Service", "nameAr": "خدمة العملاء", "pct": 19}], "Operations": [{"name": "Team Leadership", "nameAr": "قيادة الفريق", "pct": 35}, {"name": "Project Management", "nameAr": "إدارة المشاريع", "pct": 30}, {"name": "Budgeting & Forecasting", "nameAr": "الميزانيات والتوقعات", "pct": 29}, {"name": "Vendor Management", "nameAr": "إدارة الموردين", "pct": 28}, {"name": "Stakeholder Management", "nameAr": "إدارة أصحاب المصلحة", "pct": 27}, {"name": "Customer Service", "nameAr": "خدمة العملاء", "pct": 24}, {"name": "Microsoft Office", "nameAr": "برامج مايكروسوفت أوفيس", "pct": 21}, {"name": "Driving License", "nameAr": "رخصة القيادة", "pct": 20}, {"name": "Inventory Management", "nameAr": "إدارة المخزون", "pct": 19}, {"name": "Training Delivery", "nameAr": "تقديم التدريب", "pct": 19}], "Education": [{"name": "Lesson Planning", "nameAr": "تخطيط الدروس", "pct": 60}, {"name": "Classroom Management", "nameAr": "إدارة الصف", "pct": 55}, {"name": "Team Leadership", "nameAr": "قيادة الفريق", "pct": 36}, {"name": "Student Assessment", "nameAr": "تقييم الطلاب", "pct": 28}, {"name": "Training Delivery", "nameAr": "تقديم التدريب", "pct": 27}, {"name": "Research", "nameAr": "البحث", "pct": 16}, {"name": "E-learning Tools", "nameAr": "أدوات التعليم الإلكتروني", "pct": 13}, {"name": "Microsoft Office", "nameAr": "برامج مايكروسوفت أوفيس", "pct": 11}, {"name": "Stakeholder Management", "nameAr": "إدارة أصحاب المصلحة", "pct": 11}, {"name": "CPR & Life Support", "nameAr": "الإنعاش ودعم الحياة", "pct": 8}], "Legal & Admin": [{"name": "Microsoft Office", "nameAr": "برامج مايكروسوفت أوفيس", "pct": 43}, {"name": "Litigation", "nameAr": "التقاضي", "pct": 30}, {"name": "Calendar & Travel", "nameAr": "تنسيق المواعيد والسفر", "pct": 27}, {"name": "Research", "nameAr": "البحث", "pct": 26}, {"name": "Front Desk", "nameAr": "الاستقبال والهاتف", "pct": 26}, {"name": "Excel", "nameAr": "إكسل", "pct": 23}, {"name": "Legal Drafting", "nameAr": "الصياغة القانونية", "pct": 23}, {"name": "Scheduling", "nameAr": "الجدولة", "pct": 21}, {"name": "Customer Service", "nameAr": "خدمة العملاء", "pct": 21}, {"name": "Team Leadership", "nameAr": "قيادة الفريق", "pct": 17}], "Hospitality & Retail": [{"name": "Customer Service", "nameAr": "خدمة العملاء", "pct": 53}, {"name": "Team Leadership", "nameAr": "قيادة الفريق", "pct": 44}, {"name": "Cleaning & Sanitizing", "nameAr": "التنظيف والتعقيم", "pct": 43}, {"name": "Sales", "nameAr": "المبيعات", "pct": 42}, {"name": "Inventory Management", "nameAr": "إدارة المخزون", "pct": 32}, {"name": "Brand Management", "nameAr": "إدارة العلامة التجارية", "pct": 28}, {"name": "Cash Handling", "nameAr": "التعامل النقدي", "pct": 25}, {"name": "Merchandising", "nameAr": "عرض المنتجات", "pct": 25}, {"name": "Food Preparation", "nameAr": "تحضير الطعام", "pct": 24}, {"name": "Food Safety", "nameAr": "سلامة الغذاء", "pct": 24}], "Trades": [{"name": "Troubleshooting", "nameAr": "تشخيص الأعطال", "pct": 45}, {"name": "Preventive Maintenance", "nameAr": "الصيانة الوقائية", "pct": 42}, {"name": "Safety Standards", "nameAr": "معايير السلامة", "pct": 38}, {"name": "Cleaning & Sanitizing", "nameAr": "التنظيف والتعقيم", "pct": 37}, {"name": "Mechanical Systems", "nameAr": "الأنظمة الميكانيكية", "pct": 33}, {"name": "Driving License", "nameAr": "رخصة القيادة", "pct": 33}, {"name": "Technical Drawings", "nameAr": "قراءة المخططات", "pct": 30}, {"name": "HVAC Systems", "nameAr": "أنظمة التكييف", "pct": 25}, {"name": "Electrical Systems", "nameAr": "الأنظمة الكهربائية", "pct": 25}, {"name": "Hand & Power Tools", "nameAr": "العدد اليدوية والكهربائية", "pct": 23}], "Artificial Intelligence": [{"name": "Large Language Models", "nameAr": "النماذج اللغوية الكبيرة", "pct": 89}, {"name": "AI Agents", "nameAr": "وكلاء الذكاء الاصطناعي", "pct": 69}, {"name": "Stakeholder Management", "nameAr": "إدارة أصحاب المصلحة", "pct": 66}, {"name": "Prompt Engineering", "nameAr": "هندسة الأوامر", "pct": 65}, {"name": "Python", "nameAr": "بايثون", "pct": 62}, {"name": "RAG & Model Evaluation", "nameAr": "ربط النماذج بالبيانات وتقييمها", "pct": 56}, {"name": "Change Management", "nameAr": "إدارة التغيير", "pct": 42}, {"name": "SQL", "nameAr": "لغة SQL", "pct": 17}, {"name": "Process Improvement", "nameAr": "تحسين العمليات", "pct": 13}, {"name": "No-code Automation", "nameAr": "الأتمتة دون برمجة", "pct": 7}]};
+const SKILL_PATTERNS = [{"name": "Python", "nameAr": "بايثون", "pattern": "\\bpython\\b"}, {"name": "SQL", "nameAr": "لغة SQL", "pattern": "\\bsql\\b"}, {"name": "Java", "nameAr": "جافا", "pattern": "\\bjava\\b"}, {"name": "JavaScript", "nameAr": "جافاسكربت", "pattern": "\\bjavascript\\b|\\bjs\\b"}, {"name": "C++", "nameAr": "C++", "pattern": "c\\+\\+"}, {"name": "R", "nameAr": "لغة R", "pattern": "\\br\\b(?=[,/ ]+(python|sas|sql|or|and)\\b)|python[,/ ]+(and |or )?r\\b"}, {"name": "HTML & CSS", "nameAr": "HTML و CSS", "pattern": "\\bhtml5?\\b|\\bcss3?\\b"}, {"name": "React", "nameAr": "رياكت", "pattern": "\\breact(\\.?js)?\\b"}, {"name": "Angular", "nameAr": "أنجولار", "pattern": "\\bangular"}, {"name": "REST APIs", "nameAr": "واجهات REST البرمجية", "pattern": "\\brest(ful)?\\b(?! of)|\\bapis?\\b"}, {"name": "Git", "nameAr": "جِت", "pattern": "\\bgit(hub|lab)?\\b"}, {"name": "Swift / iOS", "nameAr": "سويفت و iOS", "pattern": "\\bswift\\b|\\bios\\b"}, {"name": "Kotlin / Android", "nameAr": "كوتلن وأندرويد", "pattern": "\\bkotlin\\b|\\bandroid\\b"}, {"name": "AWS", "nameAr": "خدمات أمازون السحابية", "pattern": "\\baws\\b|amazon web services"}, {"name": "Azure", "nameAr": "مايكروسوفت أزور", "pattern": "\\bazure\\b"}, {"name": "Kubernetes", "nameAr": "كوبرنيتس", "pattern": "\\bkubernetes\\b|\\bk8s\\b"}, {"name": "Terraform", "nameAr": "تيرافورم", "pattern": "\\bterraform\\b"}, {"name": "CI/CD", "nameAr": "التكامل والنشر المستمر", "pattern": "\\bci ?/ ?cd\\b|continuous integration|\\bjenkins\\b"}, {"name": "Linux", "nameAr": "لينكس", "pattern": "\\blinux\\b"}, {"name": "Machine Learning", "nameAr": "تعلم الآلة", "pattern": "machine learning"}, {"name": "Deep Learning", "nameAr": "التعلم العميق", "pattern": "deep learning|pytorch|tensorflow"}, {"name": "Statistics", "nameAr": "الإحصاء", "pattern": "\\bstatistic"}, {"name": "Data Visualization", "nameAr": "تصوير البيانات", "pattern": "data visuali[sz]ation|\\bdashboards?\\b"}, {"name": "Power BI", "nameAr": "باور بي آي", "pattern": "power ?bi\\b"}, {"name": "Tableau", "nameAr": "تابلو", "pattern": "\\btableau\\b"}, {"name": "Excel", "nameAr": "إكسل", "pattern": "\\bexcel\\b(?! (in|at)\\b)"}, {"name": "ETL Pipelines", "nameAr": "خطوط معالجة البيانات", "pattern": "\\betl\\b|data pipelines?"}, {"name": "Data Warehousing", "nameAr": "مستودعات البيانات", "pattern": "data warehous|snowflake|redshift|bigquery"}, {"name": "Data Modeling", "nameAr": "نمذجة البيانات", "pattern": "data model"}, {"name": "Automated Testing", "nameAr": "الاختبار الآلي", "pattern": "selenium|cypress|automated test|test automation"}, {"name": "Test Planning", "nameAr": "تخطيط الاختبارات", "pattern": "test (plans?|cases?|scripts?)"}, {"name": "Network Security", "nameAr": "أمن الشبكات", "pattern": "network security|firewalls?"}, {"name": "SIEM", "nameAr": "مراقبة الأحداث الأمنية", "pattern": "\\bsiem\\b|splunk"}, {"name": "Risk Assessment", "nameAr": "تقييم المخاطر", "pattern": "risk (assessment|management|analysis)"}, {"name": "Incident Response", "nameAr": "الاستجابة للحوادث", "pattern": "incident (response|handling|management)"}, {"name": "Security Standards", "nameAr": "معايير الأمن", "pattern": "\\bnist\\b|iso ?27001|\\bsoc ?2\\b"}, {"name": "Agile & Scrum", "nameAr": "أجايل وسكرم", "pattern": "\\bagile\\b|\\bscrum\\b"}, {"name": "Product Roadmaps", "nameAr": "خارطة طريق المنتج", "pattern": "roadmap"}, {"name": "User Stories", "nameAr": "قصص المستخدم", "pattern": "user stor(y|ies)|backlog"}, {"name": "Stakeholder Management", "nameAr": "إدارة أصحاب المصلحة", "pattern": "stakeholders?"}, {"name": "UX Basics", "nameAr": "أساسيات تجربة المستخدم", "pattern": "user experience|\\bux\\b"}, {"name": "Networking", "nameAr": "الشبكات", "pattern": "tcp/?ip|\\bdns\\b|\\bdhcp\\b|\\b[lw]an\\b|routers?|switches|\\brouting\\b"}, {"name": "Windows & Microsoft 365", "nameAr": "ويندوز ومايكروسوفت 365", "pattern": "\\bwindows\\b|office ?365|microsoft ?365|\\bo365\\b|m365"}, {"name": "Active Directory", "nameAr": "إدارة حسابات المستخدمين", "pattern": "active directory|\\bentra\\b"}, {"name": "Hardware Support", "nameAr": "دعم الأجهزة", "pattern": "\\bhardware\\b|laptops?|printers?"}, {"name": "Ticketing Systems", "nameAr": "أنظمة التذاكر", "pattern": "ticket|servicenow"}, {"name": "Virtualization", "nameAr": "الأجهزة الافتراضية", "pattern": "vmware|hyper-?v|virtuali[sz]ation"}, {"name": "Backup & Recovery", "nameAr": "النسخ الاحتياطي والاستعادة", "pattern": "backups?|disaster recovery"}, {"name": "Performance Tuning", "nameAr": "تحسين أداء قواعد البيانات", "pattern": "performance tuning|query (optimi[sz]ation|tuning)|database performance"}, {"name": "Customer Service", "nameAr": "خدمة العملاء", "pattern": "customer (service|care|experience|satisfaction)"}, {"name": "Sales", "nameAr": "المبيعات", "pattern": "\\bsales\\b"}, {"name": "Negotiation", "nameAr": "التفاوض", "pattern": "negotiat"}, {"name": "CRM Software", "nameAr": "أنظمة إدارة العملاء", "pattern": "\\bcrm\\b|salesforce|hubspot"}, {"name": "Lead Generation", "nameAr": "توليد العملاء المحتملين", "pattern": "prospecting|lead generation|cold call"}, {"name": "Digital Marketing", "nameAr": "التسويق الرقمي", "pattern": "digital marketing|digital media|paid media|google ads"}, {"name": "Social Media", "nameAr": "وسائل التواصل الاجتماعي", "pattern": "social media"}, {"name": "Content Writing", "nameAr": "كتابة المحتوى", "pattern": "copywriting|content (creation|development|writing|strategy)|proofread|\\bediting\\b"}, {"name": "Brand Management", "nameAr": "إدارة العلامة التجارية", "pattern": "\\bbrand(ing)?\\b"}, {"name": "Adobe Creative Suite", "nameAr": "برامج أدوبي", "pattern": "adobe|photoshop|illustrator|indesign"}, {"name": "Figma & Prototyping", "nameAr": "فيجما والنماذج الأولية", "pattern": "\\bfigma\\b|prototyp|wirefram"}, {"name": "Typography & Layout", "nameAr": "الخطوط والتنسيق", "pattern": "typograph|\\blayouts?\\b"}, {"name": "CAD & Revit", "nameAr": "الرسم الهندسي بالحاسب", "pattern": "\\bcad\\b|autocad|\\brevit\\b|solidworks"}, {"name": "Building Codes", "nameAr": "أنظمة البناء", "pattern": "building codes?|electrical code|\\bnec\\b"}, {"name": "Technical Drawings", "nameAr": "قراءة المخططات", "pattern": "blueprints?|schematics?|technical drawings?|construction documents"}, {"name": "Root Cause Analysis", "nameAr": "تحليل الأسباب الجذرية", "pattern": "root cause"}, {"name": "Lean & Six Sigma", "nameAr": "لين وستة سيجما", "pattern": "six sigma|\\blean\\b"}, {"name": "Quality Control", "nameAr": "ضبط الجودة", "pattern": "quality (control|assurance|standards|management)"}, {"name": "Safety Standards", "nameAr": "معايير السلامة", "pattern": "\\bosha\\b|safety (standards|regulations|procedures|protocols|policies|rules)"}, {"name": "Embedded C & Firmware", "nameAr": "برمجة الأنظمة المدمجة", "pattern": "embedded|firmware|\\brtos\\b"}, {"name": "Patient Care", "nameAr": "رعاية المرضى", "pattern": "patient care|care of patients|patient safety|direct care"}, {"name": "Clinical Assessment", "nameAr": "التقييم السريري", "pattern": "assessments?\\b.{0,40}patient|patient.{0,40}assess|clinical (assessment|skills|practice|experience)"}, {"name": "Medication Management", "nameAr": "إدارة الأدوية", "pattern": "medications?"}, {"name": "CPR & Life Support", "nameAr": "الإنعاش ودعم الحياة", "pattern": "\\bcpr\\b|\\bbls\\b|\\bacls\\b|life support"}, {"name": "Medical Records", "nameAr": "السجلات الطبية", "pattern": "medical records?|\\behr\\b|\\bemr\\b|electronic health"}, {"name": "Treatment Planning", "nameAr": "خطط العلاج", "pattern": "treatment plans?|care plans?|plan of care"}, {"name": "Lab Testing", "nameAr": "الفحوصات المخبرية", "pattern": "laborator(y|ies)|specimens?"}, {"name": "Crisis Intervention", "nameAr": "التدخل في الأزمات", "pattern": "crisis"}, {"name": "Financial Reporting", "nameAr": "التقارير المالية", "pattern": "financial (reports?|reporting|statements?)"}, {"name": "Accounting Standards", "nameAr": "المعايير المحاسبية", "pattern": "\\bgaap\\b|\\bifrs\\b|accounting (standards|principles)"}, {"name": "Reconciliation", "nameAr": "التسويات المحاسبية", "pattern": "reconcil"}, {"name": "Budgeting & Forecasting", "nameAr": "الميزانيات والتوقعات", "pattern": "budget|forecast"}, {"name": "Financial Modeling", "nameAr": "النمذجة المالية", "pattern": "financial model"}, {"name": "Tax Preparation", "nameAr": "إعداد الضرائب", "pattern": "tax (returns?|preparation|compliance|planning|provision)"}, {"name": "Internal Controls", "nameAr": "الرقابة الداخلية", "pattern": "internal controls?|\\bsox\\b|sarbanes"}, {"name": "Accounting Software", "nameAr": "البرامج المحاسبية", "pattern": "quickbooks|netsuite|accounting software|\\boracle\\b"}, {"name": "Invoicing", "nameAr": "الفواتير", "pattern": "invoic|accounts payable"}, {"name": "Investment Knowledge", "nameAr": "المعرفة الاستثمارية", "pattern": "investments?|securities"}, {"name": "Recruiting", "nameAr": "التوظيف", "pattern": "recruit|talent acquisition|sourcing candidates|interviewing"}, {"name": "Employee Relations", "nameAr": "علاقات الموظفين", "pattern": "employee (relations|engagement)"}, {"name": "Labor Law", "nameAr": "أنظمة العمل", "pattern": "labor laws?|employment laws?|\\bfmla\\b"}, {"name": "HR Systems", "nameAr": "أنظمة الموارد البشرية", "pattern": "\\bhris\\b|workday|applicant tracking|\\bats\\b"}, {"name": "Project Management", "nameAr": "إدارة المشاريع", "pattern": "project management|\\bpmp\\b|manage projects"}, {"name": "Scheduling", "nameAr": "الجدولة", "pattern": "\\bscheduling\\b"}, {"name": "Team Leadership", "nameAr": "قيادة الفريق", "pattern": "\\bleadership\\b|lead(ing)? (a |the )?team|supervis(e|es|ing) "}, {"name": "Requirements Analysis", "nameAr": "تحليل المتطلبات", "pattern": "business requirements|requirements (gathering|analysis|documentation)|functional requirements"}, {"name": "Process Improvement", "nameAr": "تحسين العمليات", "pattern": "process improvement|continuous improvement"}, {"name": "Inventory Management", "nameAr": "إدارة المخزون", "pattern": "inventory"}, {"name": "Procurement", "nameAr": "المشتريات", "pattern": "procurement|purchasing|strategic sourcing"}, {"name": "Vendor Management", "nameAr": "إدارة الموردين", "pattern": "vendors?\\b|suppliers?"}, {"name": "Forklift Operation", "nameAr": "تشغيل الرافعة الشوكية", "pattern": "forklift|pallet jack"}, {"name": "Shipping & Receiving", "nameAr": "الشحن والاستلام", "pattern": "shipping|receiving"}, {"name": "Driving License", "nameAr": "رخصة القيادة", "pattern": "driver['’]?s licen[sc]e|\\bcdl\\b|driving record"}, {"name": "Lesson Planning", "nameAr": "تخطيط الدروس", "pattern": "lesson plan|curriculum"}, {"name": "Classroom Management", "nameAr": "إدارة الصف", "pattern": "classroom"}, {"name": "Student Assessment", "nameAr": "تقييم الطلاب", "pattern": "student (progress|learning|achievement|performance|assessment)"}, {"name": "Research", "nameAr": "البحث", "pattern": "\\bresearch\\b|publications?"}, {"name": "Training Delivery", "nameAr": "تقديم التدريب", "pattern": "training (programs?|materials|sessions|delivery)|facilitat"}, {"name": "E-learning Tools", "nameAr": "أدوات التعليم الإلكتروني", "pattern": "e-?learning|\\blms\\b|articulate|learning management"}, {"name": "Legal Research", "nameAr": "البحث القانوني", "pattern": "legal research"}, {"name": "Legal Drafting", "nameAr": "الصياغة القانونية", "pattern": "pleadings|\\bbriefs\\b|legal documents|draft(ing)? .{0,30}(contracts|agreements|motions|documents)"}, {"name": "Litigation", "nameAr": "التقاضي", "pattern": "litigation|\\btrials?\\b|discovery"}, {"name": "Microsoft Office", "nameAr": "برامج مايكروسوفت أوفيس", "pattern": "microsoft office|ms office|\\boutlook\\b|powerpoint"}, {"name": "Calendar & Travel", "nameAr": "تنسيق المواعيد والسفر", "pattern": "calendars?|travel arrangements"}, {"name": "Front Desk", "nameAr": "الاستقبال والهاتف", "pattern": "phone calls|answer(ing)? (the )?(phones?|calls)|front desk|greet"}, {"name": "Food Safety", "nameAr": "سلامة الغذاء", "pattern": "food safety|sanitation|servsafe|food handl"}, {"name": "Food Preparation", "nameAr": "تحضير الطعام", "pattern": "food prep|prepar\\w+ .{0,20}(food|meals|ingredients)|recipes?|\\bculinary\\b"}, {"name": "Menu & Cost Control", "nameAr": "قائمة الطعام والتكلفة", "pattern": "\\bmenus?\\b|food costs?|labor costs?|cost control"}, {"name": "Cash Handling", "nameAr": "التعامل النقدي", "pattern": "\\bcash\\b|point of sale|\\bpos\\b"}, {"name": "Merchandising", "nameAr": "عرض المنتجات", "pattern": "merchandis"}, {"name": "Troubleshooting", "nameAr": "تشخيص الأعطال", "pattern": "troubleshoot"}, {"name": "Diagnosis", "nameAr": "التشخيص", "pattern": "\\bdiagnos\\w+"}, {"name": "Preventive Maintenance", "nameAr": "الصيانة الوقائية", "pattern": "prevent(at)?ive maintenance"}, {"name": "Electrical Systems", "nameAr": "الأنظمة الكهربائية", "pattern": "electrical (systems?|work|wiring|components|equipment)|wiring"}, {"name": "Mechanical Systems", "nameAr": "الأنظمة الميكانيكية", "pattern": "hydraulics?|pneumatics?|mechanical (systems?|equipment|repairs?)"}, {"name": "HVAC Systems", "nameAr": "أنظمة التكييف", "pattern": "\\bhvac\\b|refrigerat"}, {"name": "Plumbing", "nameAr": "السباكة", "pattern": "plumbing"}, {"name": "Welding", "nameAr": "اللحام", "pattern": "\\bweld"}, {"name": "CNC & Machining", "nameAr": "تشغيل آلات CNC", "pattern": "\\bcnc\\b|lathes?|machining"}, {"name": "Precision Measurement", "nameAr": "القياس الدقيق", "pattern": "calipers|micrometers?|measuring (tools|instruments)"}, {"name": "Hand & Power Tools", "nameAr": "العدد اليدوية والكهربائية", "pattern": "(hand|power) tools"}, {"name": "Cleaning & Sanitizing", "nameAr": "التنظيف والتعقيم", "pattern": "\\bclean(ing|s)?\\b|saniti[sz]|\\bmop|vacuum"}, {"name": "Patrol & Surveillance", "nameAr": "الدوريات والمراقبة", "pattern": "patrol|surveillance|\\bcctv\\b|access control"}, {"name": "Incident Reporting", "nameAr": "كتابة تقارير الحوادث", "pattern": "incident reports?|reports? (of )?(incidents|irregularities)|write reports"}, {"name": "Dental Care", "nameAr": "العناية بالأسنان", "pattern": "chairside|dental (procedures?|care|instruments|hygiene|radiograph|x-?ray)|oral (health|hygiene)"}, {"name": "Medical Imaging", "nameAr": "التصوير الطبي", "pattern": "imaging|radiograph|x-?rays?|\\bmri\\b|\\bct\\b|ultrasound"}, {"name": "Large Language Models", "nameAr": "النماذج اللغوية الكبيرة", "pattern": "\\bllms?\\b|large language models?|\\bgpt\\b|openai|hugging ?face|langchain"}, {"name": "AI Agents", "nameAr": "وكلاء الذكاء الاصطناعي", "pattern": "\\bai agents?\\b|\\bagentic\\b|multi-?agent|langgraph"}, {"name": "RAG & Model Evaluation", "nameAr": "ربط النماذج بالبيانات وتقييمها", "pattern": "\\brag\\b|retrieval.augmented|vector (database|store|search)|\\bevals?\\b|model evaluation"}, {"name": "No-code Automation", "nameAr": "الأتمتة دون برمجة", "pattern": "no-?code|low-?code|zapier|\\bn8n\\b|power automate"}, {"name": "Change Management", "nameAr": "إدارة التغيير", "pattern": "change management|user adoption|upskilling"}, {"name": "Prompt Engineering", "nameAr": "هندسة الأوامر", "pattern": "\\bprompt(s|ing)?\\b( (engineering|design|writing))?"}];
 const JOB_MARKET_DATABASE = [
+ {
+  "id": "ai-engineer",
+  "title": "AI Engineer",
+  "titleAr": "مهندس ذكاء اصطناعي",
+  "category": "Artificial Intelligence",
+  "categoryAr": "الذكاء الاصطناعي",
+  "requiredExperience": 5.0,
+  "minDegree": "any",
+  "licensed": false,
+  "postings": 802,
+  "experiencePostings": 487,
+  "coreSkills": [
+   {
+    "name": "Large Language Models",
+    "nameAr": "النماذج اللغوية الكبيرة",
+    "requiredLevel": 4,
+    "weight": 1.3,
+    "demandPct": 91,
+    "learningWeeks": 1.5
+   },
+   {
+    "name": "Python",
+    "nameAr": "بايثون",
+    "requiredLevel": 4,
+    "weight": 1.21,
+    "demandPct": 78,
+    "learningWeeks": 1.5
+   },
+   {
+    "name": "AI Agents",
+    "nameAr": "وكلاء الذكاء الاصطناعي",
+    "requiredLevel": 4,
+    "weight": 1.15,
+    "demandPct": 69,
+    "learningWeeks": 2
+   },
+   {
+    "name": "RAG & Model Evaluation",
+    "nameAr": "ربط النماذج بالبيانات وتقييمها",
+    "requiredLevel": 4,
+    "weight": 1.14,
+    "demandPct": 67,
+    "learningWeeks": 2
+   },
+   {
+    "name": "Stakeholder Management",
+    "nameAr": "إدارة أصحاب المصلحة",
+    "requiredLevel": 4,
+    "weight": 1.1,
+    "demandPct": 60,
+    "learningWeeks": 1
+   },
+   {
+    "name": "Prompt Engineering",
+    "nameAr": "هندسة الأوامر",
+    "requiredLevel": 4,
+    "weight": 1.02,
+    "demandPct": 49,
+    "learningWeeks": 0.5
+   }
+  ],
+  "marketDemand": "New role",
+  "marketDemandAr": "وظيفة ناشئة",
+  "year": 2026,
+  "byPrompting": false
+ },
+ {
+  "id": "forward-deployed-engineer",
+  "title": "Forward Deployed Engineer (FDE)",
+  "titleAr": "مهندس حلول ميداني (FDE)",
+  "category": "Artificial Intelligence",
+  "categoryAr": "الذكاء الاصطناعي",
+  "requiredExperience": 5.0,
+  "minDegree": "any",
+  "licensed": false,
+  "postings": 259,
+  "experiencePostings": 154,
+  "coreSkills": [
+   {
+    "name": "Large Language Models",
+    "nameAr": "النماذج اللغوية الكبيرة",
+    "requiredLevel": 4,
+    "weight": 1.3,
+    "demandPct": 79,
+    "learningWeeks": 1.5
+   },
+   {
+    "name": "AI Agents",
+    "nameAr": "وكلاء الذكاء الاصطناعي",
+    "requiredLevel": 4,
+    "weight": 1.23,
+    "demandPct": 70,
+    "learningWeeks": 2
+   },
+   {
+    "name": "Stakeholder Management",
+    "nameAr": "إدارة أصحاب المصلحة",
+    "requiredLevel": 4,
+    "weight": 1.2,
+    "demandPct": 66,
+    "learningWeeks": 1
+   },
+   {
+    "name": "Python",
+    "nameAr": "بايثون",
+    "requiredLevel": 4,
+    "weight": 1.17,
+    "demandPct": 62,
+    "learningWeeks": 1.5
+   },
+   {
+    "name": "Change Management",
+    "nameAr": "إدارة التغيير",
+    "requiredLevel": 4,
+    "weight": 1.04,
+    "demandPct": 44,
+    "learningWeeks": 1.5
+   },
+   {
+    "name": "RAG & Model Evaluation",
+    "nameAr": "ربط النماذج بالبيانات وتقييمها",
+    "requiredLevel": 4,
+    "weight": 1.02,
+    "demandPct": 42,
+    "learningWeeks": 2
+   }
+  ],
+  "marketDemand": "New role",
+  "marketDemandAr": "وظيفة ناشئة",
+  "year": 2026,
+  "byPrompting": false
+ },
+ {
+  "id": "ai-consultant",
+  "title": "AI Consultant",
+  "titleAr": "مستشار ذكاء اصطناعي",
+  "category": "Artificial Intelligence",
+  "categoryAr": "الذكاء الاصطناعي",
+  "requiredExperience": 5.0,
+  "minDegree": "any",
+  "licensed": false,
+  "postings": 259,
+  "experiencePostings": 155,
+  "coreSkills": [
+   {
+    "name": "Stakeholder Management",
+    "nameAr": "إدارة أصحاب المصلحة",
+    "requiredLevel": 4,
+    "weight": 1.3,
+    "demandPct": 83,
+    "learningWeeks": 1
+   },
+   {
+    "name": "Large Language Models",
+    "nameAr": "النماذج اللغوية الكبيرة",
+    "requiredLevel": 4,
+    "weight": 1.18,
+    "demandPct": 66,
+    "learningWeeks": 1.5
+   },
+   {
+    "name": "Change Management",
+    "nameAr": "إدارة التغيير",
+    "requiredLevel": 4,
+    "weight": 1.07,
+    "demandPct": 52,
+    "learningWeeks": 1.5
+   },
+   {
+    "name": "AI Agents",
+    "nameAr": "وكلاء الذكاء الاصطناعي",
+    "requiredLevel": 4,
+    "weight": 1.05,
+    "demandPct": 48,
+    "learningWeeks": 2
+   },
+   {
+    "name": "Python",
+    "nameAr": "بايثون",
+    "requiredLevel": 3,
+    "weight": 0.94,
+    "demandPct": 33,
+    "learningWeeks": 1.5
+   },
+   {
+    "name": "Prompt Engineering",
+    "nameAr": "هندسة الأوامر",
+    "requiredLevel": 3,
+    "weight": 0.88,
+    "demandPct": 25,
+    "learningWeeks": 0.5
+   }
+  ],
+  "marketDemand": "New role",
+  "marketDemandAr": "وظيفة ناشئة",
+  "year": 2026,
+  "byPrompting": false
+ },
+ {
+  "id": "prompt-engineer",
+  "title": "Prompt Engineer",
+  "titleAr": "مهندس أوامر الذكاء الاصطناعي",
+  "category": "Artificial Intelligence",
+  "categoryAr": "الذكاء الاصطناعي",
+  "requiredExperience": 5.0,
+  "minDegree": "any",
+  "licensed": false,
+  "postings": 1390,
+  "experiencePostings": 905,
+  "coreSkills": [
+   {
+    "name": "Prompt Engineering",
+    "nameAr": "هندسة الأوامر",
+    "requiredLevel": 4,
+    "weight": 1.3,
+    "demandPct": 100,
+    "learningWeeks": 0.5
+   },
+   {
+    "name": "Large Language Models",
+    "nameAr": "النماذج اللغوية الكبيرة",
+    "requiredLevel": 4,
+    "weight": 1.28,
+    "demandPct": 96,
+    "learningWeeks": 1.5
+   },
+   {
+    "name": "AI Agents",
+    "nameAr": "وكلاء الذكاء الاصطناعي",
+    "requiredLevel": 4,
+    "weight": 1.14,
+    "demandPct": 73,
+    "learningWeeks": 2
+   },
+   {
+    "name": "Stakeholder Management",
+    "nameAr": "إدارة أصحاب المصلحة",
+    "requiredLevel": 4,
+    "weight": 1.1,
+    "demandPct": 66,
+    "learningWeeks": 1
+   },
+   {
+    "name": "RAG & Model Evaluation",
+    "nameAr": "ربط النماذج بالبيانات وتقييمها",
+    "requiredLevel": 4,
+    "weight": 1.09,
+    "demandPct": 65,
+    "learningWeeks": 2
+   },
+   {
+    "name": "Python",
+    "nameAr": "بايثون",
+    "requiredLevel": 4,
+    "weight": 1.07,
+    "demandPct": 62,
+    "learningWeeks": 1.5
+   }
+  ],
+  "marketDemand": "New role",
+  "marketDemandAr": "وظيفة ناشئة",
+  "year": 2026,
+  "byPrompting": true
+ },
  {
   "id": "ml-engineer",
   "title": "Machine Learning Engineer",
@@ -12,10 +276,7 @@ const JOB_MARKET_DATABASE = [
   "requiredExperience": 4.0,
   "minDegree": "bachelor",
   "licensed": false,
-  "salaryLow": 165000,
-  "salaryHigh": 225000,
   "postings": 139,
-  "salaryPostings": 53,
   "experiencePostings": 71,
   "coreSkills": [
    {
@@ -79,10 +340,7 @@ const JOB_MARKET_DATABASE = [
   "requiredExperience": 3.0,
   "minDegree": "bachelor",
   "licensed": false,
-  "salaryLow": 120000,
-  "salaryHigh": 185000,
   "postings": 250,
-  "salaryPostings": 93,
   "experiencePostings": 148,
   "coreSkills": [
    {
@@ -146,10 +404,7 @@ const JOB_MARKET_DATABASE = [
   "requiredExperience": 3.0,
   "minDegree": "bachelor",
   "licensed": false,
-  "salaryLow": 83000,
-  "salaryHigh": 125000,
   "postings": 329,
-  "salaryPostings": 125,
   "experiencePostings": 162,
   "coreSkills": [
    {
@@ -213,10 +468,7 @@ const JOB_MARKET_DATABASE = [
   "requiredExperience": 4.0,
   "minDegree": "bachelor",
   "licensed": false,
-  "salaryLow": 125000,
-  "salaryHigh": 165000,
   "postings": 367,
-  "salaryPostings": 112,
   "experiencePostings": 224,
   "coreSkills": [
    {
@@ -280,10 +532,7 @@ const JOB_MARKET_DATABASE = [
   "requiredExperience": 4.0,
   "minDegree": "bachelor",
   "licensed": false,
-  "salaryLow": 100000,
-  "salaryHigh": 137000,
   "postings": 193,
-  "salaryPostings": 64,
   "experiencePostings": 107,
   "coreSkills": [
    {
@@ -347,10 +596,7 @@ const JOB_MARKET_DATABASE = [
   "requiredExperience": 4.0,
   "minDegree": "any",
   "licensed": false,
-  "salaryLow": 110000,
-  "salaryHigh": 161000,
   "postings": 194,
-  "salaryPostings": 49,
   "experiencePostings": 97,
   "coreSkills": [
    {
@@ -414,10 +660,7 @@ const JOB_MARKET_DATABASE = [
   "requiredExperience": 5.0,
   "minDegree": "any",
   "licensed": false,
-  "salaryLow": 125000,
-  "salaryHigh": 160000,
   "postings": 459,
-  "salaryPostings": 113,
   "experiencePostings": 263,
   "coreSkills": [
    {
@@ -481,10 +724,7 @@ const JOB_MARKET_DATABASE = [
   "requiredExperience": 4.0,
   "minDegree": "bachelor",
   "licensed": false,
-  "salaryLow": 123000,
-  "salaryHigh": 161000,
   "postings": 334,
-  "salaryPostings": 105,
   "experiencePostings": 210,
   "coreSkills": [
    {
@@ -548,10 +788,7 @@ const JOB_MARKET_DATABASE = [
   "requiredExperience": 5.0,
   "minDegree": "bachelor",
   "licensed": false,
-  "salaryLow": 115000,
-  "salaryHigh": 169000,
   "postings": 112,
-  "salaryPostings": 20,
   "experiencePostings": 58,
   "coreSkills": [
    {
@@ -615,10 +852,7 @@ const JOB_MARKET_DATABASE = [
   "requiredExperience": 5.0,
   "minDegree": "bachelor",
   "licensed": false,
-  "salaryLow": 92000,
-  "salaryHigh": 128000,
   "postings": 140,
-  "salaryPostings": 43,
   "experiencePostings": 84,
   "coreSkills": [
    {
@@ -682,10 +916,7 @@ const JOB_MARKET_DATABASE = [
   "requiredExperience": 5.0,
   "minDegree": "bachelor",
   "licensed": false,
-  "salaryLow": 125000,
-  "salaryHigh": 175000,
   "postings": 359,
-  "salaryPostings": 100,
   "experiencePostings": 191,
   "coreSkills": [
    {
@@ -749,10 +980,7 @@ const JOB_MARKET_DATABASE = [
   "requiredExperience": 5.0,
   "minDegree": "bachelor",
   "licensed": false,
-  "salaryLow": 126000,
-  "salaryHigh": 166000,
   "postings": 343,
-  "salaryPostings": 98,
   "experiencePostings": 209,
   "coreSkills": [
    {
@@ -816,10 +1044,7 @@ const JOB_MARKET_DATABASE = [
   "requiredExperience": 4.0,
   "minDegree": "bachelor",
   "licensed": false,
-  "salaryLow": 110000,
-  "salaryHigh": 170000,
   "postings": 487,
-  "salaryPostings": 180,
   "experiencePostings": 306,
   "coreSkills": [
    {
@@ -883,10 +1108,7 @@ const JOB_MARKET_DATABASE = [
   "requiredExperience": 5.0,
   "minDegree": "bachelor",
   "licensed": false,
-  "salaryLow": 121000,
-  "salaryHigh": 166000,
   "postings": 200,
-  "salaryPostings": 59,
   "experiencePostings": 131,
   "coreSkills": [
    {
@@ -950,10 +1172,7 @@ const JOB_MARKET_DATABASE = [
   "requiredExperience": 5.0,
   "minDegree": "bachelor",
   "licensed": false,
-  "salaryLow": 104000,
-  "salaryHigh": 165000,
   "postings": 185,
-  "salaryPostings": 71,
   "experiencePostings": 114,
   "coreSkills": [
    {
@@ -1017,10 +1236,7 @@ const JOB_MARKET_DATABASE = [
   "requiredExperience": 3.0,
   "minDegree": "bachelor",
   "licensed": false,
-  "salaryLow": 58000,
-  "salaryHigh": 84000,
   "postings": 127,
-  "salaryPostings": 45,
   "experiencePostings": 78,
   "coreSkills": [
    {
@@ -1084,10 +1300,7 @@ const JOB_MARKET_DATABASE = [
   "requiredExperience": 3.0,
   "minDegree": "bachelor",
   "licensed": false,
-  "salaryLow": 53000,
-  "salaryHigh": 94000,
   "postings": 56,
-  "salaryPostings": 15,
   "experiencePostings": 34,
   "coreSkills": [
    {
@@ -1151,10 +1364,7 @@ const JOB_MARKET_DATABASE = [
   "requiredExperience": 5.5,
   "minDegree": "bachelor",
   "licensed": true,
-  "salaryLow": 89000,
-  "salaryHigh": 116000,
   "postings": 67,
-  "salaryPostings": 24,
   "experiencePostings": 44,
   "coreSkills": [
    {
@@ -1218,10 +1428,7 @@ const JOB_MARKET_DATABASE = [
   "requiredExperience": 5.0,
   "minDegree": "bachelor",
   "licensed": false,
-  "salaryLow": 84000,
-  "salaryHigh": 135000,
   "postings": 288,
-  "salaryPostings": 85,
   "experiencePostings": 179,
   "coreSkills": [
    {
@@ -1285,10 +1492,7 @@ const JOB_MARKET_DATABASE = [
   "requiredExperience": 5.0,
   "minDegree": "bachelor",
   "licensed": false,
-  "salaryLow": 91000,
-  "salaryHigh": 139000,
   "postings": 364,
-  "salaryPostings": 123,
   "experiencePostings": 214,
   "coreSkills": [
    {
@@ -1352,10 +1556,7 @@ const JOB_MARKET_DATABASE = [
   "requiredExperience": 5.0,
   "minDegree": "bachelor",
   "licensed": false,
-  "salaryLow": 83000,
-  "salaryHigh": 122000,
   "postings": 271,
-  "salaryPostings": 90,
   "experiencePostings": 171,
   "coreSkills": [
    {
@@ -1419,10 +1620,7 @@ const JOB_MARKET_DATABASE = [
   "requiredExperience": 3.0,
   "minDegree": "bachelor",
   "licensed": false,
-  "salaryLow": 88000,
-  "salaryHigh": 120000,
   "postings": 453,
-  "salaryPostings": 143,
   "experiencePostings": 253,
   "coreSkills": [
    {
@@ -1486,10 +1684,7 @@ const JOB_MARKET_DATABASE = [
   "requiredExperience": 3.0,
   "minDegree": "bachelor",
   "licensed": false,
-  "salaryLow": 80000,
-  "salaryHigh": 118000,
   "postings": 255,
-  "salaryPostings": 84,
   "experiencePostings": 157,
   "coreSkills": [
    {
@@ -1553,10 +1748,7 @@ const JOB_MARKET_DATABASE = [
   "requiredExperience": 5.0,
   "minDegree": "bachelor",
   "licensed": false,
-  "salaryLow": 115000,
-  "salaryHigh": 165000,
   "postings": 133,
-  "salaryPostings": 37,
   "experiencePostings": 70,
   "coreSkills": [
    {
@@ -1620,10 +1812,7 @@ const JOB_MARKET_DATABASE = [
   "requiredExperience": 1.0,
   "minDegree": "any",
   "licensed": true,
-  "salaryLow": 87000,
-  "salaryHigh": 120000,
   "postings": 3887,
-  "salaryPostings": 790,
   "experiencePostings": 1185,
   "coreSkills": [
    {
@@ -1687,10 +1876,7 @@ const JOB_MARKET_DATABASE = [
   "requiredExperience": 1.0,
   "minDegree": "high-school",
   "licensed": false,
-  "salaryLow": 45000,
-  "salaryHigh": 53000,
   "postings": 538,
-  "salaryPostings": 97,
   "experiencePostings": 160,
   "coreSkills": [
    {
@@ -1754,10 +1940,7 @@ const JOB_MARKET_DATABASE = [
   "requiredExperience": 1.0,
   "minDegree": "phd",
   "licensed": true,
-  "salaryLow": 127000,
-  "salaryHigh": 143000,
   "postings": 142,
-  "salaryPostings": 35,
   "experiencePostings": 39,
   "coreSkills": [
    {
@@ -1821,10 +2004,7 @@ const JOB_MARKET_DATABASE = [
   "requiredExperience": 1.0,
   "minDegree": "high-school",
   "licensed": true,
-  "salaryLow": 38000,
-  "salaryHigh": 49000,
   "postings": 183,
-  "salaryPostings": 38,
   "experiencePostings": 38,
   "coreSkills": [
    {
@@ -1888,10 +2068,7 @@ const JOB_MARKET_DATABASE = [
   "requiredExperience": 1.0,
   "minDegree": "any",
   "licensed": true,
-  "salaryLow": 87000,
-  "salaryHigh": 125000,
   "postings": 477,
-  "salaryPostings": 113,
   "experiencePostings": 56,
   "coreSkills": [
    {
@@ -1955,10 +2132,7 @@ const JOB_MARKET_DATABASE = [
   "requiredExperience": 3.0,
   "minDegree": "any",
   "licensed": true,
-  "salaryLow": 212000,
-  "salaryHigh": 310000,
   "postings": 432,
-  "salaryPostings": 101,
   "experiencePostings": 43,
   "coreSkills": [
    {
@@ -2022,10 +2196,7 @@ const JOB_MARKET_DATABASE = [
   "requiredExperience": 1.0,
   "minDegree": "bachelor",
   "licensed": false,
-  "salaryLow": 48000,
-  "salaryHigh": 88000,
   "postings": 298,
-  "salaryPostings": 90,
   "experiencePostings": 82,
   "coreSkills": [
    {
@@ -2089,10 +2260,7 @@ const JOB_MARKET_DATABASE = [
   "requiredExperience": 2.0,
   "minDegree": "bachelor",
   "licensed": true,
-  "salaryLow": 54000,
-  "salaryHigh": 128000,
   "postings": 706,
-  "salaryPostings": 232,
   "experiencePostings": 192,
   "coreSkills": [
    {
@@ -2156,10 +2324,7 @@ const JOB_MARKET_DATABASE = [
   "requiredExperience": 3.0,
   "minDegree": "bachelor",
   "licensed": false,
-  "salaryLow": 68000,
-  "salaryHigh": 92000,
   "postings": 1242,
-  "salaryPostings": 622,
   "experiencePostings": 755,
   "coreSkills": [
    {
@@ -2223,10 +2388,7 @@ const JOB_MARKET_DATABASE = [
   "requiredExperience": 3.0,
   "minDegree": "bachelor",
   "licensed": false,
-  "salaryLow": 82000,
-  "salaryHigh": 110000,
   "postings": 351,
-  "salaryPostings": 132,
   "experiencePostings": 228,
   "coreSkills": [
    {
@@ -2290,10 +2452,7 @@ const JOB_MARKET_DATABASE = [
   "requiredExperience": 3.0,
   "minDegree": "bachelor",
   "licensed": false,
-  "salaryLow": 74000,
-  "salaryHigh": 112000,
   "postings": 236,
-  "salaryPostings": 86,
   "experiencePostings": 119,
   "coreSkills": [
    {
@@ -2357,10 +2516,7 @@ const JOB_MARKET_DATABASE = [
   "requiredExperience": 4.0,
   "minDegree": "bachelor",
   "licensed": false,
-  "salaryLow": 90000,
-  "salaryHigh": 150000,
   "postings": 461,
-  "salaryPostings": 223,
   "experiencePostings": 271,
   "coreSkills": [
    {
@@ -2424,10 +2580,7 @@ const JOB_MARKET_DATABASE = [
   "requiredExperience": 2.0,
   "minDegree": "bachelor",
   "licensed": false,
-  "salaryLow": 49000,
-  "salaryHigh": 65000,
   "postings": 447,
-  "salaryPostings": 217,
   "experiencePostings": 236,
   "coreSkills": [
    {
@@ -2491,10 +2644,7 @@ const JOB_MARKET_DATABASE = [
   "requiredExperience": 3.0,
   "minDegree": "bachelor",
   "licensed": false,
-  "salaryLow": 68000,
-  "salaryHigh": 120000,
   "postings": 237,
-  "salaryPostings": 75,
   "experiencePostings": 93,
   "coreSkills": [
    {
@@ -2558,10 +2708,7 @@ const JOB_MARKET_DATABASE = [
   "requiredExperience": 4.0,
   "minDegree": "bachelor",
   "licensed": false,
-  "salaryLow": 84000,
-  "salaryHigh": 132000,
   "postings": 350,
-  "salaryPostings": 148,
   "experiencePostings": 234,
   "coreSkills": [
    {
@@ -2625,10 +2772,7 @@ const JOB_MARKET_DATABASE = [
   "requiredExperience": 2.0,
   "minDegree": "bachelor",
   "licensed": false,
-  "salaryLow": 55000,
-  "salaryHigh": 93000,
   "postings": 371,
-  "salaryPostings": 131,
   "experiencePostings": 181,
   "coreSkills": [
    {
@@ -2692,10 +2836,7 @@ const JOB_MARKET_DATABASE = [
   "requiredExperience": 3.0,
   "minDegree": "any",
   "licensed": false,
-  "salaryLow": 52000,
-  "salaryHigh": 88000,
   "postings": 135,
-  "salaryPostings": 43,
   "experiencePostings": 68,
   "coreSkills": [
    {
@@ -2759,10 +2900,7 @@ const JOB_MARKET_DATABASE = [
   "requiredExperience": 3.0,
   "minDegree": "bachelor",
   "licensed": false,
-  "salaryLow": 67000,
-  "salaryHigh": 119000,
   "postings": 345,
-  "salaryPostings": 126,
   "experiencePostings": 178,
   "coreSkills": [
    {
@@ -2826,10 +2964,7 @@ const JOB_MARKET_DATABASE = [
   "requiredExperience": 2.0,
   "minDegree": "any",
   "licensed": false,
-  "salaryLow": 39000,
-  "salaryHigh": 85000,
   "postings": 2679,
-  "salaryPostings": 718,
   "experiencePostings": 736,
   "coreSkills": [
    {
@@ -2893,10 +3028,7 @@ const JOB_MARKET_DATABASE = [
   "requiredExperience": 3.0,
   "minDegree": "bachelor",
   "licensed": false,
-  "salaryLow": 65000,
-  "salaryHigh": 120000,
   "postings": 1606,
-  "salaryPostings": 554,
   "experiencePostings": 819,
   "coreSkills": [
    {
@@ -2960,10 +3092,7 @@ const JOB_MARKET_DATABASE = [
   "requiredExperience": 1.5,
   "minDegree": "high-school",
   "licensed": false,
-  "salaryLow": 35000,
-  "salaryHigh": 48000,
   "postings": 1134,
-  "salaryPostings": 336,
   "experiencePostings": 280,
   "coreSkills": [
    {
@@ -3027,10 +3156,7 @@ const JOB_MARKET_DATABASE = [
   "requiredExperience": 5.0,
   "minDegree": "bachelor",
   "licensed": false,
-  "salaryLow": 69000,
-  "salaryHigh": 150000,
   "postings": 717,
-  "salaryPostings": 244,
   "experiencePostings": 356,
   "coreSkills": [
    {
@@ -3094,10 +3220,7 @@ const JOB_MARKET_DATABASE = [
   "requiredExperience": 3.0,
   "minDegree": "bachelor",
   "licensed": false,
-  "salaryLow": 55000,
-  "salaryHigh": 105000,
   "postings": 1079,
-  "salaryPostings": 417,
   "experiencePostings": 558,
   "coreSkills": [
    {
@@ -3161,10 +3284,7 @@ const JOB_MARKET_DATABASE = [
   "requiredExperience": 2.0,
   "minDegree": "bachelor",
   "licensed": false,
-  "salaryLow": 55000,
-  "salaryHigh": 100000,
   "postings": 362,
-  "salaryPostings": 118,
   "experiencePostings": 169,
   "coreSkills": [
    {
@@ -3228,10 +3348,7 @@ const JOB_MARKET_DATABASE = [
   "requiredExperience": 5.0,
   "minDegree": "bachelor",
   "licensed": false,
-  "salaryLow": 94000,
-  "salaryHigh": 135000,
   "postings": 1819,
-  "salaryPostings": 606,
   "experiencePostings": 1028,
   "coreSkills": [
    {
@@ -3295,10 +3412,7 @@ const JOB_MARKET_DATABASE = [
   "requiredExperience": 4.0,
   "minDegree": "bachelor",
   "licensed": false,
-  "salaryLow": 86000,
-  "salaryHigh": 130000,
   "postings": 557,
-  "salaryPostings": 151,
   "experiencePostings": 291,
   "coreSkills": [
    {
@@ -3362,10 +3476,7 @@ const JOB_MARKET_DATABASE = [
   "requiredExperience": 4.0,
   "minDegree": "bachelor",
   "licensed": false,
-  "salaryLow": 73000,
-  "salaryHigh": 128000,
   "postings": 427,
-  "salaryPostings": 158,
   "experiencePostings": 238,
   "coreSkills": [
    {
@@ -3429,10 +3540,7 @@ const JOB_MARKET_DATABASE = [
   "requiredExperience": 3.0,
   "minDegree": "bachelor",
   "licensed": false,
-  "salaryLow": 64000,
-  "salaryHigh": 113000,
   "postings": 966,
-  "salaryPostings": 316,
   "experiencePostings": 522,
   "coreSkills": [
    {
@@ -3496,10 +3604,7 @@ const JOB_MARKET_DATABASE = [
   "requiredExperience": 2.0,
   "minDegree": "high-school",
   "licensed": false,
-  "salaryLow": 37000,
-  "salaryHigh": 46000,
   "postings": 1034,
-  "salaryPostings": 383,
   "experiencePostings": 190,
   "coreSkills": [
    {
@@ -3563,10 +3668,7 @@ const JOB_MARKET_DATABASE = [
   "requiredExperience": 1.0,
   "minDegree": "high-school",
   "licensed": true,
-  "salaryLow": 41000,
-  "salaryHigh": 63000,
   "postings": 1002,
-  "salaryPostings": 275,
   "experiencePostings": 187,
   "coreSkills": [
    {
@@ -3630,10 +3732,7 @@ const JOB_MARKET_DATABASE = [
   "requiredExperience": 1.0,
   "minDegree": "bachelor",
   "licensed": true,
-  "salaryLow": 49000,
-  "salaryHigh": 77000,
   "postings": 655,
-  "salaryPostings": 173,
   "experiencePostings": 101,
   "coreSkills": [
    {
@@ -3697,10 +3796,7 @@ const JOB_MARKET_DATABASE = [
   "requiredExperience": 2.0,
   "minDegree": "phd",
   "licensed": false,
-  "salaryLow": 57000,
-  "salaryHigh": 107000,
   "postings": 101,
-  "salaryPostings": 17,
   "experiencePostings": 15,
   "coreSkills": [
    {
@@ -3764,10 +3860,7 @@ const JOB_MARKET_DATABASE = [
   "requiredExperience": 3.0,
   "minDegree": "bachelor",
   "licensed": false,
-  "salaryLow": 78000,
-  "salaryHigh": 146000,
   "postings": 178,
-  "salaryPostings": 59,
   "experiencePostings": 101,
   "coreSkills": [
    {
@@ -3831,10 +3924,7 @@ const JOB_MARKET_DATABASE = [
   "requiredExperience": 3.0,
   "minDegree": "any",
   "licensed": true,
-  "salaryLow": 122000,
-  "salaryHigh": 193000,
   "postings": 885,
-  "salaryPostings": 409,
   "experiencePostings": 488,
   "coreSkills": [
    {
@@ -3898,10 +3988,7 @@ const JOB_MARKET_DATABASE = [
   "requiredExperience": 3.0,
   "minDegree": "bachelor",
   "licensed": false,
-  "salaryLow": 60000,
-  "salaryHigh": 85000,
   "postings": 405,
-  "salaryPostings": 210,
   "experiencePostings": 227,
   "coreSkills": [
    {
@@ -3965,10 +4052,7 @@ const JOB_MARKET_DATABASE = [
   "requiredExperience": 4.5,
   "minDegree": "bachelor",
   "licensed": false,
-  "salaryLow": 70000,
-  "salaryHigh": 105000,
   "postings": 348,
-  "salaryPostings": 170,
   "experiencePostings": 188,
   "coreSkills": [
    {
@@ -4032,10 +4116,7 @@ const JOB_MARKET_DATABASE = [
   "requiredExperience": 2.0,
   "minDegree": "high-school",
   "licensed": false,
-  "salaryLow": 42000,
-  "salaryHigh": 63000,
   "postings": 1210,
-  "salaryPostings": 438,
   "experiencePostings": 373,
   "coreSkills": [
    {
@@ -4099,10 +4180,7 @@ const JOB_MARKET_DATABASE = [
   "requiredExperience": 2.0,
   "minDegree": "high-school",
   "licensed": false,
-  "salaryLow": 55000,
-  "salaryHigh": 80000,
   "postings": 134,
-  "salaryPostings": 44,
   "experiencePostings": 74,
   "coreSkills": [
    {
@@ -4166,10 +4244,7 @@ const JOB_MARKET_DATABASE = [
   "requiredExperience": 2.0,
   "minDegree": "any",
   "licensed": false,
-  "salaryLow": 38000,
-  "salaryHigh": 70000,
   "postings": 480,
-  "salaryPostings": 126,
   "experiencePostings": 144,
   "coreSkills": [
    {
@@ -4233,10 +4308,7 @@ const JOB_MARKET_DATABASE = [
   "requiredExperience": 2.0,
   "minDegree": "high-school",
   "licensed": false,
-  "salaryLow": 45000,
-  "salaryHigh": 74000,
   "postings": 692,
-  "salaryPostings": 157,
   "experiencePostings": 309,
   "coreSkills": [
    {
@@ -4300,10 +4372,7 @@ const JOB_MARKET_DATABASE = [
   "requiredExperience": 3.0,
   "minDegree": "high-school",
   "licensed": true,
-  "salaryLow": 61000,
-  "salaryHigh": 83000,
   "postings": 145,
-  "salaryPostings": 44,
   "experiencePostings": 53,
   "coreSkills": [
    {
@@ -4367,10 +4436,7 @@ const JOB_MARKET_DATABASE = [
   "requiredExperience": 2.0,
   "minDegree": "high-school",
   "licensed": false,
-  "salaryLow": 52000,
-  "salaryHigh": 69000,
   "postings": 627,
-  "salaryPostings": 183,
   "experiencePostings": 267,
   "coreSkills": [
    {
@@ -4434,10 +4500,7 @@ const JOB_MARKET_DATABASE = [
   "requiredExperience": 3.0,
   "minDegree": "high-school",
   "licensed": false,
-  "salaryLow": 62000,
-  "salaryHigh": 83000,
   "postings": 154,
-  "salaryPostings": 38,
   "experiencePostings": 75,
   "coreSkills": [
    {
@@ -4501,10 +4564,7 @@ const JOB_MARKET_DATABASE = [
   "requiredExperience": 2.0,
   "minDegree": "high-school",
   "licensed": false,
-  "salaryLow": 52000,
-  "salaryHigh": 76000,
   "postings": 435,
-  "salaryPostings": 125,
   "experiencePostings": 201,
   "coreSkills": [
    {
@@ -4568,10 +4628,7 @@ const JOB_MARKET_DATABASE = [
   "requiredExperience": 2.0,
   "minDegree": "high-school",
   "licensed": false,
-  "salaryLow": 46000,
-  "salaryHigh": 71000,
   "postings": 290,
-  "salaryPostings": 85,
   "experiencePostings": 120,
   "coreSkills": [
    {
@@ -4635,10 +4692,7 @@ const JOB_MARKET_DATABASE = [
   "requiredExperience": 5.0,
   "minDegree": "bachelor",
   "licensed": false,
-  "salaryLow": 129000,
-  "salaryHigh": 187000,
   "postings": 1060,
-  "salaryPostings": 369,
   "experiencePostings": 695,
   "coreSkills": [
    {
@@ -4702,10 +4756,7 @@ const JOB_MARKET_DATABASE = [
   "requiredExperience": 5.0,
   "minDegree": "bachelor",
   "licensed": false,
-  "salaryLow": 90000,
-  "salaryHigh": 140000,
   "postings": 306,
-  "salaryPostings": 70,
   "experiencePostings": 156,
   "coreSkills": [
    {
@@ -4769,10 +4820,7 @@ const JOB_MARKET_DATABASE = [
   "requiredExperience": 4.0,
   "minDegree": "bachelor",
   "licensed": false,
-  "salaryLow": 83000,
-  "salaryHigh": 121000,
   "postings": 266,
-  "salaryPostings": 77,
   "experiencePostings": 164,
   "coreSkills": [
    {
@@ -4836,10 +4884,7 @@ const JOB_MARKET_DATABASE = [
   "requiredExperience": 5.0,
   "minDegree": "any",
   "licensed": false,
-  "salaryLow": 105000,
-  "salaryHigh": 142000,
   "postings": 250,
-  "salaryPostings": 60,
   "experiencePostings": 133,
   "coreSkills": [
    {
@@ -4903,10 +4948,7 @@ const JOB_MARKET_DATABASE = [
   "requiredExperience": 2.0,
   "minDegree": "bachelor",
   "licensed": false,
-  "salaryLow": 50000,
-  "salaryHigh": 78000,
   "postings": 550,
-  "salaryPostings": 196,
   "experiencePostings": 247,
   "coreSkills": [
    {
@@ -4970,10 +5012,7 @@ const JOB_MARKET_DATABASE = [
   "requiredExperience": 1.0,
   "minDegree": "high-school",
   "licensed": false,
-  "salaryLow": 40000,
-  "salaryHigh": 52000,
   "postings": 1087,
-  "salaryPostings": 146,
   "experiencePostings": 91,
   "coreSkills": [
    {
@@ -5037,10 +5076,7 @@ const JOB_MARKET_DATABASE = [
   "requiredExperience": 1.0,
   "minDegree": "high-school",
   "licensed": false,
-  "salaryLow": 58000,
-  "salaryHigh": 73000,
   "postings": 954,
-  "salaryPostings": 164,
   "experiencePostings": 105,
   "coreSkills": [
    {
@@ -5104,10 +5140,7 @@ const JOB_MARKET_DATABASE = [
   "requiredExperience": 2.0,
   "minDegree": "any",
   "licensed": false,
-  "salaryLow": 122000,
-  "salaryHigh": 163000,
   "postings": 414,
-  "salaryPostings": 121,
   "experiencePostings": 93,
   "coreSkills": [
    {
@@ -5171,10 +5204,7 @@ const JOB_MARKET_DATABASE = [
   "requiredExperience": 1.0,
   "minDegree": "any",
   "licensed": false,
-  "salaryLow": 46000,
-  "salaryHigh": 114000,
   "postings": 224,
-  "salaryPostings": 101,
   "experiencePostings": 21,
   "coreSkills": [
    {
@@ -5238,10 +5268,7 @@ const JOB_MARKET_DATABASE = [
   "requiredExperience": 1.0,
   "minDegree": "any",
   "licensed": false,
-  "salaryLow": 90000,
-  "salaryHigh": 114000,
   "postings": 390,
-  "salaryPostings": 85,
   "experiencePostings": 68,
   "coreSkills": [
    {
@@ -5305,10 +5332,7 @@ const JOB_MARKET_DATABASE = [
   "requiredExperience": 1.0,
   "minDegree": "any",
   "licensed": false,
-  "salaryLow": 68000,
-  "salaryHigh": 126000,
   "postings": 616,
-  "salaryPostings": 134,
   "experiencePostings": 159,
   "coreSkills": [
    {
@@ -5372,10 +5396,7 @@ const JOB_MARKET_DATABASE = [
   "requiredExperience": 5.0,
   "minDegree": "bachelor",
   "licensed": false,
-  "salaryLow": 108000,
-  "salaryHigh": 150000,
   "postings": 797,
-  "salaryPostings": 389,
   "experiencePostings": 543,
   "coreSkills": [
    {
@@ -5439,10 +5460,7 @@ const JOB_MARKET_DATABASE = [
   "requiredExperience": 3.0,
   "minDegree": "bachelor",
   "licensed": false,
-  "salaryLow": 75000,
-  "salaryHigh": 135000,
   "postings": 805,
-  "salaryPostings": 232,
   "experiencePostings": 400,
   "coreSkills": [
    {
@@ -5506,10 +5524,7 @@ const JOB_MARKET_DATABASE = [
   "requiredExperience": 3.0,
   "minDegree": "bachelor",
   "licensed": false,
-  "salaryLow": 66000,
-  "salaryHigh": 118000,
   "postings": 195,
-  "salaryPostings": 61,
   "experiencePostings": 98,
   "coreSkills": [
    {
@@ -5573,10 +5588,7 @@ const JOB_MARKET_DATABASE = [
   "requiredExperience": 1.0,
   "minDegree": "high-school",
   "licensed": false,
-  "salaryLow": 37000,
-  "salaryHigh": 53000,
   "postings": 368,
-  "salaryPostings": 68,
   "experiencePostings": 133,
   "coreSkills": [
    {
@@ -5640,10 +5652,7 @@ const JOB_MARKET_DATABASE = [
   "requiredExperience": 5.0,
   "minDegree": "bachelor",
   "licensed": false,
-  "salaryLow": 103000,
-  "salaryHigh": 172000,
   "postings": 579,
-  "salaryPostings": 231,
   "experiencePostings": 372,
   "coreSkills": [
    {
@@ -5707,10 +5716,7 @@ const JOB_MARKET_DATABASE = [
   "requiredExperience": 5.0,
   "minDegree": "bachelor",
   "licensed": false,
-  "salaryLow": 95000,
-  "salaryHigh": 135000,
   "postings": 665,
-  "salaryPostings": 259,
   "experiencePostings": 393,
   "coreSkills": [
    {
@@ -5774,10 +5780,7 @@ const JOB_MARKET_DATABASE = [
   "requiredExperience": 3.0,
   "minDegree": "bachelor",
   "licensed": false,
-  "salaryLow": 72000,
-  "salaryHigh": 118000,
   "postings": 340,
-  "salaryPostings": 92,
   "experiencePostings": 195,
   "coreSkills": [
    {
@@ -5841,10 +5844,7 @@ const JOB_MARKET_DATABASE = [
   "requiredExperience": 2.0,
   "minDegree": "high-school",
   "licensed": false,
-  "salaryLow": 36000,
-  "salaryHigh": 50000,
   "postings": 242,
-  "salaryPostings": 76,
   "experiencePostings": 51,
   "coreSkills": [
    {
@@ -5908,10 +5908,7 @@ const JOB_MARKET_DATABASE = [
   "requiredExperience": 3.0,
   "minDegree": "bachelor",
   "licensed": false,
-  "salaryLow": 64000,
-  "salaryHigh": 115000,
   "postings": 328,
-  "salaryPostings": 115,
   "experiencePostings": 160,
   "coreSkills": [
    {
@@ -5975,10 +5972,7 @@ const JOB_MARKET_DATABASE = [
   "requiredExperience": 1.0,
   "minDegree": "high-school",
   "licensed": false,
-  "salaryLow": 31000,
-  "salaryHigh": 38000,
   "postings": 189,
-  "salaryPostings": 54,
   "experiencePostings": 35,
   "coreSkills": [
    {
@@ -6042,10 +6036,7 @@ const JOB_MARKET_DATABASE = [
   "requiredExperience": 1.0,
   "minDegree": "high-school",
   "licensed": false,
-  "salaryLow": 33000,
-  "salaryHigh": 42000,
   "postings": 219,
-  "salaryPostings": 45,
   "experiencePostings": 30,
   "coreSkills": [
    {
@@ -6109,10 +6100,7 @@ const JOB_MARKET_DATABASE = [
   "requiredExperience": 1.0,
   "minDegree": "high-school",
   "licensed": false,
-  "salaryLow": 34000,
-  "salaryHigh": 48000,
   "postings": 431,
-  "salaryPostings": 129,
   "experiencePostings": 38,
   "coreSkills": [
    {
