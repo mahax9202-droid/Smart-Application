@@ -85,5 +85,5 @@ Thumbs.db
 tempCodeRunnerFile.py
 .ruff_cache/
 
-# Downloaded dataset
-data/
+# Raw dataset (too large for the repository)
+raw/

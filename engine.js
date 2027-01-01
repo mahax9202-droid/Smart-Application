@@ -1,0 +1,44 @@
+// Scoring rules. Skills 65%, experience 25%, education 10%.
+const EDUCATION_LEVELS = [
+  { id: "high-school", name: "High School / Diploma", nameAr: "ثانوية عامة / دبلوم", scoreVal: 65 },
+  { id: "bachelor", name: "Bachelor's Degree", nameAr: "بكالوريوس", scoreVal: 90 },
+  { id: "master", name: "Master's Degree", nameAr: "ماجستير", scoreVal: 98 },
+  { id: "phd", name: "Ph.D. / Doctorate", nameAr: "دكتوراه", scoreVal: 100 },
+];
+
+function evaluateMatch(job, applicant) {
+  let total = 0, earned = 0, gapUnits = 0;
+  const acquired = [], missing = [];
+  job.coreSkills.forEach((skill) => {
+    const level = applicant.skills[skill.name] || 0, required = skill.requiredLevel;
+    total += skill.weight;
+    if (level >= required) {
+      earned += (level > required ? 1.05 : 1) * skill.weight;
+      acquired.push({ skill, level, required });
+    } else {
+      earned += (level / required) * skill.weight;
+      gapUnits += required - level;
+      missing.push({ skill, level, required, gap: required - level, weeks: Math.ceil((required - level) * skill.learningWeeks) });
+    }
+  });
+  const skillScore = Math.min(100, (earned / total) * 100);
+  const expGap = job.requiredExperience - applicant.experience;
+  const expScore = expGap <= 0 ? 100 : (applicant.experience / job.requiredExperience) * 70 + 30;
+  const eduScore = EDUCATION_LEVELS.find((e) => e.id === applicant.degree).scoreVal;
+  const score = Math.min(100, Math.max(10, Math.round(0.65 * skillScore + 0.25 * expScore + 0.1 * eduScore)));
+  const status = score >= 80 ? "excellent" : score >= 70 ? "close" : "below";
+  const weeks = status === "excellent" ? 0
+    : status === "close" ? Math.max(2, Math.min(4, Math.round(gapUnits * 1.2)))
+    : Math.max(5, Math.min(12, Math.round(gapUnits * 1.5) + (expGap > 0 ? 2 : 0)));
+  missing.sort((a, b) => b.gap * b.skill.weight - a.gap * a.skill.weight);
+  return { score, status, weeks, acquired, missing, skillScore: Math.round(skillScore), expScore: Math.round(expScore), eduScore, showSkillDev: score < 70 };
+}
+
+// Scores every other role with the same rules and returns the best three.
+function similarJobs(jobs, currentId, applicant) {
+  return jobs.filter((j) => j.id !== currentId)
+    .map((job) => ({ job, score: evaluateMatch(job, applicant).score }))
+    .sort((a, b) => b.score - a.score).slice(0, 3);
+}
+
+if (typeof module !== "undefined") module.exports = { EDUCATION_LEVELS, evaluateMatch, similarJobs };

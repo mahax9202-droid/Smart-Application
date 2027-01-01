@@ -1,40 +1,76 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="ar" dir="rtl" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Smart Application</title>
-<meta name="description" content="Estimates how well a resume fits a job description, and explains why.">
-<link rel="stylesheet" href="app/style.css">
+<title>التطبيق الذكي | Smart Application</title>
+<meta name="description" content="قِس جاهزيتك للوظائف التقنية بناءً على متطلبات إعلانات لينكدإن 2023–2024.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header>
-  <div><h1>Smart Application</h1><p data-t="tagline"></p></div>
-  <button id="lang" class="plain"></button>
+<a class="skip" href="#form" data-t="skip"></a>
+<div class="academy"><div class="wrap"><strong data-t="academy"></strong><span data-t="program"></span></div></div>
+<header class="wrap top">
+  <div><h1 data-t="title"></h1><p data-t="tagline"></p></div>
+  <div class="tools"><button type="button" id="theme" class="quiet"></button><button type="button" id="lang" class="quiet"></button></div>
 </header>
-<main>
-  <section class="inputs">
-    <div class="row"><span data-t="try"></span><button class="plain" data-sample="strong"></button><button class="plain" data-sample="early"></button><button class="plain" data-sample="other"></button></div>
-    <div class="fields">
-      <div><label for="resume" data-t="resume"></label><textarea id="resume" dir="auto"></textarea></div>
-      <div><label for="job" data-t="job"></label><textarea id="job" dir="auto"></textarea></div>
+<main class="wrap layout">
+  <form id="form" class="panel" novalidate>
+    <h2 data-t="profile"></h2>
+    <div class="presets"><span data-t="examples"></span><div id="presets"></div></div>
+    <div class="field"><label for="degree" data-t="degree"></label><select id="degree"></select></div>
+    <div class="field"><label for="job" data-t="job"></label><select id="job"></select></div>
+    <div class="field">
+      <div class="line"><label for="exp" data-t="experience"></label><output id="expValue" for="exp"></output></div>
+      <input type="range" id="exp" min="0" max="12" step="0.5">
     </div>
-    <button id="go" data-t="go"></button>
-    <p class="note" data-t="private"></p>
-  </section>
-  <section id="result" aria-live="polite" hidden>
-    <p id="warning" hidden></p>
-    <div id="output">
-      <div class="score"><strong id="percent"></strong><div><h2 id="verdict"></h2><div class="bar"><i id="fill"></i></div></div></div>
-      <h3 data-t="why"></h3><ul id="effects"></ul>
-      <div class="skills"><div><h3 data-t="matched"></h3><p id="matched" class="tags"></p></div><div><h3 data-t="missing"></h3><p id="missing" class="tags gap"></p></div></div>
+    <h3 data-t="skills"></h3>
+    <p class="hint" data-t="scaleHint"></p>
+    <div id="skills"></div>
+    <button type="submit" class="main" data-t="evaluate"></button>
+  </form>
+
+  <div id="results">
+    <section id="empty" class="panel empty"><h2 data-t="emptyTitle"></h2><p data-t="emptyText"></p></section>
+    <div id="report" hidden>
+      <section class="panel" id="overview" tabindex="-1" aria-labelledby="overviewTitle">
+        <h2 id="overviewTitle" data-t="overview"></h2>
+        <div class="overview">
+          <div class="gauge"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="arc"><stop offset="0" stop-color="var(--arc-a)"/><stop offset="1" stop-color="var(--arc-b)"/></linearGradient></defs><circle class="track" cx="60" cy="60" r="52"/><circle class="arc" id="arcLine" cx="60" cy="60" r="52"/></svg>
+            <div><strong id="score"></strong><span data-t="outOf"></span></div></div>
+          <div class="verdict">
+            <p id="status" role="status"></p>
+            <div class="growth"><div class="line"><b data-t="growth"></b></div><div class="bar"><i id="growthFill"></i></div><p id="growthText"></p></div>
+          </div>
+        </div>
+        <dl class="facts" id="facts"></dl>
+      </section>
+
+      <section class="panel" aria-labelledby="alignTitle">
+        <h2 id="alignTitle" data-t="alignment"></h2>
+        <div class="role"><h3 id="roleTitle"></h3><dl class="facts" id="roleFacts"></dl></div>
+        <h3 data-t="expCompare"></h3>
+        <div id="expBars"></div><p id="expNote"></p>
+        <div class="two"><div><h3 data-t="acquired"></h3><ul id="acquired" class="tags ok"></ul></div><div><h3 data-t="missing"></h3><ul id="missing" class="tags gap"></ul></div></div>
+      </section>
+
+      <section class="panel" aria-labelledby="recTitle">
+        <h2 id="recTitle" data-t="recommend"></h2>
+        <h3 data-t="similar"></h3><p class="hint" data-t="similarHint"></p>
+        <ul id="similar" class="rows"></ul>
+        <div id="skillDev"><h3 data-t="skillDev"></h3><ul id="skillDevList" class="rows"></ul></div>
+        <h3 data-t="plan"></h3><ol id="plan" class="plan"></ol>
+      </section>
     </div>
-  </section>
-  <section class="about"><h2 data-t="limitsTitle"></h2><p id="limits"></p></section>
+  </div>
 </main>
-<footer data-t="credit"></footer>
-<script src="app/model-data.js"></script>
-<script src="app/model.js"></script>
-<script src="app/ui.js"></script>
+<footer class="wrap"><p><b data-t="academy"></b> · <span data-t="program"></span></p><p data-t="source"></p></footer>
+<script src="data/jobs.js"></script>
+<script src="engine.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
